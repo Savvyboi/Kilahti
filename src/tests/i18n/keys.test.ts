@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import en from '../../i18n/en.json';
-import fi from '../../i18n/fi.json';
-import { changeLocale, i18n, initI18n, isSupportedLocale } from '../../i18n';
+import { changeLocale, en, fi, i18n, initI18n, isSupportedLocale } from '../../i18n';
 
 type Json = string | { [key: string]: Json };
 

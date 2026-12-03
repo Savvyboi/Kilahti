@@ -1,0 +1,160 @@
+/**
+ * Pure derivations from persisted data to what the Paneeli UI shows.
+ * No React, no Dexie: easy to unit test.
+ */
+import { calculatePayslip } from '../../engine/calculator';
+import { verifyPayslip, isDiscrepancy } from '../../engine/verification';
+import type {
+  CalendarEntry,
+  EmployerPayslipLine,
+  Payslip,
+  PayslipLine,
+  TesSchema,
+  UserProfile,
+  VerificationResult,
+} from '../../engine/types';
+import type { DateRange } from '../lib/periods';
+import { addDays } from '../lib/time';
+
+/** Lines a MONTHLY employee earns for the whole month, not for a single day. */
+const MONTHLY_ONLY_KEYS = new Set(['base', 'personalBonus', 'responsibilityBonus']);
+
+export interface DayResult {
+  date: string;
+  entries: CalendarEntry[];
+  /** The day's own calculation (no deductions, no cross-day overtime). */
+  payslip: Payslip | null;
+  /** Lines that belong to this day (monthly-salary lines removed). */
+  lines: PayslipLine[];
+  /** EUR earned for this day (sum of `lines`). */
+  amount: number;
+  /** Paid hours: worked + paid absence hours. */
+  paidHours: number;
+  workedMinutes: number;
+}
+
+export interface WeekTotal {
+  /** Monday of the week */
+  start: string;
+  isoWeek: number;
+  paidHours: number;
+  amount: number;
+}
+
+function round2(n: number): number {
+  return Math.round(n * 100) / 100;
+}
+
+function paidHoursOf(lines: PayslipLine[], workedMinutes: number): number {
+  const absence = lines
+    .filter((l) => (l.category === 'SICK' || l.category === 'HOLIDAY' || l.category === 'PAID_ABSENCE') && l.unit === 'h')
+    .reduce((s, l) => s + (l.quantity ?? 0), 0);
+  return round2(workedMinutes / 60 + absence);
+}
+
+/**
+ * Per-day results for every date in [range.start, range.end] that has entries.
+ * Each day is computed in isolation; overtime that only arises over a week or
+ * period is shown in the period view, not on single days.
+ */
+export function computeDays(
+  profile: UserProfile | null,
+  tes: TesSchema | undefined,
+  entries: CalendarEntry[],
+  range: DateRange,
+): Map<string, DayResult> {
+  const byDate = new Map<string, CalendarEntry[]>();
+  for (const e of entries) {
+    if (e.date < range.start || e.date > range.end) continue;
+    const list = byDate.get(e.date) ?? [];
+    list.push(e);
+    byDate.set(e.date, list);
+  }
+  const out = new Map<string, DayResult>();
+  for (const [date, dayEntries] of byDate) {
+    let payslip: Payslip | null = null;
+    if (profile) {
+      try {
+        payslip = calculatePayslip({
+          profile,
+          tes,
+          entries: dayEntries,
+          periodStart: date,
+          periodEnd: date,
+          options: { includeDeductions: false, periodAnchorDate: date },
+        });
+      } catch (err) {
+        console.error('[kilahti] day calculation failed', date, err);
+      }
+    }
+    const isMonthly = payslip?.baseRate.unit === 'MONTHLY';
+    const lines = (payslip?.lines ?? []).filter((l) => !(isMonthly && MONTHLY_ONLY_KEYS.has(l.key)));
+    const amount = round2(lines.reduce((s, l) => s + l.amount, 0));
+    const workedMinutes = payslip?.workedMinutes ?? 0;
+    out.set(date, { date, entries: dayEntries, payslip, lines, amount, paidHours: paidHoursOf(lines, workedMinutes), workedMinutes });
+  }
+  return out;
+}
+
+/** Weekly totals for calendar rows (sum of day results). */
+export function computeWeekTotals(weeks: string[][], days: Map<string, DayResult>, isoWeekOf: (d: string) => number): WeekTotal[] {
+  return weeks.map((w) => {
+    let paidHours = 0;
+    let amount = 0;
+    for (const d of w) {
+      const r = days.get(d);
+      if (!r) continue;
+      paidHours += r.paidHours;
+      amount += r.amount;
+    }
+    return { start: w[0], isoWeek: isoWeekOf(w[0]), paidHours: round2(paidHours), amount: round2(amount) };
+  });
+}
+
+export interface PeriodResult {
+  payslip: Payslip | null;
+  paidHours: number;
+  verification: VerificationResult | null;
+  /** Payslip line keys with a discrepancy. */
+  flaggedKeys: Set<string>;
+  /** Dates in the period whose own lines include a flagged key. */
+  flaggedDates: Set<string>;
+}
+
+export function computePeriod(
+  profile: UserProfile | null,
+  tes: TesSchema | undefined,
+  entries: CalendarEntry[],
+  period: DateRange,
+  employerLines: EmployerPayslipLine[],
+  days: Map<string, DayResult>,
+  incomeEarnedBeforePeriod = 0,
+): PeriodResult {
+  if (!profile) {
+    return { payslip: null, paidHours: 0, verification: null, flaggedKeys: new Set(), flaggedDates: new Set() };
+  }
+  let payslip: Payslip | null = null;
+  try {
+    payslip = calculatePayslip({
+      profile,
+      tes,
+      entries,
+      periodStart: period.start,
+      periodEnd: period.end,
+      options: { includeDeductions: true, incomeEarnedBeforePeriod, periodAnchorDate: period.start },
+    });
+  } catch (err) {
+    console.error('[kilahti] period calculation failed', err);
+  }
+  const paidHours = payslip ? paidHoursOf(payslip.lines, payslip.workedMinutes) : 0;
+  const verification = payslip && employerLines.length > 0 ? verifyPayslip(payslip, employerLines) : null;
+  const flaggedKeys = new Set((verification?.rows ?? []).filter(isDiscrepancy).map((r) => r.key));
+  const flaggedDates = new Set<string>();
+  if (flaggedKeys.size > 0) {
+    for (let d = period.start; d <= period.end; d = addDays(d, 1)) {
+      const r = days.get(d);
+      if (r?.lines.some((l) => flaggedKeys.has(l.key))) flaggedDates.add(d);
+    }
+  }
+  return { payslip, paidHours, verification, flaggedKeys, flaggedDates };
+}

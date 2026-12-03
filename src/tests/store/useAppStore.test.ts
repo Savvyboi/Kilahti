@@ -33,6 +33,8 @@ describe('date helpers', () => {
       activeTab: 'calendar',
       isEntryModalOpen: false,
       editingEntryId: null,
+      panelTab: 'day',
+      isProfileSheetOpen: false,
     });
   });
 });

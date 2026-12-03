@@ -4,8 +4,23 @@
  */
 import i18n, { type i18n as I18nInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import en from './en.json';
-import fi from './fi.json';
+import enBase from './en.json';
+import fiBase from './fi.json';
+import calendarEn from './ui/calendar.en.json';
+import calendarFi from './ui/calendar.fi.json';
+import panelEn from './ui/panel.en.json';
+import panelFi from './ui/panel.fi.json';
+import profileEn from './ui/profile.en.json';
+import profileFi from './ui/profile.fi.json';
+import shellEn from './ui/shell.en.json';
+import shellFi from './ui/shell.fi.json';
+
+/**
+ * Paneeli UI strings live in ./ui/<area>.<lng>.json and are mounted under
+ * `ui.<area>` (e.g. t('ui.calendar.week')).
+ */
+export const fi = { ...fiBase, ui: { shell: shellFi, calendar: calendarFi, panel: panelFi, profile: profileFi } };
+export const en = { ...enBase, ui: { shell: shellEn, calendar: calendarEn, panel: panelEn, profile: profileEn } };
 
 export const SUPPORTED_LOCALES = ['fi', 'en'] as const;
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
