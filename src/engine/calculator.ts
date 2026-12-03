@@ -1,0 +1,370 @@
+/**
+ * Main orchestrator: CalendarEntry[] + UserProfile + TesSchema -> Payslip.
+ * PURE TypeScript: no React, no browser APIs.
+ *
+ * Simplifications (documented so the UI can explain them):
+ * - Entries are attributed to the pay period by `entry.date` (the day a shift starts).
+ *   Bonus and Sunday windows still use the real local date of every minute, so a
+ *   Saturday→Sunday night shift gets Sunday pay after midnight.
+ * - Daily overtime is counted per shift start date (a night shift is one workday).
+ * - HOURLY: every worked minute is paid at base rate; overtime lines add only the premium.
+ *   MONTHLY: the monthly salary covers regular hours and paid absences; overtime lines pay
+ *   base + premium, and unpaid leave is deducted at the hourly rate.
+ * - Sick-leave full-pay day limits are counted within this period only.
+ * - Employment shorter than the TES waiting threshold: the first day of a sick run
+ *   (consecutive calendar dates) is unpaid, then 50 % until the end of the 9th
+ *   arkipäivä (Mon–Sat, public holidays excluded; eves not modelled) after the onset
+ *   day (Työsopimuslaki 2:11); later days are unpaid.
+ */
+import { calculateDeductions } from './deductions';
+import { isFinnishPublicHoliday } from './holidays';
+import { D, dec, rateTimesMinutes, sumEur, toEur, type Dec } from './money';
+import { calculateOvertime } from './overtime';
+import { resolveBaseRate } from './payTableResolver';
+import { allocateBonuses, splitShift } from './shiftSplitter';
+import type {
+  CalendarEntry,
+  OvertimeRules,
+  Payslip,
+  PayslipLine,
+  PayslipLineCategory,
+  ShiftSegment,
+  TesSchema,
+  UserProfile,
+} from './types';
+
+export interface CalculatePayslipInput {
+  profile: UserProfile;
+  tes: TesSchema | undefined;
+  entries: CalendarEntry[];
+  periodStart: string; // YYYY-MM-DD
+  periodEnd: string; // YYYY-MM-DD inclusive
+  options?: {
+    /** Compute deductions (statutory + optional tax/union). Default true. */
+    includeDeductions?: boolean;
+    /** Income earned earlier this year, for the tax card income limit. */
+    incomeEarnedBeforePeriod?: number;
+    /** Estimate lomaraha (holiday bonus) on holiday pay. Default false. */
+    estimateLomaraha?: boolean;
+    /** Keskituntiansio (KTA) for holiday/sick pay; defaults to the base hourly rate. */
+    averageHourlyEarnings?: number;
+    /** First day of the jaksotyö period; defaults to periodStart. */
+    periodAnchorDate?: string;
+  };
+}
+
+type Warning = Payslip['warnings'][number];
+
+const DEFAULT_OVERTIME: OvertimeRules = {
+  dailyThresholdHours: 8,
+  dailyFirstTierHours: 2,
+  dailyFirstTierMultiplier: 0.5,
+  dailySecondTierMultiplier: 1,
+  weeklyThresholdHours: 40,
+  weeklyMultiplier: 0.5,
+};
+
+function warn(code: string, entry?: CalendarEntry): Warning {
+  return {
+    code,
+    messageKey: `warning.${code}`,
+    ...(entry ? { entryId: entry.id, date: entry.date } : {}),
+  };
+}
+
+function addDays(date: string, days: number): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Arkipäivä: Mon–Sat that is not a public holiday. */
+function isArkipaiva(date: string): boolean {
+  return new Date(`${date}T00:00:00Z`).getUTCDay() !== 0 && !isFinnishPublicHoliday(date);
+}
+
+/** The n-th arkipäivä after `date` (exclusive). */
+function nthArkipaivaAfter(date: string, n: number): string {
+  let d = date;
+  for (let count = 0; count < n; ) {
+    d = addDays(d, 1);
+    if (isArkipaiva(d)) count += 1;
+  }
+  return d;
+}
+
+/** Whole months between two YYYY-MM-DD dates (floor). */
+export function monthsBetween(from: string, to: string): number {
+  const [fy, fm, fd] = from.split('-').map(Number);
+  const [ty, tm, td] = to.split('-').map(Number);
+  let months = (ty - fy) * 12 + (tm - fm);
+  if (td < fd) months -= 1;
+  return Math.max(0, months);
+}
+
+/** Paid minutes for an absence entry: explicit hours, else its scheduled shift length. */
+function absenceMinutes(entry: CalendarEntry): number | null {
+  if (entry.paidHoursOverride !== undefined) return Math.round(entry.paidHoursOverride * 60);
+  if (entry.startIso && entry.endIso) {
+    const ms = Date.parse(entry.endIso) - Date.parse(entry.startIso);
+    if (Number.isFinite(ms) && ms > 0) {
+      return Math.max(0, Math.round(ms / 60000) - (entry.unpaidBreakMinutes ?? 0));
+    }
+  }
+  return null;
+}
+
+function hours(minutes: number): number {
+  return dec(minutes).div(60).toDecimalPlaces(2).toNumber();
+}
+
+interface LineInput {
+  key: string;
+  labelKey: string;
+  category: PayslipLineCategory;
+  minutes?: number;
+  rate?: number | Dec;
+  amount: number;
+}
+
+function line({ key, labelKey, category, minutes, rate, amount }: LineInput): PayslipLine {
+  return {
+    key,
+    labelKey,
+    category,
+    ...(minutes !== undefined ? { quantity: hours(minutes), unit: 'h' as const } : {}),
+    ...(rate !== undefined ? { rate: toEur(rate) } : {}),
+    amount,
+  };
+}
+
+function overlaps(a: CalendarEntry, b: CalendarEntry): boolean {
+  return Date.parse(a.startIso!) < Date.parse(b.endIso!) && Date.parse(b.startIso!) < Date.parse(a.endIso!);
+}
+
+export function calculatePayslip(input: CalculatePayslipInput): Payslip {
+  const { profile, tes, periodStart, periodEnd, options = {} } = input;
+  if (periodEnd < periodStart) throw new Error(`periodEnd ${periodEnd} is before periodStart ${periodStart}`);
+
+  const warnings: Warning[] = [];
+  const baseRate = resolveBaseRate(profile, tes);
+  const isMonthly = baseRate.unit === 'MONTHLY';
+  const hourly = dec(baseRate.hourlyRate);
+  const avgHourly = dec(options.averageHourlyEarnings ?? baseRate.hourlyRate);
+  const personal = dec(profile.personalBonusEur ?? 0);
+  const responsibility = dec(profile.responsibilityBonusEur ?? 0);
+  const baseOnly = dec(baseRate.effectiveRate).minus(personal).minus(responsibility);
+  const region = profile.region;
+  const lines: PayslipLine[] = [];
+
+  const entries = input.entries
+    .filter((e) => e.date >= periodStart && e.date <= periodEnd)
+    .sort((a, b) => (a.date === b.date ? (a.startIso ?? '').localeCompare(b.startIso ?? '') : a.date.localeCompare(b.date)));
+
+  // ---- Work shifts --------------------------------------------------------
+  const shifts = entries.filter((e) => e.type === 'WORK_SHIFT');
+  const segments: ShiftSegment[] = [];
+  const minutesByShiftDate: Record<string, number> = {};
+  const validShifts: CalendarEntry[] = [];
+  for (const entry of shifts) {
+    if (!entry.startIso || !entry.endIso) {
+      warnings.push(warn('missingShiftTimes', entry));
+      continue;
+    }
+    let segs: ShiftSegment[];
+    try {
+      segs = splitShift(entry);
+    } catch {
+      warnings.push(warn('shiftTooLong', entry));
+      continue;
+    }
+    validShifts.push(entry);
+    segments.push(...segs);
+    const total = segs.reduce((s, x) => s + x.minutes, 0);
+    minutesByShiftDate[entry.date] = (minutesByShiftDate[entry.date] ?? 0) + total;
+  }
+  for (let i = 0; i < validShifts.length; i++) {
+    for (let j = i + 1; j < validShifts.length; j++) {
+      if (overlaps(validShifts[i], validShifts[j])) warnings.push(warn('overlappingShifts', validShifts[j]));
+    }
+  }
+  const workedMinutes = segments.reduce((s, x) => s + x.minutes, 0);
+
+  // ---- Base pay -----------------------------------------------------------
+  if (isMonthly) {
+    lines.push({ key: 'base', labelKey: 'payslip.base', category: 'BASE', quantity: 1, unit: 'month', rate: toEur(baseOnly), amount: toEur(baseOnly) });
+    if (!personal.isZero())
+      lines.push({ key: 'personalBonus', labelKey: 'payslip.personalBonus', category: 'PERSONAL', quantity: 1, unit: 'month', rate: toEur(personal), amount: toEur(personal) });
+    if (!responsibility.isZero())
+      lines.push({ key: 'responsibilityBonus', labelKey: 'payslip.responsibilityBonus', category: 'PERSONAL', quantity: 1, unit: 'month', rate: toEur(responsibility), amount: toEur(responsibility) });
+  } else if (workedMinutes > 0) {
+    lines.push(line({ key: 'base', labelKey: 'payslip.base', category: 'BASE', minutes: workedMinutes, rate: baseOnly, amount: rateTimesMinutes(baseOnly, workedMinutes) }));
+    if (!personal.isZero())
+      lines.push(line({ key: 'personalBonus', labelKey: 'payslip.personalBonus', category: 'PERSONAL', minutes: workedMinutes, rate: personal, amount: rateTimesMinutes(personal, workedMinutes) }));
+    if (!responsibility.isZero())
+      lines.push(line({ key: 'responsibilityBonus', labelKey: 'payslip.responsibilityBonus', category: 'PERSONAL', minutes: workedMinutes, rate: responsibility, amount: rateTimesMinutes(responsibility, workedMinutes) }));
+  }
+
+  // ---- Time-based bonuses (aggregated by nameKey) -------------------------
+  if (tes && segments.length > 0) {
+    const allocations = allocateBonuses(segments, tes.bonusRules, region, baseRate.hourlyRate);
+    const byKey = new Map<string, { minutes: number; amounts: number[]; rate?: number }>();
+    for (const a of allocations) {
+      const rule = tes.bonusRules.find((r) => r.id === a.ruleId)!;
+      const cur = byKey.get(a.nameKey) ?? { minutes: 0, amounts: [] };
+      cur.minutes += a.minutes;
+      cur.amounts.push(a.amount);
+      const r = rule.type === 'FIXED_EUR' ? rule.valueByRegion[region] : undefined;
+      cur.rate = cur.amounts.length === 1 ? r : cur.rate === r ? r : undefined;
+      byKey.set(a.nameKey, cur);
+    }
+    for (const [nameKey, v] of byKey) {
+      lines.push(line({ key: nameKey, labelKey: nameKey, category: 'BONUS', minutes: v.minutes, rate: v.rate, amount: sumEur(v.amounts) }));
+    }
+  }
+
+  // ---- Sunday & public holiday compensation -------------------------------
+  const sundayMultiplier = tes?.sundayMultiplier ?? 1;
+  const sundayMinutes = segments.filter((s) => s.isoWeekday === 7 || s.isPublicHoliday).reduce((a, s) => a + s.minutes, 0);
+  if (sundayMinutes > 0 && sundayMultiplier > 0) {
+    const rate = hourly.times(sundayMultiplier);
+    lines.push(line({ key: 'sunday', labelKey: 'payslip.sunday', category: 'SUNDAY', minutes: sundayMinutes, rate, amount: rateTimesMinutes(rate, sundayMinutes) }));
+  }
+
+  // ---- Overtime -------------------------------------------------------------
+  if (Object.keys(minutesByShiftDate).length > 0) {
+    const rules = tes?.overtime ?? DEFAULT_OVERTIME;
+    const ot = calculateOvertime({
+      workedMinutesByDate: minutesByShiftDate,
+      rules,
+      model: profile.workingTimeModel,
+      periodAnchorDate: options.periodAnchorDate ?? periodStart,
+    });
+    const isPeriod = profile.workingTimeModel !== 'GENERAL';
+    const m50 = isPeriod ? (rules.periodFirstTierMultiplier ?? 0.5) : rules.dailyFirstTierMultiplier;
+    const m100 = isPeriod ? (rules.periodSecondTierMultiplier ?? 1) : rules.dailySecondTierMultiplier;
+    const extra = isMonthly ? 1 : 0; // monthly salary does not cover overtime hours
+    const rateFor = (mult: number) => hourly.times(new D(mult).plus(extra));
+    // GENERAL: weekly OT minutes are reported inside tier50 but priced at weeklyMultiplier.
+    const weeklyMinutes = isPeriod ? 0 : ot.details.filter((d) => d.kind === 'WEEKLY').reduce((a, d) => a + d.tier50Minutes, 0);
+    const daily50Minutes = ot.tier50Minutes - weeklyMinutes;
+    if (ot.tier50Minutes > 0) {
+      const parts: Array<{ minutes: number; rate: Dec }> = [];
+      if (daily50Minutes > 0) parts.push({ minutes: daily50Minutes, rate: rateFor(m50) });
+      if (weeklyMinutes > 0) parts.push({ minutes: weeklyMinutes, rate: rateFor(rules.weeklyMultiplier) });
+      const singleRate = parts.every((p) => p.rate.equals(parts[0].rate)) ? parts[0].rate : undefined;
+      const amount = singleRate
+        ? rateTimesMinutes(singleRate, ot.tier50Minutes)
+        : sumEur(parts.map((p) => rateTimesMinutes(p.rate, p.minutes)));
+      lines.push(line({ key: 'overtime.50', labelKey: 'payslip.overtime.50', category: 'OVERTIME', minutes: ot.tier50Minutes, rate: singleRate, amount }));
+    }
+    if (ot.tier100Minutes > 0) {
+      const rate = rateFor(m100);
+      lines.push(line({ key: 'overtime.100', labelKey: 'payslip.overtime.100', category: 'OVERTIME', minutes: ot.tier100Minutes, rate, amount: rateTimesMinutes(rate, ot.tier100Minutes) }));
+    }
+  }
+
+  // ---- Sick leave ---------------------------------------------------------
+  const sick = entries.filter((e) => e.type === 'SICK_LEAVE');
+  if (sick.length > 0) {
+    const rules = tes?.sickLeave;
+    const employedMonths = profile.employmentStartDate ? monthsBetween(profile.employmentStartDate, periodStart) : null;
+    const underWaiting = rules && employedMonths !== null && employedMonths < rules.waitingDayIfEmploymentUnderMonths;
+    const fullPayDays =
+      rules && employedMonths !== null
+        ? [...rules.fullPayDaysByEmploymentMonths].reverse().find((s) => s.minMonths <= employedMonths)?.days ?? 0
+        : Infinity;
+    let paidMinutes = 0;
+    let halfMinutes = 0;
+    let paidDays = 0;
+    let prevDate: string | null = null;
+    let halfPayUntil = '';
+    for (const entry of sick) {
+      const minutes = absenceMinutes(entry);
+      const firstOfRun = prevDate === null || addDays(prevDate, 1) !== entry.date;
+      if (firstOfRun) halfPayUntil = nthArkipaivaAfter(entry.date, 9);
+      prevDate = entry.date;
+      if (minutes === null) {
+        warnings.push(warn('missingShiftTimes', entry));
+        continue;
+      }
+      if (underWaiting) {
+        // Employment < waiting threshold: first day unpaid, then 50 % until the end of the
+        // 9th arkipäivä after onset (Työsopimuslaki 2:11); after that sick pay ends.
+        if (firstOfRun) warnings.push(warn('waitingDay', entry));
+        else if (entry.date <= halfPayUntil) halfMinutes += minutes;
+        else warnings.push(warn('sickPayLimitExceeded', entry));
+        continue;
+      }
+      if (paidDays >= fullPayDays) {
+        warnings.push(warn('sickPayLimitExceeded', entry));
+        continue;
+      }
+      paidDays += 1;
+      paidMinutes += minutes;
+    }
+    if (isMonthly) {
+      // Monthly salary continues during paid sick days; only unpaid portions are deducted.
+      const unpaid = sick.reduce((a, e) => a + (absenceMinutes(e) ?? 0), 0) - paidMinutes - halfMinutes;
+      const deduction = sumEur([rateTimesMinutes(hourly, unpaid), rateTimesMinutes(hourly.times(0.5), halfMinutes)]);
+      if (deduction > 0)
+        lines.push(line({ key: 'sick', labelKey: 'payslip.sick', category: 'SICK', amount: -toEur(deduction) }));
+    } else {
+      const total = paidMinutes + halfMinutes;
+      if (total > 0) {
+        const amount = sumEur([rateTimesMinutes(avgHourly, paidMinutes), rateTimesMinutes(avgHourly.times(0.5), halfMinutes)]);
+        lines.push(line({ key: 'sick', labelKey: 'payslip.sick', category: 'SICK', minutes: total, rate: halfMinutes ? undefined : avgHourly, amount }));
+      }
+    }
+  }
+
+  // ---- Annual leave & paid absences ----------------------------------------
+  const sumAbsence = (type: CalendarEntry['type']) => {
+    let minutes = 0;
+    for (const e of entries.filter((x) => x.type === type)) {
+      const m = absenceMinutes(e);
+      if (m === null) warnings.push(warn('missingShiftTimes', e));
+      else minutes += m;
+    }
+    return minutes;
+  };
+  const holidayMinutes = sumAbsence('ANNUAL_LEAVE');
+  if (holidayMinutes > 0) {
+    const holidayPay = rateTimesMinutes(avgHourly, holidayMinutes);
+    if (!isMonthly) {
+      lines.push(line({ key: 'holiday', labelKey: 'payslip.holiday', category: 'HOLIDAY', minutes: holidayMinutes, rate: avgHourly, amount: holidayPay }));
+      if (options.averageHourlyEarnings === undefined) warnings.push(warn('holidayPayEstimated'));
+    }
+    if (options.estimateLomaraha) {
+      const rate = tes?.lomarahaRate ?? 0.5;
+      lines.push({ key: 'holidayBonus', labelKey: 'payslip.holidayBonus', category: 'HOLIDAY_BONUS', rate, amount: toEur(dec(holidayPay).times(rate)) });
+    }
+  }
+  const paidAbsenceMinutes = sumAbsence('PAID_ABSENCE');
+  if (paidAbsenceMinutes > 0 && !isMonthly) {
+    lines.push(line({ key: 'paidAbsence', labelKey: 'payslip.paidAbsence', category: 'PAID_ABSENCE', minutes: paidAbsenceMinutes, rate: hourly, amount: rateTimesMinutes(hourly, paidAbsenceMinutes) }));
+  }
+  if (isMonthly) {
+    const unpaidMinutes = sumAbsence('UNPAID_LEAVE');
+    if (unpaidMinutes > 0)
+      lines.push(line({ key: 'unpaidLeave', labelKey: 'payslip.unpaidLeave', category: 'BASE', minutes: unpaidMinutes, rate: hourly, amount: -rateTimesMinutes(hourly, unpaidMinutes) }));
+  }
+
+  // ---- Totals & deductions --------------------------------------------------
+  const grossPay = sumEur(lines.map((l) => l.amount));
+  const payslip: Payslip = { periodStart, periodEnd, baseRate, lines, grossPay, workedMinutes, warnings };
+
+  if (options.includeDeductions !== false) {
+    const d = calculateDeductions({
+      grossPay,
+      profile,
+      year: Number(periodStart.slice(0, 4)),
+      incomeEarnedBeforePeriod: options.incomeEarnedBeforePeriod,
+    });
+    payslip.deductions = d.lines;
+    payslip.totalDeductions = d.total;
+    if (d.netPay !== null) payslip.netPay = d.netPay;
+    else warnings.push(warn('noTaxCard'));
+  }
+  return payslip;
+}

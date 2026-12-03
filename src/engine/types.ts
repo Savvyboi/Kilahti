@@ -1,0 +1,270 @@
+/**
+ * Shared domain types for the Kilahti calculation engine.
+ * PURE TypeScript: no React, no browser APIs.
+ *
+ * Money convention: every monetary value crossing a module boundary is a
+ * `number` of EUR rounded to 2 decimals (cents). Internal arithmetic MUST use
+ * `decimal.js` via the helpers in `./money.ts`, never raw float math.
+ */
+
+export type Locale = 'fi' | 'en' | 'sv';
+export type LocalizedText = { fi: string; en: string; sv?: string };
+
+export type Region = 'PKS' | 'MUU_SUOMI' | 'KL_1' | 'KL_2';
+export type EmploymentType = 'HOURLY' | 'MONTHLY';
+export type WorkingTimeModel = 'GENERAL' | 'PERIOD_2W' | 'PERIOD_3W';
+export type AgeGroup = 'UNDER_18' | '18_TO_64' | '65_PLUS';
+
+export interface TaxCard {
+  baseRate: number; // 0.185 = 18.5 %
+  additionalRate?: number; // applied to income above annualIncomeLimit
+  annualIncomeLimit?: number; // EUR, cumulative limit for the year (tulorajа)
+}
+
+export interface UserProfile {
+  id: string;
+  tesId: string; // e.g. 'kaupan-tes-2026' | 'custom'
+  jobTitleId?: string;
+  vaativuustasoId?: string;
+  experienceYears: number;
+  region: Region;
+  employmentType: EmploymentType;
+  manualBaseRateOverride?: number; // EUR/h or EUR/month
+  personalBonusEur?: number; // EUR/h (HOURLY) or EUR/month (MONTHLY)
+  responsibilityBonusEur?: number; // EUR/h (HOURLY) or EUR/month (MONTHLY)
+  workingTimeModel: WorkingTimeModel;
+  ageGroup: AgeGroup;
+  /** Employment start date (YYYY-MM-DD); used for sick-leave waiting day rules. */
+  employmentStartDate?: string;
+  taxCard?: TaxCard;
+  /** Fraction of gross, e.g. 0.013. Mutually exclusive with unionFeeFixedEur. */
+  unionFeeRate?: number;
+  unionFeeFixedEur?: number;
+}
+
+export type CalendarEntryType =
+  | 'WORK_SHIFT'
+  | 'SICK_LEAVE'
+  | 'ANNUAL_LEAVE'
+  | 'PAID_ABSENCE'
+  | 'UNPAID_LEAVE';
+
+export interface CalendarEntry {
+  id: string;
+  date: string; // YYYY-MM-DD (Europe/Helsinki)
+  type: CalendarEntryType;
+  /** ISO 8601 with offset, e.g. 2026-03-28T22:00:00+02:00. Required for WORK_SHIFT. */
+  startIso?: string;
+  endIso?: string;
+  unpaidBreakMinutes?: number;
+  /** For SICK_LEAVE / ANNUAL_LEAVE / PAID_ABSENCE (e.g. 7.5h). */
+  paidHoursOverride?: number;
+  notes?: string;
+}
+
+// ---------------------------------------------------------------------------
+// TES schema (the Zod schema in ./tes/schema.ts must infer to these shapes)
+// ---------------------------------------------------------------------------
+
+export interface PayTableTier {
+  minYears: number;
+  ratesByRegion: Record<string, number>;
+}
+
+export interface JobTitle {
+  id: string;
+  fi: string;
+  en: string;
+  sv?: string;
+}
+
+export interface VaativuustasoConfig {
+  id: string;
+  label: LocalizedText;
+  jobTitles: JobTitle[];
+  unit: EmploymentType;
+  tiers: PayTableTier[];
+}
+
+export interface BonusRule {
+  id: string;
+  /** i18n key, e.g. 'bonus.evening' */
+  nameKey: string;
+  /** 1 (Mon) .. 7 (Sun) */
+  daysOfWeek: number[];
+  startTime: string; // 'HH:mm'
+  endTime: string; // 'HH:mm', '24:00' allowed; if end <= start the window wraps past midnight
+  type: 'FIXED_EUR' | 'PERCENTAGE';
+  /** FIXED_EUR: EUR/h. PERCENTAGE: fraction of base hourly rate (0.15 = 15 %). */
+  valueByRegion: Record<string, number>;
+  /** Rule also applies on Finnish public holidays regardless of daysOfWeek. */
+  appliesOnPublicHoliday: boolean;
+  /** Rule never applies on public holidays even if the weekday matches. */
+  excludeOnPublicHoliday?: boolean;
+}
+
+export interface OvertimeRules {
+  dailyThresholdHours: number; // e.g. 8
+  dailyFirstTierHours: number; // e.g. 2 hours at +50 %
+  dailyFirstTierMultiplier: number; // 0.5
+  dailySecondTierMultiplier: number; // 1.0
+  weeklyThresholdHours: number; // e.g. 40 or 37.5
+  weeklyMultiplier: number; // 0.5
+  /** Period-based (jaksotyö) thresholds; used when workingTimeModel is PERIOD_*. */
+  period2wThresholdHours?: number; // e.g. 80
+  period3wThresholdHours?: number; // e.g. 120
+  periodFirstTierHours?: number; // hours at first-tier multiplier, e.g. 12
+  periodFirstTierMultiplier?: number; // 0.5
+  periodSecondTierMultiplier?: number; // 1.0
+}
+
+export interface SickLeaveRules {
+  /** Days of full pay by length of employment (months). Sorted ascending by minMonths. */
+  fullPayDaysByEmploymentMonths: Array<{ minMonths: number; days: number }>;
+  /** If employment < this many months, the first sick day is unpaid (karenssipäivä). */
+  waitingDayIfEmploymentUnderMonths: number;
+}
+
+export interface TesSchema {
+  id: string;
+  name: LocalizedText;
+  union: string;
+  industry?: string;
+  validFrom: string; // YYYY-MM-DD
+  validTo: string; // YYYY-MM-DD
+  /** Disclaimer about source / accuracy of the figures. */
+  sourceNote?: string;
+  standardWeeklyHours: number;
+  monthlyToHourlyDivisor: number;
+  sundayMultiplier: number; // usually 1.0 (+100 %)
+  regions: Region[];
+  vaativuustasot: VaativuustasoConfig[];
+  bonusRules: BonusRule[];
+  overtime: OvertimeRules;
+  sickLeave?: SickLeaveRules;
+  /** Holiday bonus (lomaraha) as fraction of holiday pay; usually 0.5. */
+  lomarahaRate?: number;
+}
+
+// ---------------------------------------------------------------------------
+// Engine intermediate + output types
+// ---------------------------------------------------------------------------
+
+export interface ResolvedBaseRate {
+  unit: EmploymentType;
+  /** TES minimum before personal modifiers. EUR/h or EUR/month. */
+  tesMinimum: number | null;
+  /** Rate after override + personal/responsibility bonus. EUR/h or EUR/month. */
+  effectiveRate: number;
+  /** Effective hourly rate (monthly / divisor for MONTHLY). */
+  hourlyRate: number;
+  source: 'TES' | 'OVERRIDE';
+  vaativuustasoId?: string;
+  tierMinYears?: number;
+}
+
+/** A minute-accurate slice of a shift that lies within a single local calendar day. */
+export interface ShiftSegment {
+  entryId: string;
+  /** ISO start/end (with offset) of the segment, absolute instants. */
+  startIso: string;
+  endIso: string;
+  /** Local date in Europe/Helsinki, YYYY-MM-DD. */
+  localDate: string;
+  /** 1 (Mon) .. 7 (Sun) */
+  isoWeekday: number;
+  isPublicHoliday: boolean;
+  /** Real elapsed minutes (DST-aware), after break deduction is applied proportionally. */
+  minutes: number;
+}
+
+export interface BonusAllocation {
+  ruleId: string;
+  nameKey: string;
+  entryId: string;
+  localDate: string;
+  minutes: number;
+  amount: number; // EUR
+}
+
+export interface OvertimeResult {
+  /** Minutes at the first-tier (+50 %) multiplier. */
+  tier50Minutes: number;
+  /** Minutes at the second-tier (+100 %) multiplier. */
+  tier100Minutes: number;
+  /** Per-day/week/period breakdown for explanations. */
+  details: Array<{
+    kind: 'DAILY' | 'WEEKLY' | 'PERIOD';
+    key: string; // date, ISO week 'YYYY-Www', or period start date
+    tier50Minutes: number;
+    tier100Minutes: number;
+  }>;
+}
+
+export type PayslipLineCategory =
+  | 'BASE'
+  | 'SICK'
+  | 'HOLIDAY'
+  | 'HOLIDAY_BONUS'
+  | 'PAID_ABSENCE'
+  | 'BONUS'
+  | 'SUNDAY'
+  | 'OVERTIME'
+  | 'PERSONAL';
+
+export interface PayslipLine {
+  /** Stable machine key, e.g. 'base', 'bonus.evening', 'overtime.50'. */
+  key: string;
+  /** i18n key for the label. */
+  labelKey: string;
+  category: PayslipLineCategory;
+  quantity?: number; // hours, days, etc.
+  unit?: 'h' | 'd' | 'month';
+  rate?: number; // EUR per unit
+  amount: number; // EUR
+}
+
+export interface DeductionLine {
+  key: 'withholding' | 'tyel' | 'unemployment' | 'union';
+  labelKey: string;
+  rate?: number;
+  amount: number;
+}
+
+export interface Payslip {
+  periodStart: string; // YYYY-MM-DD
+  periodEnd: string; // YYYY-MM-DD inclusive
+  baseRate: ResolvedBaseRate;
+  lines: PayslipLine[];
+  grossPay: number;
+  /** Present only when deductions were requested/possible. */
+  deductions?: DeductionLine[];
+  totalDeductions?: number;
+  netPay?: number;
+  workedMinutes: number;
+  warnings: Array<{ code: string; messageKey: string; entryId?: string; date?: string }>;
+}
+
+export interface EmployerPayslipLine {
+  key: string; // matches PayslipLine.key or a custom key
+  label?: string;
+  amount: number;
+  quantity?: number;
+}
+
+export interface VerificationRow {
+  key: string;
+  labelKey?: string;
+  label?: string;
+  calculated: number | null;
+  employer: number | null;
+  difference: number; // employer - calculated
+  status: 'OK' | 'UNDERPAID' | 'OVERPAID' | 'MISSING_ON_PAYSLIP' | 'NOT_CALCULATED';
+}
+
+export interface VerificationResult {
+  rows: VerificationRow[];
+  toleranceEur: number;
+  totalDifference: number;
+  hasDiscrepancies: boolean;
+}

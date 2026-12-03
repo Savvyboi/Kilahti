@@ -1,0 +1,450 @@
+{
+  "id": "vartiointi-tes-2026",
+  "name": {
+    "fi": "Vartiointialan TES",
+    "en": "Security services collective agreement",
+    "sv": "Kollektivavtal för bevakningsbranschen"
+  },
+  "union": "PAM",
+  "industry": "security",
+  "validFrom": "2026-09-01",
+  "validTo": "2027-06-30",
+  "sourceNote": "Hourly pay (monthly / 162) for vaativuustasot I–V valid from 2026-09-01, PKS (Helsinki, Espoo, Vantaa, Kauniainen) and rest of Finland; service steps base / 2 years / 7 years (palvelusaikalisä included) mapped to minYears 0 / 2 / 7. Supplements (2026-09-01): evening 18–22 1.14 €/h, night 22–06 2.51 €/h, Saturday 00–24 2.23 €/h (cumulative: Sat+night 4.74, Sat+evening 3.37). Saturday supplement is not paid on days with at least +50 % pay (modelled as excludeOnPublicHoliday). Sunday & church holidays +100 %. Working time 120 h / 3 weeks; overtime beyond 120 h: first 18 h +50 %, then +100 %. Sick pay 28/35/42/56 days; one unpaid waiting day if employment under 2 years. All tables and supplements rise 2.4 % on 2027-07-01. Source: PAM Vartiointialan TES 2025–2028 https://www.pam.fi/wp-content/uploads/2023/05/TES_Vartiointiala_2025.pdf. Job titles: level depends on tasks (indicative).",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 162,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "I",
+      "label": {
+        "fi": "Vaativuustaso I (harjoittelija)",
+        "en": "Level I (trainee)",
+        "sv": "Nivå I (praktikant)"
+      },
+      "jobTitles": [
+        {
+          "id": "vartija-harjoittelija",
+          "fi": "Vartija (harjoittelija)",
+          "en": "Security guard (trainee)",
+          "sv": "Väktare (praktikant)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 12.19,
+            "MUU_SUOMI": 11.77
+          }
+        }
+      ]
+    },
+    {
+      "id": "II",
+      "label": {
+        "fi": "Vaativuustaso II",
+        "en": "Level II",
+        "sv": "Nivå II"
+      },
+      "jobTitles": [
+        {
+          "id": "myymalavartija",
+          "fi": "Myymälävartija",
+          "en": "Store security guard",
+          "sv": "Butiksväktare"
+        },
+        {
+          "id": "piirivartija",
+          "fi": "Piirivartija",
+          "en": "Mobile patrol guard",
+          "sv": "Distriktsväktare"
+        },
+        {
+          "id": "aulavahtimestari",
+          "fi": "Aulavahtimestari",
+          "en": "Lobby attendant",
+          "sv": "Vaktmästare i lobby"
+        },
+        {
+          "id": "valvomo-operaattori",
+          "fi": "Valvomotyöntekijä",
+          "en": "Monitoring room operator",
+          "sv": "Övervakningsoperatör"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 12.74,
+            "MUU_SUOMI": 12.33
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 13.2,
+            "MUU_SUOMI": 12.79
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 13.69,
+            "MUU_SUOMI": 13.22
+          }
+        }
+      ]
+    },
+    {
+      "id": "III",
+      "label": {
+        "fi": "Vaativuustaso III",
+        "en": "Level III",
+        "sv": "Nivå III"
+      },
+      "jobTitles": [
+        {
+          "id": "turvatarkastaja",
+          "fi": "Turvatarkastaja",
+          "en": "Security screener",
+          "sv": "Säkerhetskontrollant"
+        },
+        {
+          "id": "erikoiskohteen-vartija",
+          "fi": "Erikoiskohteen vartija",
+          "en": "Special-site security guard",
+          "sv": "Väktare vid specialobjekt"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 13.43,
+            "MUU_SUOMI": 12.98
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 13.91,
+            "MUU_SUOMI": 13.47
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 14.4,
+            "MUU_SUOMI": 13.92
+          }
+        }
+      ]
+    },
+    {
+      "id": "IIIA",
+      "label": {
+        "fi": "Vaativuustaso IIIA",
+        "en": "Level IIIA",
+        "sv": "Nivå IIIA"
+      },
+      "jobTitles": [
+        {
+          "id": "sairaalan-jarjestyksenvalvoja",
+          "fi": "Järjestyksenvalvoja (yliopisto-/keskussairaala)",
+          "en": "Security officer (university/central hospital)",
+          "sv": "Ordningsvakt (sjukhus)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 13.88,
+            "MUU_SUOMI": 13.41
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 14.37,
+            "MUU_SUOMI": 13.92
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 14.88,
+            "MUU_SUOMI": 14.38
+          }
+        }
+      ]
+    },
+    {
+      "id": "IV",
+      "label": {
+        "fi": "Vaativuustaso IV",
+        "en": "Level IV",
+        "sv": "Nivå IV"
+      },
+      "jobTitles": [
+        {
+          "id": "jarjestyksenvalvoja",
+          "fi": "Järjestyksenvalvoja (erityiskohde)",
+          "en": "Security officer (special site)",
+          "sv": "Ordningsvakt (specialobjekt)"
+        },
+        {
+          "id": "halytysvartija",
+          "fi": "Hälytysvartija",
+          "en": "Alarm response guard",
+          "sv": "Larmväktare"
+        },
+        {
+          "id": "halytyskeskuspaivystaja",
+          "fi": "Hälytyskeskuspäivystäjä",
+          "en": "Alarm centre operator",
+          "sv": "Larmcentraloperatör"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 14.32,
+            "MUU_SUOMI": 13.85
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 14.84,
+            "MUU_SUOMI": 14.36
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 15.35,
+            "MUU_SUOMI": 14.86
+          }
+        }
+      ]
+    },
+    {
+      "id": "IVA",
+      "label": {
+        "fi": "Vaativuustaso IVA",
+        "en": "Level IVA",
+        "sv": "Nivå IVA"
+      },
+      "jobTitles": [
+        {
+          "id": "arvokuljettaja",
+          "fi": "Arvokuljettaja",
+          "en": "Cash-in-transit guard",
+          "sv": "Värdetransportör"
+        },
+        {
+          "id": "henkilosuojaaja",
+          "fi": "Henkilösuojaaja",
+          "en": "Close protection officer",
+          "sv": "Personskyddare"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 14.88,
+            "MUU_SUOMI": 14.12
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 15.42,
+            "MUU_SUOMI": 14.65
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 15.94,
+            "MUU_SUOMI": 15.16
+          }
+        }
+      ]
+    },
+    {
+      "id": "V",
+      "label": {
+        "fi": "Vaativuustaso V",
+        "en": "Level V",
+        "sv": "Nivå V"
+      },
+      "jobTitles": [
+        {
+          "id": "vuoroesimies",
+          "fi": "Vuoroesimies",
+          "en": "Shift supervisor",
+          "sv": "Skiftförman"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 15.43,
+            "MUU_SUOMI": 14.93
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 16.0,
+            "MUU_SUOMI": 15.49
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 16.56,
+            "MUU_SUOMI": 16.02
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 1.14,
+        "MUU_SUOMI": 1.14
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-late",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 2.51,
+        "MUU_SUOMI": 2.51
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-early",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "00:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 2.51,
+        "MUU_SUOMI": 2.51
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "00:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 2.23,
+        "MUU_SUOMI": 2.23
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5,
+    "period2wThresholdHours": 80,
+    "period3wThresholdHours": 120,
+    "periodFirstTierHours": 18,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      },
+      {
+        "minMonths": 120,
+        "days": 56
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 24
+  },
+  "lomarahaRate": 0.5
+}

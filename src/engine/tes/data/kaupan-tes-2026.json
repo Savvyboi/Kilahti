@@ -1,0 +1,335 @@
+{
+  "id": "kaupan-tes-2026",
+  "name": {
+    "fi": "Kaupan alan TES",
+    "en": "Commerce sector collective agreement",
+    "sv": "Handelns kollektivavtal"
+  },
+  "union": "PAM",
+  "industry": "retail",
+  "validFrom": "2026-08-01",
+  "validTo": "2027-04-30",
+  "sourceNote": "Hourly table pay for sales workers (myyjät) valid from 2026-08-01, groups A–D, experience steps \"2nd / 4th / 6th / 9th year\" mapped to minYears 0 / 3 / 5 / 8 (first-year employees may be paid 85 % of the 2nd-year rate; school students 70 %; not modelled). Working-time supplements for sales workers unchanged since 2022-05-01 (evening 4.18/4.00, night 6.28/6.01, Saturday 5.46/5.27 €/h PKS/other; Sunday evening Nov–Dec doubled 8.36/8.00 – not modelled because rules have no month filter). Sources: PAM Kaupan palkankorotusohje 2025–2028 https://pam.fi/wp-content/uploads/2025/03/Kaupan-palkankorotusohje-vuosille-2025-2028.pdf and PAM Taskutes Kauppa ENG https://www.pam.fi/wp-content/uploads/2025/09/Taskutes_Kauppa_ENG.pdf. NOTE: the sales pay system was reformed 1.10.2026; group placement of job titles is indicative only (TES: placement depends on actual tasks). Monthly divisor 160 is inferred from the tables, not stated. Overtime: daily >8 h (2 h at +50 %, then +100 %), weekly >40 h at +50 % (hours 37.5–40 are lisätyö at single rate). Verify against the official TES.",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "A",
+      "label": {
+        "fi": "Palkkaryhmä A",
+        "en": "Pay group A",
+        "sv": "Lönegrupp A"
+      },
+      "jobTitles": [
+        {
+          "id": "tayttaja",
+          "fi": "Täyttäjä",
+          "en": "Shelf stocker",
+          "sv": "Påfyllare"
+        },
+        {
+          "id": "myymalaapulainen",
+          "fi": "Myymäläapulainen",
+          "en": "Store assistant",
+          "sv": "Butiksbiträde"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 12.88,
+            "MUU_SUOMI": 12.37
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "PKS": 13.34,
+            "MUU_SUOMI": 12.81
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 14.06,
+            "MUU_SUOMI": 13.46
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 14.74,
+            "MUU_SUOMI": 14.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "label": {
+        "fi": "Palkkaryhmä B",
+        "en": "Pay group B",
+        "sv": "Lönegrupp B"
+      },
+      "jobTitles": [
+        {
+          "id": "myyja",
+          "fi": "Myyjä",
+          "en": "Sales assistant",
+          "sv": "Försäljare"
+        },
+        {
+          "id": "kassamyyja",
+          "fi": "Kassamyyjä",
+          "en": "Cashier",
+          "sv": "Kassaförsäljare"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 13.66,
+            "MUU_SUOMI": 13.13
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "PKS": 14.17,
+            "MUU_SUOMI": 13.63
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 14.97,
+            "MUU_SUOMI": 14.31
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 15.64,
+            "MUU_SUOMI": 14.93
+          }
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "label": {
+        "fi": "Palkkaryhmä C",
+        "en": "Pay group C",
+        "sv": "Lönegrupp C"
+      },
+      "jobTitles": [
+        {
+          "id": "vastuumyyja",
+          "fi": "Vastuumyyjä (osastovastaava)",
+          "en": "Senior sales assistant (department lead)",
+          "sv": "Ansvarig försäljare"
+        },
+        {
+          "id": "kassavastaava",
+          "fi": "Kassavastaava",
+          "en": "Head cashier",
+          "sv": "Kassaansvarig"
+        },
+        {
+          "id": "rautakauppamyyja",
+          "fi": "Rautakauppamyyjä",
+          "en": "Hardware store sales specialist",
+          "sv": "Järnhandelsförsäljare"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 14.59,
+            "MUU_SUOMI": 13.96
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "PKS": 15.11,
+            "MUU_SUOMI": 14.46
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 16.13,
+            "MUU_SUOMI": 15.37
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 16.9,
+            "MUU_SUOMI": 16.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "label": {
+        "fi": "Palkkaryhmä D",
+        "en": "Pay group D",
+        "sv": "Lönegrupp D"
+      },
+      "jobTitles": [
+        {
+          "id": "erikoismyyja",
+          "fi": "Erikoismyyjä",
+          "en": "Specialist sales assistant",
+          "sv": "Specialförsäljare"
+        },
+        {
+          "id": "myymalanhoitajan-sijainen",
+          "fi": "Myymälänhoitajan sijainen",
+          "en": "Deputy store manager",
+          "sv": "Ställföreträdande butiksföreståndare"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 15.36,
+            "MUU_SUOMI": 14.71
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "PKS": 15.94,
+            "MUU_SUOMI": 15.41
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 17.01,
+            "MUU_SUOMI": 16.19
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 18.3,
+            "MUU_SUOMI": 17.34
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 4.18,
+        "MUU_SUOMI": 4.0
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "startTime": "00:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 6.28,
+        "MUU_SUOMI": 6.01
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "13:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 5.46,
+        "MUU_SUOMI": 5.27
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 10
+      },
+      {
+        "minMonths": 3,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      },
+      {
+        "minMonths": 120,
+        "days": 56
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 1
+  },
+  "lomarahaRate": 0.5
+}
