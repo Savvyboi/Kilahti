@@ -1,0 +1,305 @@
+{
+  "id": "terveyspalveluala-tes-2026",
+  "name": {
+    "fi": "Terveyspalvelualan työehtosopimus 2026-2028",
+    "en": "Private health services sector collective agreement 2026-2028",
+    "sv": "Kollektivavtalet för den privata hälsovårdsbranschen 2026-2028"
+  },
+  "union": "Hyvinvointiala HALI / Tehy, SuPer, JHL",
+  "industry": "healthcare",
+  "validFrom": "2026-09-01",
+  "validTo": "2028-04-30",
+  "sourceNote": "Terveyspalvelualan TES (TPTES) 1.5.2026-30.4.2028; settlement https://www.superliitto.fi/wp-content/uploads/2026/05/TPTES-sopimusratkaisu-12052026-I.pdf (+2.22 % and +0.7 % VR3 on 1.9.2026). Base monthly pay (peruspalkka) from 1.9.2026 per vaativuusryhmä from Tehy https://www.tehy.fi/system/files/mfiles/muu_dokumentti/yksityisen_sektorin_peruspalkat_id_18571.pdf. Column 'Hki ym' mapped to PKS and 'PKL I' to MUU_SUOMI (mapping NOT verified: the sources do not define the classes). Tiers 4 and 7 years are DERIVED (calculated by us, not published euro amounts): base x 1.06 and x 1.11, from palvelusvuosilisa minimums 'at least 6 % / 11 %' (Tehy page; analogous to ensihoito where 4/7 yr percentages are cumulative on base). Supplements, overtime, sick pay and lomaraha taken from the 2024-2026 TES text https://superliitto.fi/wp-content/uploads/2025/01/TPTES-2024-2026.pdf (sections 6,10,11,12,14,16,17,19); the 2026-2028 text was not read, the settlement summary only mentions flexible-time evening/night exceptions and jaksotyö overtime assessment changes (3 or 6 week periods) and so supplements may differ. Supplements: evening 18-22 +15 %, night 22-07 +35 % (+45 % in shift work, 35 % used), Saturday 07-18 +20 %, Sunday and from Saturday 18:00 +100 %. Overtime: daily first 2 h +50 % then +100 % (daily threshold 9 h = regular daily maximum per TES section 6; ASSUMED), weekly first 5 h +50 % then +100 % (only +50 % modelled), shift work threshold 114 h 45 min per 3 weeks, first 15 h +50 % then +100 %. NOT VERIFIED: monthly-to-hourly divisor (the TES only states 162 for multi-week shift cycles, used here as the nearest verified figure; general divisor sits in palkkasopimus kohta 20 which was not retrievable), regional class definitions, 2026-2028 supplement amounts, minimum pay in the first 90 days sick pay (not modelled), eve supplements, part-time rules.",
+  "standardWeeklyHours": 38.25,
+  "monthlyToHourlyDivisor": 162,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "VR5b",
+      "label": {
+        "fi": "Vaativuusryhmä 5b",
+        "en": "Demand group 5b"
+      },
+      "jobTitles": [
+        {
+          "id": "osastonhoitaja",
+          "fi": "Osastonhoitaja",
+          "en": "Ward manager"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3541.43,
+            "MUU_SUOMI": 3417.28
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 3753.92,
+            "MUU_SUOMI": 3622.32
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 3930.99,
+            "MUU_SUOMI": 3793.18
+          }
+        }
+      ]
+    },
+    {
+      "id": "VR5",
+      "label": {
+        "fi": "Vaativuusryhmä 5",
+        "en": "Demand group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "vastaava-hoitaja",
+          "fi": "Vastaava hoitaja",
+          "en": "Senior nurse in charge"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3058.91,
+            "MUU_SUOMI": 2966.04
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 3242.44,
+            "MUU_SUOMI": 3144.0
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 3395.39,
+            "MUU_SUOMI": 3292.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "VR4",
+      "label": {
+        "fi": "Vaativuusryhmä 4",
+        "en": "Demand group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "sairaanhoitaja",
+          "fi": "Sairaanhoitaja",
+          "en": "Registered nurse"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2841.52,
+            "MUU_SUOMI": 2747.51
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 3012.01,
+            "MUU_SUOMI": 2912.36
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 3154.09,
+            "MUU_SUOMI": 3049.74
+          }
+        }
+      ]
+    },
+    {
+      "id": "VR3",
+      "label": {
+        "fi": "Vaativuusryhmä 3",
+        "en": "Demand group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "lahihoitaja",
+          "fi": "Lähihoitaja",
+          "en": "Practical nurse"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2471.01,
+            "MUU_SUOMI": 2408.78
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 2619.27,
+            "MUU_SUOMI": 2553.31
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 2742.82,
+            "MUU_SUOMI": 2673.75
+          }
+        }
+      ]
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 9,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 38.25,
+    "weeklyMultiplier": 0.5,
+    "period3wThresholdHours": 114.75,
+    "periodFirstTierHours": 15,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 3,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      },
+      {
+        "minMonths": 120,
+        "days": 56
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 3
+  },
+  "lomarahaRate": 0.5,
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.15,
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night-late",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.35,
+        "MUU_SUOMI": 0.35
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-early",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "00:00",
+      "endTime": "07:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.35,
+        "MUU_SUOMI": 0.35
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "07:00",
+      "endTime": "18:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.2,
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "saturday-evening-sunday-rate",
+      "nameKey": "bonus.sunday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 1.0,
+        "MUU_SUOMI": 1.0
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ]
+}

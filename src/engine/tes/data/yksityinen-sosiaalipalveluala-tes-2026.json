@@ -1,0 +1,318 @@
+{
+  "id": "yksityinen-sosiaalipalveluala-tes-2026",
+  "name": {
+    "fi": "Yksityisen sosiaalipalvelualan työehtosopimus 2026-2028",
+    "en": "Private social services sector collective agreement 2026-2028",
+    "sv": "Kollektivavtalet för den privata socialservicebranschen 2026-2028"
+  },
+  "union": "Hyvinvointiala HALI / JHL, Super, Tehy",
+  "industry": "social services",
+  "validFrom": "2026-09-01",
+  "validTo": "2028-04-30",
+  "sourceNote": "Agreement term 1.1.2026-30.4.2028 (Finlex generally-binding text https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/922298/collectiveAgreement/Yksosala2601.pdf; JHL text https://www.jhl.fi/app/uploads/2026/04/TES-Yksityinen-Sosiaalipalveluala2026-2028-tulostettava.pdf). Monthly minimum pay table valid from 2026-09-01 (steps 0/5/8/11 years, PKS and Muu Suomi, groups G28F/G25E/G24D/G20C) from Tehy's collection https://www.tehy.fi/system/files/mfiles/muu_dokumentti/yksityisen_sektorin_peruspalkat_id_18571.pdf (the group-to-job-title labels osastonhoitaja/esimies/sairaanhoitaja/lahihoitaja come from that page and are indicative only; the official TES defines groups by task demands). Hourly divisor 163 (38 h 20 min/week; 160 for office work 37.5 h, not modelled), supplements per TES: evening 18-21 +15 %, night 21-06 +30 % (+40 % in shift work, not distinguished here, 30 % used), Saturday 06-20 +25 %, Sunday and public holidays +100 %. Overtime: daily over 8 h first 2 h +50 % then +100 %; weekly over 38 h 20 min first 8 h +50 % then +100 % (only +50 % modelled for weekly); shift work 3-week period over 115 h (scheduled maximum computed as 3 x 38 h 20 min) first 18 h +50 %, then +100 %. Sick pay days per TES: 28/35/42/56 days by service. NOT VERIFIED / NOT MODELLED: evening supplement on Saturdays and Sunday-eve (20-24 before certain holidays) rules, Saturday supplement interaction with Sunday rate, 50 % pay in first month of service, office-work divisors, part-time minimum rules, service-year supplements are already inside the step amounts. Monthly pay-table amounts are minimum pay (ohjepalkka) per table.",
+  "standardWeeklyHours": 38.3333,
+  "monthlyToHourlyDivisor": 163,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "F",
+      "label": {
+        "fi": "Palkkaryhmä F (G28F)",
+        "en": "Pay group F (G28F)"
+      },
+      "jobTitles": [
+        {
+          "id": "osastonhoitaja",
+          "fi": "Osastonhoitaja",
+          "en": "Ward manager"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3442.06,
+            "MUU_SUOMI": 3393.91
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3547.39,
+            "MUU_SUOMI": 3497.73
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 3651.75,
+            "MUU_SUOMI": 3600.63
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 3755.29,
+            "MUU_SUOMI": 3702.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "label": {
+        "fi": "Palkkaryhmä E (G25E)",
+        "en": "Pay group E (G25E)"
+      },
+      "jobTitles": [
+        {
+          "id": "esimies",
+          "fi": "Esimies",
+          "en": "Supervisor"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3073.62,
+            "MUU_SUOMI": 3047.45
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3165.82,
+            "MUU_SUOMI": 3138.88
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 3258.92,
+            "MUU_SUOMI": 3231.16
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 3353.31,
+            "MUU_SUOMI": 3324.77
+          }
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "label": {
+        "fi": "Palkkaryhmä D (G24D)",
+        "en": "Pay group D (G24D)"
+      },
+      "jobTitles": [
+        {
+          "id": "sairaanhoitaja",
+          "fi": "Sairaanhoitaja",
+          "en": "Registered nurse"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2850.98,
+            "MUU_SUOMI": 2811.09
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2936.51,
+            "MUU_SUOMI": 2895.42
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 3022.04,
+            "MUU_SUOMI": 2979.75
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 3110.42,
+            "MUU_SUOMI": 3071.09
+          }
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "label": {
+        "fi": "Palkkaryhmä C (G20C)",
+        "en": "Pay group C (G20C)"
+      },
+      "jobTitles": [
+        {
+          "id": "lahihoitaja",
+          "fi": "Lähihoitaja",
+          "en": "Practical nurse"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2527.97,
+            "MUU_SUOMI": 2493.06
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2603.81,
+            "MUU_SUOMI": 2567.86
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 2679.64,
+            "MUU_SUOMI": 2642.65
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 2758.01,
+            "MUU_SUOMI": 2719.93
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.15,
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night-late",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "21:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-early",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "00:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "06:00",
+      "endTime": "20:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.25,
+        "MUU_SUOMI": 0.25
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 38.3333,
+    "weeklyMultiplier": 0.5,
+    "period3wThresholdHours": 115,
+    "periodFirstTierHours": 18,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      },
+      {
+        "minMonths": 120,
+        "days": 56
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 1
+  },
+  "lomarahaRate": 0.5
+}

@@ -1,0 +1,190 @@
+{
+  "id": "huolinta-varasto-satama-tes-2026",
+  "name": {
+    "fi": "Huolinta-alan varastoterminaali- ja satamatyöntekijöiden työehtosopimus",
+    "en": "Freight forwarding warehouse terminal and port workers collective agreement",
+    "sv": "Kollektivavtal för lager-, terminal- och hamnarbetare inom speditionsbranschen"
+  },
+  "union": "AKT",
+  "industry": "transport",
+  "validFrom": "2026-05-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Huolinta-alan varastoterminaali- ja satamatyöntekijöiden TES (PALTA - AKT), valid 11.4.2025-29.2.2028, https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/724348/collectiveAgreement/Huolivar2504.pdf . Table in force from 1.5.2026 (next step 1.8.2027). Warehouse terminal workers: monthly pay, converted by 170 (TES: monthly / 170 = hourly; /21 = daily). Port workers: hourly pay (table pay / 159 where monthly). Tenure steps 0-3/3-5/5-7/7-10/10-12/12-15/>15 y mapped to minYears 0/3/5/7/10/12/15. No regional differences. Supplements: evening 16-22 +15 %, night 22-06 +25 % of table pay; Sunday and holiday +100 % (port workers' Sunday overtime 150 % first 2 h, 200 % after: not modelled). Not modelled: day-off work +100 %, other supplements. Overtime: 8 h/day, 40 h/week; first 2 daily h +50 %, then +100 %; overtime after evening shift +100 % and Saturday weekly overtime +50 % not distinguished; weekly multiplier 0.5 approximates weekly overtime. Lomaltapaluuraha 50 % of holiday pay. Verify against official TES.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 170,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "VARASTO",
+      "label": {
+        "fi": "Varastoterminaalityöntekijät (kuukausipalkka)",
+        "en": "Warehouse terminal workers (monthly)"
+      },
+      "jobTitles": [
+        {
+          "id": "varastoterminaalityontekija",
+          "fi": "Varastoterminaalityöntekijä",
+          "en": "Warehouse terminal worker"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2738
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2797
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2856
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2912
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2993
+          }
+        },
+        {
+          "minYears": 12,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3044
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3097
+          }
+        }
+      ]
+    },
+    {
+      "id": "SATAMA",
+      "label": {
+        "fi": "Satamatyöntekijät (tuntipalkka)",
+        "en": "Port workers (hourly)"
+      },
+      "jobTitles": [
+        {
+          "id": "satamatyontekija",
+          "fi": "Satamatyöntekijä",
+          "en": "Port worker"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.22
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.59
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.96
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.31
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.82
+          }
+        },
+        {
+          "minYears": 12,
+          "ratesByRegion": {
+            "MUU_SUOMI": 19.14
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 19.48
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.25
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

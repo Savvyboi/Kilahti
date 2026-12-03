@@ -1,0 +1,327 @@
+{
+  "id": "kuorma-autoala-tes-2026",
+  "name": {
+    "fi": "Kuorma-autoalan työehtosopimus",
+    "en": "Road freight (lorry) collective agreement",
+    "sv": "Kollektivavtal för lastbilsbranschen"
+  },
+  "union": "AKT",
+  "industry": "transport",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Kuorma-autoalan TES 2025-2028 (Finlex yleissitova text, valid 26.2.2025-31.1.2028), https://finlex.fi/api/media/collective-agreement-general-applicability-decision/584544/collectiveAgreement/Kuormauto2502.pdf . Hourly table in force from 1.6.2026 (next step 1.6.2027); experience <4/4-8/8-12/>12 y mapped to minYears 0/4/8/12. No regional differences (MUU_SUOMI only). Pay is hourly / 2-week (80 h) period pay: monthlyToHourlyDivisor 173.33 (=80 h x 26/12) is a placeholder not stated in the TES. Supplements: evening 18-22 +15 %, night 22-06 +20 % of table pay; Sunday/church holidays/Independence Day/May Day +100 % (of average hourly earnings, modelled as of base). No Saturday supplement. Period work (80 h/2 wk): first 12 h over 80 h +50 %, then +100 %; broken period: first 2 h over 8 h +50 %, then +100 %. weeklyThresholdHours 48 / weeklyMultiplier 0.5 are placeholders (TES has no weekly OT rule; 48 h is the 12-month average maximum). Not modelled: ADR / special supplements (5 %), day-off work +100 %, standby/call-out pay, foreign-traffic conditions, lomaltapaluuraha is 50 % of holiday pay (lomarahaRate 0.5). Sick pay not modelled. Verify against official TES.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 173.33,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "TT-TPV",
+      "label": {
+        "fi": "Täysperävaunu- ja moduuliyhdistelmä",
+        "en": "Full trailer / modular combination"
+      },
+      "jobTitles": [
+        {
+          "id": "taysiperavaunu",
+          "fi": "Täysperävaunu- ja moduuliyhdistelmän kuljettaja",
+          "en": "Full-trailer / modular combination driver"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.13
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.31
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.81
+          }
+        },
+        {
+          "minYears": 12,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.17
+          }
+        }
+      ]
+    },
+    {
+      "id": "TT-PPV",
+      "label": {
+        "fi": "Puoliperävaunu (C1E/CE)",
+        "en": "Semi-trailer (C1E/CE)"
+      },
+      "jobTitles": [
+        {
+          "id": "puoliperavaunu",
+          "fi": "Puoliperävaunun ja traktorinkuljettaja (C1E/CE)",
+          "en": "Semi-trailer / tractor driver (C1E/CE)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.56
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.73
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.24
+          }
+        },
+        {
+          "minYears": 12,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.57
+          }
+        }
+      ]
+    },
+    {
+      "id": "TT-KA",
+      "label": {
+        "fi": "Kuorma-auto (B/C1/C)",
+        "en": "Lorry (B/C1/C)"
+      },
+      "jobTitles": [
+        {
+          "id": "kuorma-auto",
+          "fi": "Kuorma-, pumppu-, pyöräkuormaaja- ja traktorinkuljettaja (B/C1/C)",
+          "en": "Lorry / pump truck / wheel loader driver (B/C1/C)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.23
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.4
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.88
+          }
+        },
+        {
+          "minYears": 12,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.22
+          }
+        }
+      ]
+    },
+    {
+      "id": "TT-PA",
+      "label": {
+        "fi": "Henkilö- ja pakettiauto (T/LT)",
+        "en": "Car and van (T/LT)"
+      },
+      "jobTitles": [
+        {
+          "id": "pakettiauto",
+          "fi": "Henkilö-, pakettiauto- ja traktorinkuljettaja (T/LT)",
+          "en": "Car / van / tractor driver (T/LT)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.92
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.08
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.55
+          }
+        },
+        {
+          "minYears": 12,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.82
+          }
+        }
+      ]
+    },
+    {
+      "id": "TT-AP",
+      "label": {
+        "fi": "Autonapumies",
+        "en": "Car assistant (autonapumies)"
+      },
+      "jobTitles": [
+        {
+          "id": "autonapumies",
+          "fi": "Autonapumies",
+          "en": "Driver's mate (autonapumies)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.77
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.95
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.39
+          }
+        },
+        {
+          "minYears": 12,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.69
+          }
+        }
+      ]
+    },
+    {
+      "id": "TT-UL",
+      "label": {
+        "fi": "Ulkomaanliikenne",
+        "en": "International traffic"
+      },
+      "jobTitles": [
+        {
+          "id": "ulkomaanliikenne",
+          "fi": "Ulkomaanliikenteen kuljettaja",
+          "en": "International traffic driver"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.97
+          }
+        }
+      ]
+    },
+    {
+      "id": "TT-UL8",
+      "label": {
+        "fi": "Ulkomaanliikenne +8 %",
+        "en": "International traffic +8 %"
+      },
+      "jobTitles": [
+        {
+          "id": "ulkomaanliikenne-8",
+          "fi": "Ulkomaanliikenteen kuljettaja (+8 %, väh. 2 v palvelua)",
+          "en": "International traffic driver (+8 %, min. 2 yrs service)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 19.23
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 48,
+    "weeklyMultiplier": 0.5,
+    "period2wThresholdHours": 80,
+    "periodFirstTierHours": 12,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "lomarahaRate": 0.5
+}

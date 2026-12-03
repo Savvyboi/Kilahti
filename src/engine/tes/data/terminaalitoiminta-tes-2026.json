@@ -1,0 +1,131 @@
+{
+  "id": "terminaalitoiminta-tes-2026",
+  "name": {
+    "fi": "Terminaalitoiminnan työehtosopimus",
+    "en": "Terminal operations collective agreement",
+    "sv": "Kollektivavtal för terminalverksamhet"
+  },
+  "union": "AKT",
+  "industry": "transport",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Terminaalitoiminnan TES 2025-2028 (Finlex, Swedish text valid to 31.1.2028) https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/670074/collectiveAgreement/TerminaalitoimintaStmRuotsi2502.pdf and AKT brochure https://akt.fi/wp-content/uploads/2026/04/Terminaali-Suomi-2025-2026-kotisivut.pdf . Monthly table from 1.6.2026 (a further step exists in the TES, not used); divisor 170 (TES s.10.4). Tenure 0-3/3-5/5-7/7-10/10-12/12-15/>15 y mapped to minYears 0/3/5/7/10/12/15. No regional differences. Supplements: evening 16-22 +15 %, night 22-06 +25 % of table pay (the Swedish Finlex text once reads 25 % for evening work, apparently a typo; AKT brochure says 15 %); Sunday/holiday +100 %. Overtime: 8 h/day, 40 h/week, first 2 h +50 %, then +100 %; weeklyMultiplier 0.5 is an approximation. Not modelled: day-off work +100 %, cold terminal 5 %, individual supplement, 6-week averaging. Lomaltapaluuraha 50 %. Verify against official TES.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 170,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "TERM",
+      "label": {
+        "fi": "Terminaalityöntekijät",
+        "en": "Terminal workers"
+      },
+      "jobTitles": [
+        {
+          "id": "terminaalityontekija",
+          "fi": "Terminaalityöntekijä",
+          "en": "Terminal worker"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2735.86
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2794.89
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2853.88
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2909.42
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2990.86
+          }
+        },
+        {
+          "minYears": 12,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3041.68
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3095.96
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "16:00",
+      "endTime": "22:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.25
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

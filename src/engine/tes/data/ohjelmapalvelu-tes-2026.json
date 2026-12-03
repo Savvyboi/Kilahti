@@ -1,0 +1,184 @@
+{
+  "id": "ohjelmapalvelu-tes-2026",
+  "name": {
+    "fi": "Ohjelmapalvelualan työehtosopimus",
+    "en": "Programme services sector collective agreement"
+  },
+  "union": "PAM",
+  "industry": "programme-services",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-03-31",
+  "sourceNote": "Monthly pay table valid from 2026-06-01 (groups A-C; steps starting level / over 3 y / over 7 y), agreement period 1.4.2025-31.3.2028. Source: PAM Taskutes Ohjelmapalvelu https://www.pam.fi/wp-content/uploads/2025/12/Taskutes_Ohjelmapalvelu_suomi.pdf (Finlex general applicability: https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/682862/collectiveAgreement/Ohjelmapalvelu2504.pdf, not read). Divisor 172 is NOT stated in the summary; inferred from the monthly/hourly pairs (e.g. 1736/10.09, 2095/12.18). Modelled: working time 120 h/3 weeks (40 h/week); overtime over 120 h/3 weeks, first 18 h +50 %, then +100 %; Sunday/holiday +100 %; olosuhdelisa 1.38 EUR/h for work 20-06 (from 1.9.2025; 2026 value not verified) modelled as night bonus. Not modelled: evening 0.77 and night 2.16 EUR/h supplements (only in equalisation system), equalisation systems, trainee 85 % / under-18 80 % pay, daily overtime (none in TES, daily/weekly thresholds set to inert values). Job titles are generic placeholders (group-to-title mapping not read). Sick pay: <2 y waiting 1+9 days, >2 y 21 days, >5 y 35 days (summary; 10 y step not stated).",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 172,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "OP-A",
+      "label": {
+        "fi": "Palkkaryhmä A",
+        "en": "Pay group A",
+        "sv": "Lönegrupp A"
+      },
+      "jobTitles": [
+        {
+          "id": "op-a",
+          "fi": "Ohjelmapalvelutyöntekijä, ryhmä A",
+          "en": "Programme services worker, group A"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1736
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1976
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2095
+          }
+        }
+      ]
+    },
+    {
+      "id": "OP-B",
+      "label": {
+        "fi": "Palkkaryhmä B",
+        "en": "Pay group B",
+        "sv": "Lönegrupp B"
+      },
+      "jobTitles": [
+        {
+          "id": "op-b",
+          "fi": "Ohjelmapalvelutyöntekijä, ryhmä B",
+          "en": "Programme services worker, group B"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2095
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2219
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2337
+          }
+        }
+      ]
+    },
+    {
+      "id": "OP-C",
+      "label": {
+        "fi": "Palkkaryhmä C",
+        "en": "Pay group C",
+        "sv": "Lönegrupp C"
+      },
+      "jobTitles": [
+        {
+          "id": "op-c",
+          "fi": "Ohjelmapalvelutyöntekijä, ryhmä C",
+          "en": "Programme services worker, group C"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2337
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2461
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2581
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "late-hours",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "20:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.38
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 24,
+    "dailyFirstTierHours": 0,
+    "dailyFirstTierMultiplier": 0,
+    "dailySecondTierMultiplier": 0,
+    "weeklyThresholdHours": 168,
+    "weeklyMultiplier": 0,
+    "period3wThresholdHours": 120,
+    "periodFirstTierHours": 18,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 10
+      },
+      {
+        "minMonths": 24,
+        "days": 21
+      },
+      {
+        "minMonths": 60,
+        "days": 35
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 1
+  },
+  "lomarahaRate": 0.5
+}

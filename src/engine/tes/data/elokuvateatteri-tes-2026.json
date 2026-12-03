@@ -1,0 +1,132 @@
+{
+  "id": "elokuvateatteri-tes-2026",
+  "name": {
+    "fi": "Elokuvateattereita koskeva työehtosopimus",
+    "en": "Cinemas collective agreement"
+  },
+  "union": "PAM",
+  "industry": "cinema",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Minimum hourly pay from 2026-06-01: level 1 10.73, level 2 10.31 EUR/h; agreement period 2.6.2025-29.2.2028 (para 23). Source: https://www.pam.fi/wp-content/uploads/2023/05/TES_Elokuvateatterit_2025.pdf (Finlex general applicability: https://finlex.fi/api/media/collective-agreement-general-applicability-decision/685350/collectiveAgreement/Elokuvateatteri2506.pdf, not read). Working time 8 h/day, 40 h/week; overtime daily first 2 h +50 % then +100 %; Sunday/holiday +100 %; Saturday evening after 18:00 +55 %; night work after 23:00 +100 % of hourly wage (end of night window assumed 06:00, not verified; total pay cap 3.5x not modelled). Not modelled: experience supplement 4.5 % after 2 y / 8 % after 5 y (rates are personal-pay percentages, not tabled), weekly overtime second tier (first 8 h +50 %, then +100 %), trainee 85 %, local 12 h/48 h averaging. No divisor in text (hourly table; 160 placeholder, unused). Sick pay days from para 13.1 (waiting period not stated; set 0).",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "VT1",
+      "label": {
+        "fi": "Vaatimustaso 1 (konehuone)",
+        "en": "Requirement level 1 (projection booth)"
+      },
+      "jobTitles": [
+        {
+          "id": "konehuone",
+          "fi": "Konehuoneen työt",
+          "en": "Projectionist"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 10.73
+          }
+        }
+      ]
+    },
+    {
+      "id": "VT2",
+      "label": {
+        "fi": "Vaatimustaso 2 (muut työt)",
+        "en": "Requirement level 2 (other cinema work)"
+      },
+      "jobTitles": [
+        {
+          "id": "teatterityontekija",
+          "fi": "Elokuvateatterityöntekijä",
+          "en": "Cinema worker"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 10.31
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "saturday-evening",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.55
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "23:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.0
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      },
+      {
+        "minMonths": 120,
+        "days": 56
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 0
+  },
+  "lomarahaRate": 0.5
+}
