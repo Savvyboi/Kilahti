@@ -1,0 +1,361 @@
+{
+  "id": "kiinteistopalvelu-tes-2026",
+  "name": {
+    "fi": "Kiinteistöpalvelualan TES",
+    "en": "Property services collective agreement",
+    "sv": "Kollektivavtal för fastighetsservicebranschen"
+  },
+  "union": "PAM",
+  "industry": "property-services",
+  "validFrom": "2026-08-01",
+  "validTo": "2027-07-31",
+  "sourceNote": "Hourly table pay for pay groups 1–10 (point-based job evaluation) valid from 2026-08-01; no experience steps and no regional difference (PKS and MUU_SUOMI identical). Supplements: evening 18–23 0.73 €/h, night 23–06 1.36 €/h. Hourly = monthly / 161. Sick pay 28/35/42/56 days (1 month / 3 / 5 / 10 years); waiting day applies when employment is under 2 years. Source: PAM Taskutes Kiinteistöpalveluala https://www.pam.fi/wp-content/uploads/2025/09/Taskutes_Kiinteistopalveluala_suomi.pdf. Job titles are INDICATIVE only: placement depends on the points of the actual tasks. validTo is an estimate (next raise). Overtime not stated in the source: statutory general rules (8 h/day, 40 h/week) used. Saturday/eve +50/+100 % special days not modelled. Verify against the official TES.",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 161,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "PR1",
+      "label": {
+        "fi": "Palkkaryhmä 1 (harjoittelija)",
+        "en": "Pay group 1 (trainee)"
+      },
+      "jobTitles": [
+        {
+          "id": "harjoittelija-kipa",
+          "fi": "Harjoittelija",
+          "en": "Trainee",
+          "sv": "Praktikant"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 11.33,
+            "MUU_SUOMI": 11.33
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR2",
+      "label": {
+        "fi": "Palkkaryhmä 2 (17–20 p)",
+        "en": "Pay group 2 (17–20 pts)"
+      },
+      "jobTitles": [],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 12.59,
+            "MUU_SUOMI": 12.59
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR3",
+      "label": {
+        "fi": "Palkkaryhmä 3 (21–24 p)",
+        "en": "Pay group 3 (21–24 pts)"
+      },
+      "jobTitles": [
+        {
+          "id": "siivooja",
+          "fi": "Siivooja",
+          "en": "Cleaner",
+          "sv": "Städare"
+        },
+        {
+          "id": "toimitilahuoltaja",
+          "fi": "Toimitilahuoltaja",
+          "en": "Facility cleaner",
+          "sv": "Lokalvårdare"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 13.22,
+            "MUU_SUOMI": 13.22
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR4",
+      "label": {
+        "fi": "Palkkaryhmä 4 (25–28 p)",
+        "en": "Pay group 4 (25–28 pts)"
+      },
+      "jobTitles": [
+        {
+          "id": "laitoshuoltaja-kipa",
+          "fi": "Laitoshuoltaja",
+          "en": "Institutional cleaner",
+          "sv": "Anstaltsvårdare"
+        },
+        {
+          "id": "erikoissiivooja",
+          "fi": "Erikoissiivooja",
+          "en": "Specialist cleaner",
+          "sv": "Specialstädare"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 13.88,
+            "MUU_SUOMI": 13.88
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR5",
+      "label": {
+        "fi": "Palkkaryhmä 5 (29–33 p)",
+        "en": "Pay group 5 (29–33 pts)"
+      },
+      "jobTitles": [
+        {
+          "id": "kiinteistonhoitaja",
+          "fi": "Kiinteistönhoitaja",
+          "en": "Property caretaker",
+          "sv": "Fastighetsskötare"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 14.58,
+            "MUU_SUOMI": 14.58
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR6",
+      "label": {
+        "fi": "Palkkaryhmä 6 (34–38 p)",
+        "en": "Pay group 6 (34–38 pts)"
+      },
+      "jobTitles": [
+        {
+          "id": "kiinteistonhoitaja-vaativa",
+          "fi": "Kiinteistönhoitaja (vaativa)",
+          "en": "Property caretaker (demanding)",
+          "sv": "Fastighetsskötare (krävande)"
+        },
+        {
+          "id": "siivoustyonjohtaja",
+          "fi": "Siivoustyön ohjaaja",
+          "en": "Cleaning team leader",
+          "sv": "Städarbetsledare"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 15.3,
+            "MUU_SUOMI": 15.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR7",
+      "label": {
+        "fi": "Palkkaryhmä 7 (39–44 p)",
+        "en": "Pay group 7 (39–44 pts)"
+      },
+      "jobTitles": [
+        {
+          "id": "huoltomies",
+          "fi": "Kiinteistöteknikko / huoltoasentaja",
+          "en": "Maintenance technician",
+          "sv": "Servicemontör"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 15.92,
+            "MUU_SUOMI": 15.92
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR8",
+      "label": {
+        "fi": "Palkkaryhmä 8 (45–51 p)",
+        "en": "Pay group 8 (45–51 pts)"
+      },
+      "jobTitles": [],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 16.55,
+            "MUU_SUOMI": 16.55
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR9",
+      "label": {
+        "fi": "Palkkaryhmä 9 (52–58 p)",
+        "en": "Pay group 9 (52–58 pts)"
+      },
+      "jobTitles": [],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 17.22,
+            "MUU_SUOMI": 17.22
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR10",
+      "label": {
+        "fi": "Palkkaryhmä 10 (59–69 p)",
+        "en": "Pay group 10 (59–69 pts)"
+      },
+      "jobTitles": [],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 17.9,
+            "MUU_SUOMI": 17.9
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "23:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 0.73,
+        "MUU_SUOMI": 0.73
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-late",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "23:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 1.36,
+        "MUU_SUOMI": 1.36
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-early",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "00:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 1.36,
+        "MUU_SUOMI": 1.36
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      },
+      {
+        "minMonths": 120,
+        "days": 56
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 24
+  },
+  "lomarahaRate": 0.5
+}

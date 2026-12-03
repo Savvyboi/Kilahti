@@ -1,0 +1,232 @@
+/**
+ * Splits work shifts into per-local-day segments (Europe/Helsinki) and
+ * allocates time-window bonuses (työaikalisät) to them.
+ *
+ * All durations are real elapsed minutes computed from absolute instants, so
+ * DST transitions are handled correctly (a 22:00–06:00 night shift is 7 h on
+ * the spring-forward night and 9 h on the fall-back night).
+ *
+ * Pure TypeScript: no React, no DOM.
+ */
+import { TZDate, tzOffset } from '@date-fns/tz';
+import { isFinnishPublicHoliday } from './holidays';
+import { dec, rateTimesMinutes } from './money';
+import type { BonusAllocation, BonusRule, CalendarEntry, ShiftSegment } from './types';
+
+export const HELSINKI_TZ = 'Europe/Helsinki';
+const MINUTE_MS = 60_000;
+const MAX_SHIFT_MINUTES = 24 * 60;
+
+function pad(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+function parseInstant(iso: string, label: string): number {
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) throw new Error(`Invalid ${label} timestamp: "${iso}"`);
+  return t;
+}
+
+function parseLocalDate(localDate: string): [number, number, number] {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(localDate);
+  if (!m) throw new Error(`Invalid local date (expected YYYY-MM-DD): "${localDate}"`);
+  return [Number(m[1]), Number(m[2]), Number(m[3])];
+}
+
+/** Local date (YYYY-MM-DD, Europe/Helsinki) of an instant. */
+function localDateOfMs(ms: number): string {
+  const d = new TZDate(ms, HELSINKI_TZ);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/** Instant (ms) of a local wall-clock time on a local date in Europe/Helsinki. */
+function localInstant(localDate: string, hours: number, minutes: number): number {
+  const [y, mo, d] = parseLocalDate(localDate);
+  return new TZDate(y, mo - 1, d, hours, minutes, HELSINKI_TZ).getTime();
+}
+
+/** Instant of local midnight starting the day after `localDate`. */
+function nextLocalMidnight(localDate: string): number {
+  return localInstant(localDate, 24, 0); // TZDate normalises 24:00 to next day 00:00
+}
+
+/** ISO string with the Helsinki UTC offset, e.g. 2026-03-29T00:00:00+02:00. */
+function toHelsinkiIso(ms: number): string {
+  const d = new TZDate(ms, HELSINKI_TZ);
+  const off = tzOffset(HELSINKI_TZ, new Date(ms));
+  const sign = off < 0 ? '-' : '+';
+  const abs = Math.abs(off);
+  return (
+    `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` +
+    `T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}` +
+    `${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`
+  );
+}
+
+/** Local date (YYYY-MM-DD) in Europe/Helsinki of an ISO timestamp with offset. */
+export function localDateOf(iso: string): string {
+  return localDateOfMs(parseInstant(iso, 'ISO'));
+}
+
+/** ISO weekday 1 (Mon) .. 7 (Sun) of a YYYY-MM-DD date. */
+export function isoWeekdayOf(localDate: string): number {
+  const [y, m, d] = parseLocalDate(localDate);
+  const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  return dow === 0 ? 7 : dow;
+}
+
+/**
+ * Distributes `total` integer units across `weights` proportionally using the
+ * largest-remainder method so the parts sum exactly to `total`.
+ * Ties are resolved in favour of the earlier index.
+ */
+function apportion(total: number, weights: number[]): number[] {
+  const sum = weights.reduce((a, b) => a + b, 0);
+  if (sum === 0) return weights.map(() => 0);
+  const parts = weights.map((w) => Math.floor((total * w) / sum));
+  const remainders = weights.map((w, i) => ({ i, r: total * w - parts[i] * sum }));
+  let left = total - parts.reduce((a, b) => a + b, 0);
+  remainders.sort((a, b) => b.r - a.r || a.i - b.i);
+  for (const { i } of remainders) {
+    if (left <= 0) break;
+    parts[i] += 1;
+    left -= 1;
+  }
+  return parts;
+}
+
+/**
+ * Splits a WORK_SHIFT at every local midnight (Europe/Helsinki).
+ * `unpaidBreakMinutes` is deducted proportionally to each segment's gross
+ * length (largest remainder, so integer minutes sum exactly). A break longer
+ * than the shift is clamped to the shift length.
+ */
+export function splitShift(
+  entry: CalendarEntry,
+  isPublicHoliday: (localDate: string) => boolean = isFinnishPublicHoliday,
+): ShiftSegment[] {
+  if (!entry.startIso || !entry.endIso) {
+    throw new Error(`Shift ${entry.id}: startIso and endIso are required`);
+  }
+  const start = parseInstant(entry.startIso, 'start');
+  const end = parseInstant(entry.endIso, 'end');
+  if (end <= start) {
+    throw new Error(`Shift ${entry.id}: end (${entry.endIso}) must be after start (${entry.startIso})`);
+  }
+  if (end - start > MAX_SHIFT_MINUTES * MINUTE_MS) {
+    throw new Error(`Shift ${entry.id}: shift longer than 24 hours is not supported`);
+  }
+
+  const raw: Array<{ start: number; end: number; localDate: string; gross: number }> = [];
+  let cursor = start;
+  while (cursor < end) {
+    const localDate = localDateOfMs(cursor);
+    const segEnd = Math.min(end, nextLocalMidnight(localDate));
+    raw.push({ start: cursor, end: segEnd, localDate, gross: Math.round((segEnd - cursor) / MINUTE_MS) });
+    cursor = segEnd;
+  }
+
+  const grossTotal = raw.reduce((a, s) => a + s.gross, 0);
+  const breakMinutes = Math.min(Math.max(0, Math.round(entry.unpaidBreakMinutes ?? 0)), grossTotal);
+  const breakShares = apportion(breakMinutes, raw.map((s) => s.gross));
+
+  return raw.map((s, i) => ({
+    entryId: entry.id,
+    startIso: toHelsinkiIso(s.start),
+    endIso: toHelsinkiIso(s.end),
+    localDate: s.localDate,
+    isoWeekday: isoWeekdayOf(s.localDate),
+    isPublicHoliday: isPublicHoliday(s.localDate),
+    minutes: s.gross - breakShares[i],
+  }));
+}
+
+function parseHHmm(t: string): [number, number] {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(t);
+  if (!m) throw new Error(`Invalid time (expected HH:mm): "${t}"`);
+  const h = Number(m[1]);
+  const min = Number(m[2]);
+  if (h > 24 || min > 59 || (h === 24 && min !== 0)) throw new Error(`Invalid time: "${t}"`);
+  return [h, min];
+}
+
+function toMinutesOfDay(t: string): number {
+  const [h, m] = parseHHmm(t);
+  return h * 60 + m;
+}
+
+/**
+ * Local wall-clock windows of a rule on one local date, as [startMs, endMs).
+ * Wrap-around windows (endTime <= startTime, e.g. 22:00–06:00) are treated as
+ * two windows on the SAME local date: [00:00, end) and [start, 24:00). This
+ * keeps eligibility decided per local date (the early-morning part is judged by
+ * its own day's weekday/holiday status), which matches how Finnish TES rules
+ * are normally written (night bonus "Mon–Sat 00–06").
+ */
+function ruleWindows(rule: BonusRule, localDate: string): Array<[number, number]> {
+  const s = toMinutesOfDay(rule.startTime);
+  const e = toMinutesOfDay(rule.endTime);
+  const at = (mins: number) => localInstant(localDate, Math.floor(mins / 60), mins % 60);
+  if (e > s) return [[at(s), at(e)]];
+  const windows: Array<[number, number]> = [];
+  if (e > 0) windows.push([at(0), at(e)]);
+  windows.push([at(s), at(24 * 60)]);
+  return windows;
+}
+
+function isEligible(rule: BonusRule, seg: ShiftSegment): boolean {
+  if (rule.excludeOnPublicHoliday && seg.isPublicHoliday) return false;
+  if (rule.daysOfWeek.includes(seg.isoWeekday)) return true;
+  return rule.appliesOnPublicHoliday && seg.isPublicHoliday;
+}
+
+/**
+ * For each segment and rule, computes the minutes of the segment inside the
+ * rule's local window and the resulting bonus amount.
+ *
+ * Break handling: the raw window overlap is scaled by netMinutes / grossMinutes
+ * of the segment (integer, round half up), so unpaid breaks reduce bonus minutes
+ * proportionally. Rules without a value for `region` are skipped. Zero-minute
+ * allocations are omitted.
+ */
+export function allocateBonuses(
+  segments: ShiftSegment[],
+  rules: BonusRule[],
+  region: string,
+  baseHourlyRate: number,
+): BonusAllocation[] {
+  const out: BonusAllocation[] = [];
+  for (const seg of segments) {
+    const segStart = parseInstant(seg.startIso, 'segment start');
+    const segEnd = parseInstant(seg.endIso, 'segment end');
+    const gross = Math.round((segEnd - segStart) / MINUTE_MS);
+    if (gross <= 0 || seg.minutes <= 0) continue;
+
+    for (const rule of rules) {
+      const value = rule.valueByRegion[region];
+      if (value === undefined || value === null) continue;
+      if (!isEligible(rule, seg)) continue;
+
+      let overlapMs = 0;
+      for (const [ws, we] of ruleWindows(rule, seg.localDate)) {
+        const o = Math.min(segEnd, we) - Math.max(segStart, ws);
+        if (o > 0) overlapMs += o;
+      }
+      const overlap = Math.round(overlapMs / MINUTE_MS);
+      // round half up of overlap * net / gross using integer math
+      const minutes = Math.floor((2 * overlap * seg.minutes + gross) / (2 * gross));
+      if (minutes <= 0) continue;
+
+      const ratePerHour = rule.type === 'FIXED_EUR' ? dec(value) : dec(value).times(baseHourlyRate);
+      out.push({
+        ruleId: rule.id,
+        nameKey: rule.nameKey,
+        entryId: seg.entryId,
+        localDate: seg.localDate,
+        minutes,
+        amount: rateTimesMinutes(ratePerHour, minutes),
+      });
+    }
+  }
+  return out;
+}

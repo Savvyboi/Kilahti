@@ -1,0 +1,271 @@
+{
+  "app": {
+    "name": "Kilahti",
+    "tagline": "Tarkista vuorotyöpalkkasi – yksityisesti omalla laitteellasi",
+    "disclaimer": "Laskelmat ovat suuntaa antavia arvioita henkilökohtaista tarkistusta varten, eivätkä ne ole oikeudellisesti sitovaa palkanlaskentaa tai neuvontaa. Tarkista epäselvät kohdat työnantajaltasi, luottamusmieheltä tai liitostasi.",
+    "disclaimerShort": "Arvio – ei oikeudellisesti sitova.",
+    "privacy": "Kaikki tiedot tallentuvat vain tähän selaimeen. Mitään ei lähetetä palvelimelle."
+  },
+  "nav": {
+    "calendar": "Kalenteri",
+    "payslip": "Palkkalaskelma",
+    "verify": "Tarkistus",
+    "profile": "Profiili"
+  },
+  "language": {
+    "label": "Kieli",
+    "fi": "Suomi",
+    "en": "English",
+    "sv": "Svenska"
+  },
+  "entryType": {
+    "WORK_SHIFT": "Työvuoro",
+    "SICK_LEAVE": "Sairausloma",
+    "ANNUAL_LEAVE": "Vuosiloma",
+    "PAID_ABSENCE": "Palkallinen poissaolo",
+    "UNPAID_LEAVE": "Palkaton vapaa"
+  },
+  "weekday": {
+    "1": "maanantai",
+    "2": "tiistai",
+    "3": "keskiviikko",
+    "4": "torstai",
+    "5": "perjantai",
+    "6": "lauantai",
+    "7": "sunnuntai"
+  },
+  "weekdayShort": {
+    "1": "ma",
+    "2": "ti",
+    "3": "ke",
+    "4": "to",
+    "5": "pe",
+    "6": "la",
+    "7": "su"
+  },
+  "month": {
+    "1": "tammikuu",
+    "2": "helmikuu",
+    "3": "maaliskuu",
+    "4": "huhtikuu",
+    "5": "toukokuu",
+    "6": "kesäkuu",
+    "7": "heinäkuu",
+    "8": "elokuu",
+    "9": "syyskuu",
+    "10": "lokakuu",
+    "11": "marraskuu",
+    "12": "joulukuu"
+  },
+  "bonus": {
+    "evening": "Iltalisä",
+    "night": "Yölisä",
+    "saturday": "Lauantailisä",
+    "sunday": "Sunnuntaikorvaus"
+  },
+  "payslip": {
+    "title": "Palkkalaskelma",
+    "period": "Palkkakausi",
+    "base": "Peruspalkka",
+    "sick": "Sairausajan palkka",
+    "holiday": "Lomapalkka",
+    "holidayBonus": "Lomaraha",
+    "paidAbsence": "Palkallinen poissaolo",
+    "overtime": {
+      "50": "Ylityö 50 %",
+      "100": "Ylityö 100 %"
+    },
+    "personalBonus": "Henkilökohtainen lisä",
+    "responsibilityBonus": "Vastuulisä",
+    "sunday": "Sunnuntaikorvaus",
+    "gross": "Bruttopalkka",
+    "net": "Nettopalkka (arvio)",
+    "deductionsTotal": "Vähennykset yhteensä",
+    "workedHours": "Tehdyt tunnit",
+    "quantity": "Määrä",
+    "rate": "À-hinta",
+    "amount": "Summa",
+    "baseRate": "Tuntipalkka",
+    "noEntries": "Valitulle kaudelle ei ole merkintöjä.",
+    "unpaidLeave": "Palkaton vapaa"
+  },
+  "deduction": {
+    "title": "Vähennykset",
+    "withholding": "Ennakonpidätys",
+    "tyel": "Työeläkemaksu (TyEL)",
+    "unemployment": "Työttömyysvakuutusmaksu",
+    "union": "Ammattiliiton jäsenmaksu"
+  },
+  "holiday": {
+    "newYear": "Uudenvuodenpäivä",
+    "epiphany": "Loppiainen",
+    "goodFriday": "Pitkäperjantai",
+    "easterSaturday": "Pääsiäislauantai",
+    "easterSunday": "Pääsiäispäivä",
+    "easterMonday": "2. pääsiäispäivä",
+    "mayDay": "Vappu",
+    "ascension": "Helatorstai",
+    "pentecost": "Helluntaipäivä",
+    "midsummerEve": "Juhannusaatto",
+    "midsummerDay": "Juhannuspäivä",
+    "allSaints": "Pyhäinpäivä",
+    "independenceDay": "Itsenäisyyspäivä",
+    "christmasEve": "Jouluaatto",
+    "christmasDay": "Joulupäivä",
+    "stPhilipsDay": "Tapaninpäivä",
+    "newYearsEve": "Uudenvuodenaatto"
+  },
+  "verify": {
+    "title": "Palkkalaskelman tarkistus",
+    "intro": "Syötä työnantajan palkkalaskelman rivit, niin vertaamme niitä laskelmaamme.",
+    "calculated": "Laskettu",
+    "employer": "Työnantajan laskelma",
+    "difference": "Erotus",
+    "tolerance": "Sallittu ero ±{{amount}} €",
+    "allOk": "Palkkalaskelma vastaa laskelmaamme.",
+    "hasDiscrepancies": "Palkkalaskelmassa on eroja laskelmaamme verrattuna.",
+    "totalDifference": "Erotus yhteensä",
+    "addLine": "Lisää rivi",
+    "disputeMessage": "Viestiluonnos palkanlaskentaan",
+    "copyMessage": "Kopioi viesti",
+    "status": {
+      "OK": "Kunnossa",
+      "UNDERPAID": "Maksettu liian vähän",
+      "OVERPAID": "Maksettu liikaa",
+      "MISSING_ON_PAYSLIP": "Puuttuu palkkalaskelmasta",
+      "NOT_CALCULATED": "Ei laskettu"
+    }
+  },
+  "warning": {
+    "waitingDay": "Ensimmäinen sairauspäivä on karenssipäivä, eikä siltä makseta palkkaa.",
+    "noTesRate": "Työehtosopimuksesta ei löytynyt palkkaa valinnoillesi. Syötä tuntipalkka käsin.",
+    "overlappingShifts": "Työvuorot menevät päällekkäin.",
+    "missingShiftTimes": "Työvuorolta puuttuu alkamis- tai päättymisaika.",
+    "shiftTooLong": "Työvuoro on epätavallisen pitkä. Tarkista kellonajat.",
+    "tesNotValid": "Valittu työehtosopimus ei ole voimassa koko palkkakaudella.",
+    "sickPayLimitExceeded": "Sairausajan palkallinen jakso on ylittynyt. Loppuosalta maksetaan yleensä Kelan sairauspäivärahaa.",
+    "holidayPayEstimated": "Lomapalkka on arvioitu peruspalkan perusteella.",
+    "noTaxCard": "Verokorttia ei ole syötetty, joten nettopalkkaa ei laskettu.",
+    "unionFeeConflict": "Jäsenmaksulle on annettu sekä prosentti että kiinteä summa. Käytetään prosenttia."
+  },
+  "profile": {
+    "title": "Profiili",
+    "setupTitle": "Määritä työsuhteesi tiedot",
+    "tes": "Työehtosopimus (TES)",
+    "tesCustom": "Oma TES",
+    "tesSearch": "Hae työehtosopimusta",
+    "jobTitle": "Ammattinimike",
+    "vaativuustaso": "Vaativuustaso / palkkaryhmä",
+    "experienceYears": "Palvelusvuodet",
+    "region": {
+      "label": "Alue",
+      "PKS": "Pääkaupunkiseutu",
+      "MUU_SUOMI": "Muu Suomi",
+      "KL_1": "Kalleusluokka I",
+      "KL_2": "Kalleusluokka II"
+    },
+    "employmentType": {
+      "label": "Palkkamuoto",
+      "HOURLY": "Tuntipalkka",
+      "MONTHLY": "Kuukausipalkka"
+    },
+    "workingTimeModel": {
+      "label": "Työaikamuoto",
+      "GENERAL": "Yleistyöaika",
+      "PERIOD_2W": "Jaksotyö, 2 viikkoa",
+      "PERIOD_3W": "Jaksotyö, 3 viikkoa"
+    },
+    "ageGroup": {
+      "label": "Ikäryhmä",
+      "UNDER_18": "Alle 18-vuotias",
+      "18_TO_64": "18–64-vuotias",
+      "65_PLUS": "65 vuotta täyttänyt"
+    },
+    "employmentStartDate": "Työsuhteen alkamispäivä",
+    "tesMinimum": "TES:n mukainen vähimmäispalkka",
+    "effectiveRate": "Käytettävä palkka",
+    "manualBaseRateOverride": "Oma tunti- tai kuukausipalkka",
+    "personalBonus": "Henkilökohtainen lisä",
+    "responsibilityBonus": "Vastuulisä",
+    "taxCard": {
+      "enable": "Lasketaanko verot ja nettopalkka?",
+      "baseRate": "Perusprosentti",
+      "additionalRate": "Lisäprosentti",
+      "annualIncomeLimit": "Tuloraja",
+      "help": "Löydät tiedot verokortistasi tai OmaVerosta."
+    },
+    "unionFee": {
+      "label": "Ammattiliiton jäsenmaksu",
+      "none": "Ei jäsenmaksua",
+      "rate": "Prosenttia bruttopalkasta",
+      "fixed": "Kiinteä summa (€)"
+    }
+  },
+  "calendar": {
+    "title": "Kalenteri",
+    "today": "Tänään",
+    "previousMonth": "Edellinen kuukausi",
+    "nextMonth": "Seuraava kuukausi",
+    "addEntry": "Lisää merkintä",
+    "editEntry": "Muokkaa merkintää",
+    "entryType": "Merkinnän tyyppi",
+    "startTime": "Alkaa",
+    "endTime": "Päättyy",
+    "unpaidBreak": "Palkaton tauko (min)",
+    "paidHours": "Palkalliset tunnit",
+    "notes": "Muistiinpanot",
+    "noEntries": "Ei merkintöjä",
+    "publicHoliday": "Arkipyhä"
+  },
+  "shiftTemplate": {
+    "title": "Vuoropohjat",
+    "name": "Nimi",
+    "color": "Väri",
+    "new": "Uusi vuoropohja",
+    "apply": "Käytä vuoropohjaa"
+  },
+  "backup": {
+    "title": "Varmuuskopio",
+    "description": "Tallenna tietosi tiedostoon tai palauta ne aiemmin tehdystä varmuuskopiosta.",
+    "export": "Vie varmuuskopio",
+    "import": "Tuo varmuuskopio",
+    "modeReplace": "Korvaa nykyiset tiedot",
+    "modeMerge": "Yhdistä nykyisiin tietoihin",
+    "replaceWarning": "Kaikki nykyiset tiedot korvataan varmuuskopion tiedoilla. Toimintoa ei voi perua.",
+    "success": "Varmuuskopio palautettiin.",
+    "error": "Varmuuskopion tuonti epäonnistui."
+  },
+  "validation": {
+    "required": "Pakollinen kenttä",
+    "invalidTime": "Anna aika muodossa HH:mm",
+    "invalidDate": "Virheellinen päivämäärä",
+    "invalidNumber": "Anna kelvollinen luku",
+    "endBeforeStart": "Päättymisajan on oltava alkamisajan jälkeen"
+  },
+  "unit": {
+    "hours": "{{count}} h",
+    "minutes": "{{count}} min",
+    "days_one": "{{count}} päivä",
+    "days_other": "{{count}} päivää",
+    "perHour": "€/h",
+    "perMonth": "€/kk"
+  },
+  "common": {
+    "save": "Tallenna",
+    "cancel": "Peruuta",
+    "delete": "Poista",
+    "edit": "Muokkaa",
+    "add": "Lisää",
+    "close": "Sulje",
+    "confirm": "Vahvista",
+    "back": "Takaisin",
+    "next": "Seuraava",
+    "export": "Vie",
+    "import": "Tuo",
+    "yes": "Kyllä",
+    "no": "Ei",
+    "optional": "valinnainen",
+    "loading": "Ladataan…",
+    "confirmDelete": "Haluatko varmasti poistaa tämän?"
+  }
+}

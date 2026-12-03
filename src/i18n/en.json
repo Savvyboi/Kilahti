@@ -1,0 +1,271 @@
+{
+  "app": {
+    "name": "Kilahti",
+    "tagline": "Check your shift-work pay – privately, on your own device",
+    "disclaimer": "Calculations are estimates for personal verification only and are not legally binding payroll advice. Check anything unclear with your employer, shop steward or union.",
+    "disclaimerShort": "Estimate – not legally binding.",
+    "privacy": "All data is stored only in this browser. Nothing is sent to a server."
+  },
+  "nav": {
+    "calendar": "Calendar",
+    "payslip": "Payslip",
+    "verify": "Verify",
+    "profile": "Profile"
+  },
+  "language": {
+    "label": "Language",
+    "fi": "Suomi",
+    "en": "English",
+    "sv": "Svenska"
+  },
+  "entryType": {
+    "WORK_SHIFT": "Work shift",
+    "SICK_LEAVE": "Sick leave",
+    "ANNUAL_LEAVE": "Annual leave",
+    "PAID_ABSENCE": "Paid absence",
+    "UNPAID_LEAVE": "Unpaid leave"
+  },
+  "weekday": {
+    "1": "Monday",
+    "2": "Tuesday",
+    "3": "Wednesday",
+    "4": "Thursday",
+    "5": "Friday",
+    "6": "Saturday",
+    "7": "Sunday"
+  },
+  "weekdayShort": {
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri",
+    "6": "Sat",
+    "7": "Sun"
+  },
+  "month": {
+    "1": "January",
+    "2": "February",
+    "3": "March",
+    "4": "April",
+    "5": "May",
+    "6": "June",
+    "7": "July",
+    "8": "August",
+    "9": "September",
+    "10": "October",
+    "11": "November",
+    "12": "December"
+  },
+  "bonus": {
+    "evening": "Evening bonus",
+    "night": "Night bonus",
+    "saturday": "Saturday bonus",
+    "sunday": "Sunday compensation"
+  },
+  "payslip": {
+    "title": "Payslip",
+    "period": "Pay period",
+    "base": "Base pay",
+    "sick": "Sick pay",
+    "holiday": "Holiday pay",
+    "holidayBonus": "Holiday bonus",
+    "paidAbsence": "Paid absence",
+    "overtime": {
+      "50": "Overtime 50%",
+      "100": "Overtime 100%"
+    },
+    "personalBonus": "Personal bonus",
+    "responsibilityBonus": "Responsibility bonus",
+    "sunday": "Sunday compensation",
+    "gross": "Gross pay",
+    "net": "Net pay (estimate)",
+    "deductionsTotal": "Total deductions",
+    "workedHours": "Hours worked",
+    "quantity": "Quantity",
+    "rate": "Rate",
+    "amount": "Amount",
+    "baseRate": "Hourly rate",
+    "noEntries": "No entries for the selected period.",
+    "unpaidLeave": "Unpaid leave"
+  },
+  "deduction": {
+    "title": "Deductions",
+    "withholding": "Tax withholding",
+    "tyel": "Pension contribution (TyEL)",
+    "unemployment": "Unemployment insurance",
+    "union": "Union membership fee"
+  },
+  "holiday": {
+    "newYear": "New Year's Day",
+    "epiphany": "Epiphany",
+    "goodFriday": "Good Friday",
+    "easterSaturday": "Holy Saturday",
+    "easterSunday": "Easter Sunday",
+    "easterMonday": "Easter Monday",
+    "mayDay": "May Day",
+    "ascension": "Ascension Day",
+    "pentecost": "Whit Sunday",
+    "midsummerEve": "Midsummer Eve",
+    "midsummerDay": "Midsummer Day",
+    "allSaints": "All Saints' Day",
+    "independenceDay": "Independence Day",
+    "christmasEve": "Christmas Eve",
+    "christmasDay": "Christmas Day",
+    "stPhilipsDay": "St. Stephen's Day",
+    "newYearsEve": "New Year's Eve"
+  },
+  "verify": {
+    "title": "Payslip verification",
+    "intro": "Enter the lines from your employer's payslip and we'll compare them with our calculation.",
+    "calculated": "Calculated",
+    "employer": "Employer payslip",
+    "difference": "Difference",
+    "tolerance": "Tolerance ±{{amount}} €",
+    "allOk": "The payslip matches our calculation.",
+    "hasDiscrepancies": "The payslip differs from our calculation.",
+    "totalDifference": "Total difference",
+    "addLine": "Add line",
+    "disputeMessage": "Draft message to payroll",
+    "copyMessage": "Copy message",
+    "status": {
+      "OK": "OK",
+      "UNDERPAID": "Underpaid",
+      "OVERPAID": "Overpaid",
+      "MISSING_ON_PAYSLIP": "Missing from payslip",
+      "NOT_CALCULATED": "Not calculated"
+    }
+  },
+  "warning": {
+    "waitingDay": "The first sick day is an unpaid waiting day.",
+    "noTesRate": "No pay rate was found in the collective agreement for your selections. Please enter your rate manually.",
+    "overlappingShifts": "Shifts overlap.",
+    "missingShiftTimes": "The shift is missing a start or end time.",
+    "shiftTooLong": "The shift is unusually long. Please check the times.",
+    "tesNotValid": "The selected collective agreement is not valid for the whole pay period.",
+    "sickPayLimitExceeded": "The paid sick-leave period has been exceeded. The remainder is usually covered by Kela sickness allowance.",
+    "holidayPayEstimated": "Holiday pay is estimated from your base pay.",
+    "noTaxCard": "No tax card entered, so net pay was not calculated.",
+    "unionFeeConflict": "Both a percentage and a fixed union fee were given. The percentage is used."
+  },
+  "profile": {
+    "title": "Profile",
+    "setupTitle": "Set up your employment details",
+    "tes": "Collective agreement (TES)",
+    "tesCustom": "Custom TES",
+    "tesSearch": "Search collective agreements",
+    "jobTitle": "Job title",
+    "vaativuustaso": "Job complexity level / pay group",
+    "experienceYears": "Years of experience",
+    "region": {
+      "label": "Region",
+      "PKS": "Helsinki capital region",
+      "MUU_SUOMI": "Rest of Finland",
+      "KL_1": "Cost-of-living class I",
+      "KL_2": "Cost-of-living class II"
+    },
+    "employmentType": {
+      "label": "Pay type",
+      "HOURLY": "Hourly pay",
+      "MONTHLY": "Monthly salary"
+    },
+    "workingTimeModel": {
+      "label": "Working-time model",
+      "GENERAL": "Regular working hours",
+      "PERIOD_2W": "Period work, 2 weeks",
+      "PERIOD_3W": "Period work, 3 weeks"
+    },
+    "ageGroup": {
+      "label": "Age group",
+      "UNDER_18": "Under 18",
+      "18_TO_64": "18–64",
+      "65_PLUS": "65 or older"
+    },
+    "employmentStartDate": "Employment start date",
+    "tesMinimum": "Collective agreement minimum wage",
+    "effectiveRate": "Rate used",
+    "manualBaseRateOverride": "Your own hourly or monthly rate",
+    "personalBonus": "Personal bonus",
+    "responsibilityBonus": "Responsibility bonus",
+    "taxCard": {
+      "enable": "Include tax and net pay estimate?",
+      "baseRate": "Base withholding rate",
+      "additionalRate": "Additional rate",
+      "annualIncomeLimit": "Annual income limit",
+      "help": "You can find these on your tax card or in MyTax (OmaVero)."
+    },
+    "unionFee": {
+      "label": "Union membership fee",
+      "none": "No union fee",
+      "rate": "Percentage of gross pay",
+      "fixed": "Fixed amount (€)"
+    }
+  },
+  "calendar": {
+    "title": "Calendar",
+    "today": "Today",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "addEntry": "Add entry",
+    "editEntry": "Edit entry",
+    "entryType": "Entry type",
+    "startTime": "Start",
+    "endTime": "End",
+    "unpaidBreak": "Unpaid break (min)",
+    "paidHours": "Paid hours",
+    "notes": "Notes",
+    "noEntries": "No entries",
+    "publicHoliday": "Public holiday"
+  },
+  "shiftTemplate": {
+    "title": "Shift templates",
+    "name": "Name",
+    "color": "Colour",
+    "new": "New shift template",
+    "apply": "Use template"
+  },
+  "backup": {
+    "title": "Backup",
+    "description": "Save your data to a file or restore it from an earlier backup.",
+    "export": "Export backup",
+    "import": "Import backup",
+    "modeReplace": "Replace current data",
+    "modeMerge": "Merge with current data",
+    "replaceWarning": "All current data will be replaced with the backup. This cannot be undone.",
+    "success": "Backup restored.",
+    "error": "Importing the backup failed."
+  },
+  "validation": {
+    "required": "Required field",
+    "invalidTime": "Enter a time as HH:mm",
+    "invalidDate": "Invalid date",
+    "invalidNumber": "Enter a valid number",
+    "endBeforeStart": "End time must be after start time"
+  },
+  "unit": {
+    "hours": "{{count}} h",
+    "minutes": "{{count}} min",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "perHour": "€/h",
+    "perMonth": "€/month"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "close": "Close",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "export": "Export",
+    "import": "Import",
+    "yes": "Yes",
+    "no": "No",
+    "optional": "optional",
+    "loading": "Loading…",
+    "confirmDelete": "Are you sure you want to delete this?"
+  }
+}

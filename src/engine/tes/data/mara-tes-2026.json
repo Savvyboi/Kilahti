@@ -1,0 +1,752 @@
+{
+  "id": "mara-tes-2026",
+  "name": {
+    "fi": "Matkailu-, ravintola- ja vapaa-ajan palveluja koskeva TES (MaRaVa)",
+    "en": "Hospitality, restaurant and leisure services collective agreement (MaRaVa)",
+    "sv": "Kollektivavtal för turism-, restaurang- och fritidstjänster"
+  },
+  "union": "PAM",
+  "industry": "hospitality",
+  "validFrom": "2026-06-01",
+  "validTo": "2027-06-30",
+  "sourceNote": "Hourly pay tables for employees (groups 1–5) and supervisors (groups 1–6) valid from 2026-06-01; experience steps 0–2 / over 2 / over 5 / over 10 years mapped to minYears 0 / 2 / 5 / 10. Nationwide pay (no regional difference): PKS and MUU_SUOMI carry identical values. Supplements (2026-06-01): evening 18–24 1.40 €/h, night 00–06 2.37 €/h, doubled on Sundays and public holidays (2.80 / 4.74). Grocery-store supplements not modelled. Working time 112.5 h / 3 weeks (37.5 h/week); overtime over 120 h / 3 weeks: first 18 h +50 %, then +100 %. Monthly divisor 159 inferred from the published monthly/hourly pairs. Sick pay: 1–4 months waiting period (1+9 days), then 28/35/42/56 days. Sources: PAM Taskutes MaRaVa ENG https://www.pam.fi/wp-content/uploads/2026/06/Taskutes_MaRaVa_ENG.pdf. Job title placement follows the TES examples (indicative). Verify against the official TES.",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 159,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "TT1",
+      "label": {
+        "fi": "Työntekijät, palkkaryhmä 1",
+        "en": "Employees, pay group 1",
+        "sv": "Arbetstagare, lönegrupp 1"
+      },
+      "jobTitles": [
+        {
+          "id": "apulainen",
+          "fi": "Apulainen",
+          "en": "Assistant",
+          "sv": "Biträde"
+        },
+        {
+          "id": "kantaja",
+          "fi": "Kantaja",
+          "en": "Porter (assistant)",
+          "sv": "Bärare"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 11.97,
+            "MUU_SUOMI": 11.97
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 12.28,
+            "MUU_SUOMI": 12.28
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 12.58,
+            "MUU_SUOMI": 12.58
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 12.91,
+            "MUU_SUOMI": 12.91
+          }
+        }
+      ]
+    },
+    {
+      "id": "TT2",
+      "label": {
+        "fi": "Työntekijät, palkkaryhmä 2",
+        "en": "Employees, pay group 2",
+        "sv": "Arbetstagare, lönegrupp 2"
+      },
+      "jobTitles": [
+        {
+          "id": "tarjoilija-kahvila",
+          "fi": "Tarjoilija (kahvila, pikaruoka, A-oikeudettomat)",
+          "en": "Waiter (café / fast food)",
+          "sv": "Servitör (kafé)"
+        },
+        {
+          "id": "kassahoitaja-mara",
+          "fi": "Kassanhoitaja",
+          "en": "Cashier",
+          "sv": "Kassör"
+        },
+        {
+          "id": "kokki-pikaruoka",
+          "fi": "Kokki (kahvila, pikaruoka)",
+          "en": "Cook (café / fast food)",
+          "sv": "Kock (kafé)"
+        },
+        {
+          "id": "siivooja-mara",
+          "fi": "Siivooja",
+          "en": "Cleaner",
+          "sv": "Städare"
+        },
+        {
+          "id": "vastaanottotyontekija",
+          "fi": "Vastaanottotyöntekijä",
+          "en": "Reception worker",
+          "sv": "Receptionsarbetare"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 12.21,
+            "MUU_SUOMI": 12.21
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 12.51,
+            "MUU_SUOMI": 12.51
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 12.97,
+            "MUU_SUOMI": 12.97
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 13.58,
+            "MUU_SUOMI": 13.58
+          }
+        }
+      ]
+    },
+    {
+      "id": "TT3",
+      "label": {
+        "fi": "Työntekijät, palkkaryhmä 3",
+        "en": "Employees, pay group 3",
+        "sv": "Arbetstagare, lönegrupp 3"
+      },
+      "jobTitles": [
+        {
+          "id": "henkilostoravintolan-kokki",
+          "fi": "Henkilöstöravintolan kokki",
+          "en": "Staff restaurant cook",
+          "sv": "Personalrestaurangkock"
+        },
+        {
+          "id": "kerrossiivooja",
+          "fi": "Kerrossiivooja",
+          "en": "Floor attendant (housekeeping)",
+          "sv": "Våningsstäderska"
+        },
+        {
+          "id": "leipuri",
+          "fi": "Leipuri",
+          "en": "Baker",
+          "sv": "Bagare"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 12.97,
+            "MUU_SUOMI": 12.97
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 13.36,
+            "MUU_SUOMI": 13.36
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 13.74,
+            "MUU_SUOMI": 13.74
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 14.33,
+            "MUU_SUOMI": 14.33
+          }
+        }
+      ]
+    },
+    {
+      "id": "TT4",
+      "label": {
+        "fi": "Työntekijät, palkkaryhmä 4",
+        "en": "Employees, pay group 4",
+        "sv": "Arbetstagare, lönegrupp 4"
+      },
+      "jobTitles": [
+        {
+          "id": "tarjoilija",
+          "fi": "Tarjoilija",
+          "en": "Waiter",
+          "sv": "Servitör"
+        },
+        {
+          "id": "kokki",
+          "fi": "Kokki",
+          "en": "Cook",
+          "sv": "Kock"
+        },
+        {
+          "id": "kylmakko",
+          "fi": "Kylmäkkö",
+          "en": "Cold buffet cook",
+          "sv": "Kallskänka"
+        },
+        {
+          "id": "ovimies",
+          "fi": "Ovimies / järjestyksenvalvoja",
+          "en": "Doorman / bouncer",
+          "sv": "Dörrvakt"
+        },
+        {
+          "id": "vastaanottoapulainen",
+          "fi": "Vastaanottoapulainen",
+          "en": "Reception assistant",
+          "sv": "Receptionsassistent"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 13.7,
+            "MUU_SUOMI": 13.7
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 14.08,
+            "MUU_SUOMI": 14.08
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 14.51,
+            "MUU_SUOMI": 14.51
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 15.04,
+            "MUU_SUOMI": 15.04
+          }
+        }
+      ]
+    },
+    {
+      "id": "TT5",
+      "label": {
+        "fi": "Työntekijät, palkkaryhmä 5",
+        "en": "Employees, pay group 5",
+        "sv": "Arbetstagare, lönegrupp 5"
+      },
+      "jobTitles": [
+        {
+          "id": "hotellivirkailija",
+          "fi": "Hotellivirkailija",
+          "en": "Hotel receptionist",
+          "sv": "Hotellreceptionist"
+        },
+        {
+          "id": "portieeri",
+          "fi": "Portieeri",
+          "en": "Concierge",
+          "sv": "Portier"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 14.31,
+            "MUU_SUOMI": 14.31
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 14.63,
+            "MUU_SUOMI": 14.63
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 14.99,
+            "MUU_SUOMI": 14.99
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 15.43,
+            "MUU_SUOMI": 15.43
+          }
+        }
+      ]
+    },
+    {
+      "id": "ESI1",
+      "label": {
+        "fi": "Esihenkilöt, palkkaryhmä 1",
+        "en": "Supervisors, pay group 1",
+        "sv": "Förmän, lönegrupp 1"
+      },
+      "jobTitles": [
+        {
+          "id": "vuoropaallikko-keskiolut",
+          "fi": "Vuoropäällikkö (A-oikeudeton)",
+          "en": "Shift manager (low-alcohol venue)",
+          "sv": "Skiftchef (utan A-rättigheter)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 14.34,
+            "MUU_SUOMI": 14.34
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 14.73,
+            "MUU_SUOMI": 14.73
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 15.14,
+            "MUU_SUOMI": 15.14
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 15.57,
+            "MUU_SUOMI": 15.57
+          }
+        }
+      ]
+    },
+    {
+      "id": "ESI2",
+      "label": {
+        "fi": "Esihenkilöt, palkkaryhmä 2",
+        "en": "Supervisors, pay group 2",
+        "sv": "Förmän, lönegrupp 2"
+      },
+      "jobTitles": [
+        {
+          "id": "kerrosvastaava",
+          "fi": "Kerrosvastaava",
+          "en": "Floor manager",
+          "sv": "Våningsansvarig"
+        },
+        {
+          "id": "baarimestari",
+          "fi": "Baarimestari",
+          "en": "Bartender (bar manager)",
+          "sv": "Barmästare"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 15.06,
+            "MUU_SUOMI": 15.06
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 15.45,
+            "MUU_SUOMI": 15.45
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 15.91,
+            "MUU_SUOMI": 15.91
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 16.34,
+            "MUU_SUOMI": 16.34
+          }
+        }
+      ]
+    },
+    {
+      "id": "ESI3",
+      "label": {
+        "fi": "Esihenkilöt, palkkaryhmä 3",
+        "en": "Supervisors, pay group 3",
+        "sv": "Förmän, lönegrupp 3"
+      },
+      "jobTitles": [
+        {
+          "id": "vuoropaallikko",
+          "fi": "Vuoropäällikkö",
+          "en": "Shift manager",
+          "sv": "Skiftchef"
+        },
+        {
+          "id": "hovimestari",
+          "fi": "Hovimestari",
+          "en": "Head waiter",
+          "sv": "Hovmästare"
+        },
+        {
+          "id": "vastaanoton-esimies",
+          "fi": "Vastaanoton esimies",
+          "en": "Head of reception",
+          "sv": "Receptionschef"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 15.6,
+            "MUU_SUOMI": 15.6
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 16.01,
+            "MUU_SUOMI": 16.01
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 16.47,
+            "MUU_SUOMI": 16.47
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 16.93,
+            "MUU_SUOMI": 16.93
+          }
+        }
+      ]
+    },
+    {
+      "id": "ESI4",
+      "label": {
+        "fi": "Esihenkilöt, palkkaryhmä 4",
+        "en": "Supervisors, pay group 4",
+        "sv": "Förmän, lönegrupp 4"
+      },
+      "jobTitles": [
+        {
+          "id": "kahvilapaallikko",
+          "fi": "Kahvilapäällikkö",
+          "en": "Café manager",
+          "sv": "Kaféchef"
+        },
+        {
+          "id": "henkilostoravintolan-paallikko",
+          "fi": "Henkilöstöravintolan päällikkö",
+          "en": "Staff restaurant manager",
+          "sv": "Personalrestaurangchef"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 15.73,
+            "MUU_SUOMI": 15.73
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 16.14,
+            "MUU_SUOMI": 16.14
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 16.62,
+            "MUU_SUOMI": 16.62
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 17.06,
+            "MUU_SUOMI": 17.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "ESI5",
+      "label": {
+        "fi": "Esihenkilöt, palkkaryhmä 5",
+        "en": "Supervisors, pay group 5",
+        "sv": "Förmän, lönegrupp 5"
+      },
+      "jobTitles": [
+        {
+          "id": "keittiopaallikko",
+          "fi": "Keittiöpäällikkö",
+          "en": "Chef de cuisine",
+          "sv": "Köksmästare"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 16.5,
+            "MUU_SUOMI": 16.5
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 16.95,
+            "MUU_SUOMI": 16.95
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 17.46,
+            "MUU_SUOMI": 17.46
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 17.96,
+            "MUU_SUOMI": 17.96
+          }
+        }
+      ]
+    },
+    {
+      "id": "ESI6",
+      "label": {
+        "fi": "Esihenkilöt, palkkaryhmä 6",
+        "en": "Supervisors, pay group 6",
+        "sv": "Förmän, lönegrupp 6"
+      },
+      "jobTitles": [
+        {
+          "id": "ravintolapaallikko",
+          "fi": "Ravintolapäällikkö",
+          "en": "Restaurant manager",
+          "sv": "Restaurangchef"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 17.63,
+            "MUU_SUOMI": 17.63
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 18.02,
+            "MUU_SUOMI": 18.02
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 18.43,
+            "MUU_SUOMI": 18.43
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 18.84,
+            "MUU_SUOMI": 18.84
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 1.4,
+        "MUU_SUOMI": 1.4
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    },
+    {
+      "id": "evening-sunday",
+      "nameKey": "bonus.eveningSunday",
+      "daysOfWeek": [
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 2.8,
+        "MUU_SUOMI": 2.8
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "startTime": "00:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 2.37,
+        "MUU_SUOMI": 2.37
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    },
+    {
+      "id": "night-sunday",
+      "nameKey": "bonus.nightSunday",
+      "daysOfWeek": [
+        7
+      ],
+      "startTime": "00:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 4.74,
+        "MUU_SUOMI": 4.74
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5,
+    "period2wThresholdHours": 80,
+    "period3wThresholdHours": 120,
+    "periodFirstTierHours": 18,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 10
+      },
+      {
+        "minMonths": 4,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      },
+      {
+        "minMonths": 120,
+        "days": 56
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 1
+  },
+  "lomarahaRate": 0.5
+}
