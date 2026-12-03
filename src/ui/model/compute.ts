@@ -115,7 +115,11 @@ export interface PeriodResult {
   payslip: Payslip | null;
   paidHours: number;
   verification: VerificationResult | null;
-  /** Payslip line keys with a discrepancy. */
+  /**
+   * Payslip line keys where the employer's entered amount differs from ours.
+   * Lines the user has not filled in yet (MISSING_ON_PAYSLIP) are not flagged here,
+   * so the calendar does not light up while the payslip is half typed.
+   */
   flaggedKeys: Set<string>;
   /** Dates in the period whose own lines include a flagged key. */
   flaggedDates: Set<string>;
@@ -148,7 +152,7 @@ export function computePeriod(
   }
   const paidHours = payslip ? paidHoursOf(payslip.lines, payslip.workedMinutes) : 0;
   const verification = payslip && employerLines.length > 0 ? verifyPayslip(payslip, employerLines) : null;
-  const flaggedKeys = new Set((verification?.rows ?? []).filter(isDiscrepancy).map((r) => r.key));
+  const flaggedKeys = new Set((verification?.rows ?? []).filter((r) => r.employer !== null && isDiscrepancy(r)).map((r) => r.key));
   const flaggedDates = new Set<string>();
   if (flaggedKeys.size > 0) {
     for (let d = period.start; d <= period.end; d = addDays(d, 1)) {
