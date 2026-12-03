@@ -1,0 +1,384 @@
+{
+  "id": "huvipuisto-tes-2026",
+  "name": {
+    "fi": "Huvi-, teema- ja elämyspuistoja koskeva työehtosopimus",
+    "en": "Amusement, theme and adventure parks collective agreement"
+  },
+  "union": "PAM",
+  "industry": "amusement-parks",
+  "validFrom": "2026-05-01",
+  "validTo": "2028-03-31",
+  "sourceNote": "Hourly pay table valid from 2026-05-01 (groups A-E; A/B steps 0-6 mo, 6-12 mo, >1 y, >2 y, >5 y, >10 y mapped to minYears 0/0.5/1/2/5/10; C-E steps 0-1 y, >1, >2, >5, >10), agreement period 1.4.2025-31.3.2028. Sources: PAM wage table https://pam.fi/wp-content/uploads/2025/04/Huvipuisto_palkat_2025_2027.pdf and agreement text https://www.pam.fi/wp-content/uploads/2023/05/huvi_teema_elamys_TES_2025.pdf. Evening 1.49 and night 2.52 EUR/h from 2026-05-01, doubled on Sundays/holidays (2.98 / 5.04); Sunday/holiday work +100 %; no Saturday supplement; divisor 159 (para 7.4); hourly-paid regular time 120 h/3 weeks (40 h/week); overtime over 120 h/3 weeks first 18 h +50 %, then +100 %. Not modelled: 2-week system (80 h, first 12 h +50 %), Sunday-work compensation (para 9.4), alert pay, monthly-paid 112.5 h/3 weeks. Job titles are generic placeholders (pay-group table not read). Sick pay: 1+9 days under 2 months, then 28 / 35 (3 y) / 42 (5 y) / 56 (10 y) days. Whether the 2025-28 text is generally binding was not verified (Finlex lists Huvipuisto earlier versions).",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 159,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "HT-A",
+      "label": {
+        "fi": "Palkkaryhmä A",
+        "en": "Pay group A",
+        "sv": "Lönegrupp A"
+      },
+      "jobTitles": [
+        {
+          "id": "ht-a",
+          "fi": "Huvipuistotyöntekijä, ryhmä A",
+          "en": "Amusement park worker, group A"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 8.67
+          }
+        },
+        {
+          "minYears": 0.5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 9.54
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 10.65
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.05
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.42
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.82
+          }
+        }
+      ]
+    },
+    {
+      "id": "HT-B",
+      "label": {
+        "fi": "Palkkaryhmä B",
+        "en": "Pay group B",
+        "sv": "Lönegrupp B"
+      },
+      "jobTitles": [
+        {
+          "id": "ht-b",
+          "fi": "Huvipuistotyöntekijä, ryhmä B",
+          "en": "Amusement park worker, group B"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 9.92
+          }
+        },
+        {
+          "minYears": 0.5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 10.84
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.23
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.5
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.73
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.97
+          }
+        }
+      ]
+    },
+    {
+      "id": "HT-C",
+      "label": {
+        "fi": "Palkkaryhmä C",
+        "en": "Pay group C",
+        "sv": "Lönegrupp C"
+      },
+      "jobTitles": [
+        {
+          "id": "ht-c",
+          "fi": "Huvipuistotyöntekijä, ryhmä C",
+          "en": "Amusement park worker, group C"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.82
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.36
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.67
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.95
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.23
+          }
+        }
+      ]
+    },
+    {
+      "id": "HT-D",
+      "label": {
+        "fi": "Palkkaryhmä D",
+        "en": "Pay group D",
+        "sv": "Lönegrupp D"
+      },
+      "jobTitles": [
+        {
+          "id": "ht-d",
+          "fi": "Huvipuistotyöntekijä, ryhmä D",
+          "en": "Amusement park worker, group D"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.78
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.36
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.77
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.1
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.47
+          }
+        }
+      ]
+    },
+    {
+      "id": "HT-E",
+      "label": {
+        "fi": "Palkkaryhmä E",
+        "en": "Pay group E",
+        "sv": "Lönegrupp E"
+      },
+      "jobTitles": [
+        {
+          "id": "ht-e",
+          "fi": "Huvipuistotyöntekijä, ryhmä E",
+          "en": "Amusement park worker, group E"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.28
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.09
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.48
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.89
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.33
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.49
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    },
+    {
+      "id": "evening-sun",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.98
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "startTime": "00:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.52
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    },
+    {
+      "id": "night-sun",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        7
+      ],
+      "startTime": "00:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 5.04
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 24,
+    "dailyFirstTierHours": 0,
+    "dailyFirstTierMultiplier": 0,
+    "dailySecondTierMultiplier": 0,
+    "weeklyThresholdHours": 168,
+    "weeklyMultiplier": 0,
+    "period3wThresholdHours": 120,
+    "periodFirstTierHours": 18,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 10
+      },
+      {
+        "minMonths": 2,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      },
+      {
+        "minMonths": 120,
+        "days": 56
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 1
+  },
+  "lomarahaRate": 0.5
+}

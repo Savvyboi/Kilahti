@@ -1,0 +1,152 @@
+{
+  "id": "linja-autohenkilokunta-tes-2026",
+  "name": {
+    "fi": "Linja-autohenkilökunnan työehtosopimus",
+    "en": "Bus personnel collective agreement",
+    "sv": "Kollektivavtal för busspersonal"
+  },
+  "union": "AKT",
+  "industry": "transport",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Linja-autohenkilökunnan TES 2025-2028 (Finlex yleissitova text, valid 26.2.2025-31.1.2028), https://finlex.fi/api/media/collective-agreement-general-applicability-decision/670073/collectiveAgreement/Linjauth2502.pdf . Hourly table in force from 1.6.2026 (next step 1.6.2027); experience <4/4-8/8-12/>12 y mapped to minYears 0/4/8/12 (ticket collector 3 steps: <4/4-8/>8). Main table only (MUU_SUOMI); Helsinki-region and Turku municipal contract traffic have own pay annexes, NOT modelled. Pay is hourly / 2-week (80 h) period pay: monthlyToHourlyDivisor 173.33 is a placeholder (not stated in TES). Supplements: evening 18-22 +15 %, night 22-06 +20 %; Sunday/church holidays/Independence Day/May Day +100 %. Saturday supplement (10 %, 15-18 local traffic), day-off work +100 %, Christmas Day +200 %, U-tunnus / Tampere supplements, standby/call-out not modelled. Period work (80 h/2 wk): first 12 h over +50 %, then +100 %; broken period: first 2 h over 8 h +50 %, then +100 %. weeklyThresholdHours 48 / weeklyMultiplier 0.5 are placeholders. Lomaltapaluuraha 50 % of holiday pay. Verify against official TES.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 173.33,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "KUSKI",
+      "label": {
+        "fi": "Linja-autonkuljettaja",
+        "en": "Bus driver"
+      },
+      "jobTitles": [
+        {
+          "id": "linja-autonkuljettaja",
+          "fi": "Linja-autonkuljettaja",
+          "en": "Bus driver"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.69
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.94
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.44
+          }
+        },
+        {
+          "minYears": 12,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.78
+          }
+        }
+      ]
+    },
+    {
+      "id": "RAHASTAJA",
+      "label": {
+        "fi": "Rahastaja",
+        "en": "Ticket collector"
+      },
+      "jobTitles": [
+        {
+          "id": "rahastaja",
+          "fi": "Rahastaja",
+          "en": "Ticket collector"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.76
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.0
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.26
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 48,
+    "weeklyMultiplier": 0.5,
+    "period2wThresholdHours": 80,
+    "periodFirstTierHours": 12,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "lomarahaRate": 0.5
+}

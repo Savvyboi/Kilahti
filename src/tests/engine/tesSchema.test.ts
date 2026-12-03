@@ -97,8 +97,9 @@ describe('bundled TES data files', () => {
     'vartiointi-tes-2026',
   ];
 
-  it('registry loads all five TES files', () => {
-    expect(listTes().map((t) => t.id).sort()).toEqual([...ids].sort());
+  it('registry loads the five Tier 1 TES files', () => {
+    const loaded = listTes().map((t) => t.id);
+    for (const id of ids) expect(loaded).toContain(id);
   });
 
   it.each(Object.entries(rawFiles))('%s validates against TesSchemaZ', (path, json) => {

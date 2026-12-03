@@ -1,0 +1,231 @@
+{
+  "id": "elintarvikealojen-tes-2025",
+  "name": {
+    "fi": "Elintarvikealojen työehtosopimus",
+    "en": "Food industry collective agreement",
+    "sv": "Kollektivavtal för livsmedelsbranschen"
+  },
+  "union": "SEL",
+  "industry": "food",
+  "validFrom": "2026-05-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Elintarviketeollisuusliitto ry / Suomen Elintarviketyöläisten Liitto SEL ry, valid 14.4.2025-31.1.2028. Guide hourly pay (ohjetuntipalkat, age 18+, section 9.3) from 1.5.2026, PKS (Helsinki, Espoo, Vantaa, Kauniainen) / rest of Finland. Shift supplements section 10.2 from 1.5.2026: evening 2.15, night 4.31 EUR/h; applied here as 16-23 and 23-06 (the non-shift work windows; shift-work windows not verified) on all days. Overtime section 20: daily first 2 h +50 %, then +100 %; weekly first 8 h +50 %, then +100 %. Sunday uplift 1.0 follows the statutory 100 % Sunday premium (the TES text only references it). Monthly divisor 160 is the TES overtime divisor (hourly x 175 gives monthly pay). Not modelled: service-year supplements (10.1, 0.36-0.68 EUR/h), maintenance department tables (9.5), 100 % Saturday evening pay in continuous shift work (22), morning hours, major holiday pay (23), freezer supplement, youth rates, sick pay. Pay group placement is by tenure of new employees (group 1 first 6 months etc.); job titles are generic. Sources: https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/682885/collectiveAgreement/Elintarv2504.pdf . Verify against the official TES.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "PR1",
+      "label": {
+        "fi": "Palkkaryhmä 1",
+        "en": "Pay group 1",
+        "sv": "Lönegrupp 1"
+      },
+      "jobTitles": [
+        {
+          "id": "pr1-tyontekija",
+          "fi": "Työntekijä, palkkaryhmä 1",
+          "en": "Employee, pay group 1",
+          "sv": "Arbetstagare, lönegrupp 1"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 12.52,
+            "MUU_SUOMI": 11.92
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR2",
+      "label": {
+        "fi": "Palkkaryhmä 2",
+        "en": "Pay group 2",
+        "sv": "Lönegrupp 2"
+      },
+      "jobTitles": [
+        {
+          "id": "pr2-tyontekija",
+          "fi": "Työntekijä, palkkaryhmä 2",
+          "en": "Employee, pay group 2",
+          "sv": "Arbetstagare, lönegrupp 2"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 13.0,
+            "MUU_SUOMI": 12.38
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR3",
+      "label": {
+        "fi": "Palkkaryhmä 3",
+        "en": "Pay group 3",
+        "sv": "Lönegrupp 3"
+      },
+      "jobTitles": [
+        {
+          "id": "pr3-tyontekija",
+          "fi": "Työntekijä, palkkaryhmä 3",
+          "en": "Employee, pay group 3",
+          "sv": "Arbetstagare, lönegrupp 3"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 13.49,
+            "MUU_SUOMI": 12.85
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR4",
+      "label": {
+        "fi": "Palkkaryhmä 4",
+        "en": "Pay group 4",
+        "sv": "Lönegrupp 4"
+      },
+      "jobTitles": [
+        {
+          "id": "pr4-tyontekija",
+          "fi": "Työntekijä, palkkaryhmä 4",
+          "en": "Employee, pay group 4",
+          "sv": "Arbetstagare, lönegrupp 4"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 14.03,
+            "MUU_SUOMI": 13.36
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR5",
+      "label": {
+        "fi": "Palkkaryhmä 5",
+        "en": "Pay group 5",
+        "sv": "Lönegrupp 5"
+      },
+      "jobTitles": [
+        {
+          "id": "pr5-tyontekija",
+          "fi": "Työntekijä, palkkaryhmä 5",
+          "en": "Employee, pay group 5",
+          "sv": "Arbetstagare, lönegrupp 5"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 14.46,
+            "MUU_SUOMI": 13.77
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR6",
+      "label": {
+        "fi": "Palkkaryhmä 6",
+        "en": "Pay group 6",
+        "sv": "Lönegrupp 6"
+      },
+      "jobTitles": [
+        {
+          "id": "pr6-tyontekija",
+          "fi": "Työntekijä, palkkaryhmä 6",
+          "en": "Employee, pay group 6",
+          "sv": "Arbetstagare, lönegrupp 6"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 15.07,
+            "MUU_SUOMI": 14.35
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "16:00",
+      "endTime": "23:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 2.15,
+        "MUU_SUOMI": 2.15
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "23:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 4.31,
+        "MUU_SUOMI": 4.31
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

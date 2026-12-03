@@ -1,0 +1,297 @@
+{
+  "id": "teknologiateollisuus-tes-2025",
+  "name": {
+    "fi": "Teknologiateollisuuden työntekijöiden työehtosopimus",
+    "en": "Technology industry employees' collective agreement (Teknologiateollisuus)",
+    "sv": "Kollektivavtal för teknologiindustrins arbetstagare"
+  },
+  "union": "Teollisuusliitto",
+  "industry": "manufacturing",
+  "validFrom": "2026-03-01",
+  "validTo": "2027-11-30",
+  "sourceNote": "Agreement 22.2.2025-30.11.2027. Job-specific hourly pay table (kohta 8.1.2, nine työnvaativuusryhmä groups) valid from 1.3.2026 (next step 1.3.2027 not yet in force). Shift supplements from 1.3.2026: evening 14-22 1.39 EUR/h, night 22-06 2.57 EUR/h. Sunday and church holiday work +100 %. Overtime: daily first 2 h +50 %, then +100 %; weekly first 8 h +50 %, then +100 %. Monthly divisor 169 (TES 14.4.2 etc.). Not modelled: Saturday supplement (2.57 EUR/h, only continuous work), local overtime alternatives (20.6), experience/personal pay components, 100 % overtime on Saturdays and eves, evening/night work outside shift work (18-23 / 23-06), sick pay. Evening supplement applied every day (day restriction not verified); standardWeeklyHours 36.4 is the 2026 average for day/two-shift work (regular maximum 40 h/week). One tier only: pay table has no experience steps; job titles are generic group placeholders. Sources: https://www.teollisuusliitto.fi/wp-content/uploads/2025/02/Teknologiateollisuuden-tyontekijoiden-tyoehtosopimus-2025-2027.pdf . Verify against the official TES.",
+  "standardWeeklyHours": 36.4,
+  "monthlyToHourlyDivisor": 169,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "TVR1",
+      "label": {
+        "fi": "Työnvaativuusryhmä 1",
+        "en": "Job demand group 1",
+        "sv": "Arbetskravsgrupp 1"
+      },
+      "jobTitles": [
+        {
+          "id": "tvr1-tyontekija",
+          "fi": "Työntekijä, ryhmä 1",
+          "en": "Employee, group 1",
+          "sv": "Arbetstagare, grupp 1"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 10.57
+          }
+        }
+      ]
+    },
+    {
+      "id": "TVR2",
+      "label": {
+        "fi": "Työnvaativuusryhmä 2",
+        "en": "Job demand group 2",
+        "sv": "Arbetskravsgrupp 2"
+      },
+      "jobTitles": [
+        {
+          "id": "tvr2-tyontekija",
+          "fi": "Työntekijä, ryhmä 2",
+          "en": "Employee, group 2",
+          "sv": "Arbetstagare, grupp 2"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "TVR3",
+      "label": {
+        "fi": "Työnvaativuusryhmä 3",
+        "en": "Job demand group 3",
+        "sv": "Arbetskravsgrupp 3"
+      },
+      "jobTitles": [
+        {
+          "id": "tvr3-tyontekija",
+          "fi": "Työntekijä, ryhmä 3",
+          "en": "Employee, group 3",
+          "sv": "Arbetstagare, grupp 3"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.65
+          }
+        }
+      ]
+    },
+    {
+      "id": "TVR4",
+      "label": {
+        "fi": "Työnvaativuusryhmä 4",
+        "en": "Job demand group 4",
+        "sv": "Arbetskravsgrupp 4"
+      },
+      "jobTitles": [
+        {
+          "id": "tvr4-tyontekija",
+          "fi": "Työntekijä, ryhmä 4",
+          "en": "Employee, group 4",
+          "sv": "Arbetstagare, grupp 4"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.24
+          }
+        }
+      ]
+    },
+    {
+      "id": "TVR5",
+      "label": {
+        "fi": "Työnvaativuusryhmä 5",
+        "en": "Job demand group 5",
+        "sv": "Arbetskravsgrupp 5"
+      },
+      "jobTitles": [
+        {
+          "id": "tvr5-tyontekija",
+          "fi": "Työntekijä, ryhmä 5",
+          "en": "Employee, group 5",
+          "sv": "Arbetstagare, grupp 5"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.85
+          }
+        }
+      ]
+    },
+    {
+      "id": "TVR6",
+      "label": {
+        "fi": "Työnvaativuusryhmä 6",
+        "en": "Job demand group 6",
+        "sv": "Arbetskravsgrupp 6"
+      },
+      "jobTitles": [
+        {
+          "id": "tvr6-tyontekija",
+          "fi": "Työntekijä, ryhmä 6",
+          "en": "Employee, group 6",
+          "sv": "Arbetstagare, grupp 6"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.49
+          }
+        }
+      ]
+    },
+    {
+      "id": "TVR7",
+      "label": {
+        "fi": "Työnvaativuusryhmä 7",
+        "en": "Job demand group 7",
+        "sv": "Arbetskravsgrupp 7"
+      },
+      "jobTitles": [
+        {
+          "id": "tvr7-tyontekija",
+          "fi": "Työntekijä, ryhmä 7",
+          "en": "Employee, group 7",
+          "sv": "Arbetstagare, grupp 7"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.16
+          }
+        }
+      ]
+    },
+    {
+      "id": "TVR8",
+      "label": {
+        "fi": "Työnvaativuusryhmä 8",
+        "en": "Job demand group 8",
+        "sv": "Arbetskravsgrupp 8"
+      },
+      "jobTitles": [
+        {
+          "id": "tvr8-tyontekija",
+          "fi": "Työntekijä, ryhmä 8",
+          "en": "Employee, group 8",
+          "sv": "Arbetstagare, grupp 8"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.87
+          }
+        }
+      ]
+    },
+    {
+      "id": "TVR9",
+      "label": {
+        "fi": "Työnvaativuusryhmä 9",
+        "en": "Job demand group 9",
+        "sv": "Arbetskravsgrupp 9"
+      },
+      "jobTitles": [
+        {
+          "id": "tvr9-tyontekija",
+          "fi": "Työntekijä, ryhmä 9",
+          "en": "Employee, group 9",
+          "sv": "Arbetstagare, grupp 9"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.62
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "14:00",
+      "endTime": "22:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.39
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.57
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

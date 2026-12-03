@@ -1,0 +1,7 @@
+# TES coverage (batch 1)
+
+Batch 1 adds 11 agreements on top of the 5 Tier 1 files (16 total). Per-sector notes with unverified figures are in `transport.md`, `health.md`, `industry.md` and `services.md`. `finlex-list.md` holds the partial Finlex list (only 7 verified entries; the rest is unverified).
+
+Held back: `kemian-perusteollisuus-tes-2025` (unit of the table assumed, generally-binding status unconfirmed). It is described in `industry.md` but has no JSON file.
+
+All figures came from text reads of union/Finlex pages and PDFs and need a human spot-check against the official PDF before release. Placeholders and guesses are called out in each file's `sourceNote`.
