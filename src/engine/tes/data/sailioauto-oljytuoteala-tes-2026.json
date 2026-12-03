@@ -1,0 +1,521 @@
+{
+  "id": "sailioauto-oljytuoteala-tes-2026",
+  "name": {
+    "fi": "Säiliöauto- ja öljytuotealaa sekä niihin liittyviä toimintoja koskeva työehtosopimus",
+    "en": "Tank truck and oil products sector collective agreement"
+  },
+  "union": "AKT",
+  "industry": "transport",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Hourly table valid from 1.6.2026 (classes 1-7, professional-experience steps <2 / 2 / 6 / 10 / 15 / 22 years mapped to minYears 0/2/6/10/15/22; rates include the competence fee), from AKT sheet https://akt.fi/wp-content/uploads/2026/04/Sailio-Suomi-2025-2026-kotisivut.pdf . End date 31.1.2028 from AKT/PALTA release https://www.sttinfo.fi/tiedote/70942462/37-000ta-tyontekijaa-koskevat-autoliikenteen-ja-oljytuotealan-sopimukset-hyvaksyttiin?publisherId=1636 and https://www.sttinfo.fi/tiedote/72400198/aktn-alojen-tyoehtosopimuksiin-jatkovuosi?lang=fi (the extension to 2028 is stated in the release; the pay sheet itself is titled 2025-2026 and the 2027 table was not seen). Supplements: evening 18-22 +15 %, night 22-06 +20 % (TES says calculated on class pay WITHOUT the competence fee; modelled on the full rate, slight overstatement); Sunday/public holiday +100 %; major holidays +200 % and free-day work +100 % not modelled; ADR/international traffic raise, waiting time not modelled. Overtime: 2-week shift period 80 h, first 10 h +50 %, then +100 %; daily/weekly thresholds are NOT in the TES text read, so they are set to 24 h/168 h (effectively disabled). monthlyToHourlyDivisor is unused (hourly table; 173.33 placeholder). Sick pay not modelled. Verify against official TES.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 173.33,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "luokka-1",
+      "label": {
+        "fi": "Palkkaluokka 1",
+        "en": "Pay class 1"
+      },
+      "jobTitles": [
+        {
+          "id": "myyja-2",
+          "fi": "Huoltoaseman myyjä II",
+          "en": "Service station salesperson II"
+        },
+        {
+          "id": "autonpesija",
+          "fi": "Autonpesijä",
+          "en": "Car washer"
+        },
+        {
+          "id": "siivooja",
+          "fi": "Siivooja",
+          "en": "Cleaner"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.69
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.17
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.67
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.03
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.4
+          }
+        },
+        {
+          "minYears": 22,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.72
+          }
+        }
+      ]
+    },
+    {
+      "id": "luokka-2",
+      "label": {
+        "fi": "Palkkaluokka 2",
+        "en": "Pay class 2"
+      },
+      "jobTitles": [
+        {
+          "id": "myyja-1",
+          "fi": "Huoltoaseman myyjä I",
+          "en": "Service station salesperson I"
+        },
+        {
+          "id": "asemamekaanikko",
+          "fi": "Huoltoasemamekaanikko",
+          "en": "Service station mechanic"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.91
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.42
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.91
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.29
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.65
+          }
+        },
+        {
+          "minYears": 22,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.99
+          }
+        }
+      ]
+    },
+    {
+      "id": "luokka-3",
+      "label": {
+        "fi": "Palkkaluokka 3",
+        "en": "Pay class 3"
+      },
+      "jobTitles": [
+        {
+          "id": "varastomies",
+          "fi": "Varastomies",
+          "en": "Warehouse worker"
+        },
+        {
+          "id": "paamyyja-asema",
+          "fi": "Huoltoaseman päämyyjä",
+          "en": "Service station head salesperson"
+        },
+        {
+          "id": "itsepalvelukassa",
+          "fi": "Itsepalveluaseman hoitaja/kassa",
+          "en": "Self-service attendant/cashier"
+        },
+        {
+          "id": "kuorma-auto-alle-31t",
+          "fi": "Kuorma-autonkuljettaja alle 31 t",
+          "en": "Truck driver under 31 t"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.18
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.69
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.21
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.59
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.97
+          }
+        },
+        {
+          "minYears": 22,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.31
+          }
+        }
+      ]
+    },
+    {
+      "id": "luokka-4",
+      "label": {
+        "fi": "Palkkaluokka 4",
+        "en": "Pay class 4"
+      },
+      "jobTitles": [
+        {
+          "id": "pumppumies",
+          "fi": "Pumppumies",
+          "en": "Pump operator"
+        },
+        {
+          "id": "bitumityontekija",
+          "fi": "Bitumityöntekijä",
+          "en": "Bitumen worker"
+        },
+        {
+          "id": "sailioauto-alle-31t",
+          "fi": "Säiliöautonkuljettaja alle 31 t",
+          "en": "Tank truck driver under 31 t"
+        },
+        {
+          "id": "kuorma-auto-31-42t",
+          "fi": "Kuorma-autonkuljettaja 31-42 t",
+          "en": "Truck driver 31-42 t"
+        },
+        {
+          "id": "tuotantotyontekija",
+          "fi": "Tuotantotyöntekijä",
+          "en": "Production worker"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.5
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.01
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.53
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.93
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.31
+          }
+        },
+        {
+          "minYears": 22,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.66
+          }
+        }
+      ]
+    },
+    {
+      "id": "luokka-5",
+      "label": {
+        "fi": "Palkkaluokka 5",
+        "en": "Pay class 5"
+      },
+      "jobTitles": [
+        {
+          "id": "sekoitusvalvoja",
+          "fi": "Sekoitusvalvoja",
+          "en": "Mixing supervisor"
+        },
+        {
+          "id": "sailioauto-31-42t",
+          "fi": "Säiliöautonkuljettaja 31-42 t",
+          "en": "Tank truck driver 31-42 t"
+        },
+        {
+          "id": "rekkakuljettaja-42-48t",
+          "fi": "Kuorma-autonkuljettaja 42-48 t",
+          "en": "Truck driver 42-48 t"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.77
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.33
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.86
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.24
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.65
+          }
+        },
+        {
+          "minYears": 22,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "luokka-6",
+      "label": {
+        "fi": "Palkkaluokka 6",
+        "en": "Pay class 6"
+      },
+      "jobTitles": [
+        {
+          "id": "asentaja",
+          "fi": "Asentaja",
+          "en": "Installer"
+        },
+        {
+          "id": "sailioauto-42-48t",
+          "fi": "Säiliöautonkuljettaja 42-48 t",
+          "en": "Tank truck driver 42-48 t"
+        },
+        {
+          "id": "lentopolttoaine",
+          "fi": "Lentopolttoaineen huoltaja",
+          "en": "Aviation fuel servicer"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.16
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.69
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.24
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.65
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.05
+          }
+        },
+        {
+          "minYears": 22,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.41
+          }
+        }
+      ]
+    },
+    {
+      "id": "luokka-7",
+      "label": {
+        "fi": "Palkkaluokka 7",
+        "en": "Pay class 7"
+      },
+      "jobTitles": [
+        {
+          "id": "sailioauto-yli-48t",
+          "fi": "Säiliöautonkuljettaja yli 48 t",
+          "en": "Tank truck driver over 48 t"
+        },
+        {
+          "id": "lentopolttoaine-helsinki",
+          "fi": "Lentopolttoaineen huoltaja (Helsinki)",
+          "en": "Aviation fuel servicer (Helsinki)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.53
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.09
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.65
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.06
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.48
+          }
+        },
+        {
+          "minYears": 22,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.84
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 24,
+    "dailyFirstTierHours": 0,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 168,
+    "weeklyMultiplier": 0.5,
+    "period2wThresholdHours": 80,
+    "periodFirstTierHours": 10,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "lomarahaRate": 0.5
+}

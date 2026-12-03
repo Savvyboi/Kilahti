@@ -1,0 +1,179 @@
+{
+  "id": "asiakaspalvelu-telemarkkinointi-tes-2026",
+  "name": {
+    "fi": "Asiakaspalvelu- ja telemarkkinointialaa koskeva työehtosopimus",
+    "en": "Customer service and telemarketing collective agreement"
+  },
+  "union": "PAM",
+  "industry": "customer service",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Minimum hourly wage table valid from 2026-06-01 (next step 2027-06-01), agreement 2025-04-11..2028-02-29. Sources: PAM https://www.pam.fi/wp-content/uploads/2023/05/TES_Asiakaspalvelu_telemarkkinointi_2025.pdf and Finlex https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/728967/collectiveAgreement/Asiakaspalvelu2504.pdf. Regions: PKL=PKS, I PKL=KL_1, II PKL=KL_2 (municipality lists not read; complexity group I/II job definitions not read, titles are generic). Experience bands 0-2.5 / 2.5-4.5 / 4.5+ years mapped to minYears 0 / 2.5 / 4.5. Divisor 160 is the 'simple hourly wage' divisor in Finlex para 37; hourly table so only used for monthly conversion. Supplements: evening 18-21 15 % (Finlex para 24), Saturday 06-18 25 % (para 25), night 23-06 fixed 3.65 EUR/h from 2026-06-01 (PAM text; Sunday night supplement is 100 % higher - not modelled), Sunday/holiday pay = double (+100 %). Not modelled: language supplement, supplement for day before holiday 18-24, Easter Saturday, flexible-time. Overtime: first 18 h over the 115 h/3-week period +50 %, then +100 % (Finlex para 34); daily/weekly thresholds for the non-period model are UNVERIFIED (statutory 8 h / 40 h assumed). Sick pay not modelled. Holiday bonus 50 % (verified in PAM text).",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "KL_1",
+    "KL_2"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "I",
+      "label": {
+        "fi": "Vaativuusryhmä I",
+        "en": "Complexity group I"
+      },
+      "jobTitles": [
+        {
+          "id": "asiakaspalvelija-i",
+          "fi": "Asiakaspalvelu-/telemarkkinointityöntekijä (ryhmä I)",
+          "en": "Customer service / telemarketing employee (group I)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 11.88,
+            "KL_1": 11.4,
+            "KL_2": 10.9
+          }
+        },
+        {
+          "minYears": 2.5,
+          "ratesByRegion": {
+            "PKS": 12.22,
+            "KL_1": 11.79,
+            "KL_2": 11.28
+          }
+        },
+        {
+          "minYears": 4.5,
+          "ratesByRegion": {
+            "PKS": 12.75,
+            "KL_1": 12.22,
+            "KL_2": 11.79
+          }
+        }
+      ]
+    },
+    {
+      "id": "II",
+      "label": {
+        "fi": "Vaativuusryhmä II",
+        "en": "Complexity group II"
+      },
+      "jobTitles": [
+        {
+          "id": "asiakaspalvelija-ii",
+          "fi": "Asiakaspalvelu-/telemarkkinointityöntekijä (ryhmä II)",
+          "en": "Customer service / telemarketing employee (group II)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 12.36,
+            "KL_1": 11.88,
+            "KL_2": 11.4
+          }
+        },
+        {
+          "minYears": 2.5,
+          "ratesByRegion": {
+            "PKS": 12.88,
+            "KL_1": 12.36,
+            "KL_2": 11.88
+          }
+        },
+        {
+          "minYears": 4.5,
+          "ratesByRegion": {
+            "PKS": 13.38,
+            "KL_1": 12.88,
+            "KL_2": 12.36
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.15,
+        "KL_1": 0.15,
+        "KL_2": 0.15
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "06:00",
+      "endTime": "18:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.25,
+        "KL_1": 0.25,
+        "KL_2": 0.25
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "23:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 3.65,
+        "KL_1": 3.65,
+        "KL_2": 3.65
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5,
+    "period3wThresholdHours": 115,
+    "periodFirstTierHours": 18,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "lomarahaRate": 0.5
+}

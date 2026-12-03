@@ -1,0 +1,401 @@
+{
+  "id": "tekstiilihuolto-tes-2026",
+  "name": {
+    "fi": "Tekstiilihuoltoalan työehtosopimus 2025-2028",
+    "en": "Textile maintenance sector collective agreement 2025-2028"
+  },
+  "union": "PAM",
+  "industry": "textile-maintenance",
+  "validFrom": "2026-05-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "TES 11.3.2025-31.1.2028, Finlex https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/917825/collectiveAgreement/Tekstiilihuoltoala2503.pdf. Hourly rates of the job demand classes from 1.5.2026 (snt/h: starting pay 1142, class 1 1175, 2 1219, 3 1269, 4 1330, 5 1413, 6 1496). No regional pay differences. Service-time supplements from 1.5.2026 (5-9 y 20, 10-14 y 25, 15-19 y 33, 20-24 y 44, over 25 y 54 snt/h) are ADDED to the class rate by us to form tiers (derived sums; applying them to the starting-pay row is also our assumption). Job titles per class are not given in the text (generic class names). Overtime: general rule 8 h/day and 40 h/week; weekly overtime first 8 h +50 % then +100 % (only +50 % modelled); daily overtime per Working Hours Act (first 2 h +50 %, then +100 % assumed; +100 % on Saturdays/eves not modelled). Divisor 159 (day work, 2-shift, interrupted 3-shift). NOT MODELLED / NOT READ: evening and night supplements (1.28 and 2.30 EUR/h from 1.5.2026) because the clock hours defining them were not in the readable text, so bonusRules is empty; Sunday work payment rule; sick pay (6.2); lomaraha (0.5 is an unverified default). Sunday multiplier 1.0 is an assumption.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 159,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "TH-0",
+      "label": {
+        "fi": "Työhöntulopalkka",
+        "en": "Starting pay"
+      },
+      "jobTitles": [
+        {
+          "id": "th-0",
+          "fi": "Työhöntulopalkka",
+          "en": "Starting pay"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.42
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.62
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.67
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.75
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.86
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.96
+          }
+        }
+      ]
+    },
+    {
+      "id": "TH-1",
+      "label": {
+        "fi": "Työnvaativuusluokka 1",
+        "en": "Job demand class 1"
+      },
+      "jobTitles": [
+        {
+          "id": "th-1",
+          "fi": "Työnvaativuusluokka 1",
+          "en": "Job demand class 1"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.75
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.95
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.0
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.08
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.19
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.29
+          }
+        }
+      ]
+    },
+    {
+      "id": "TH-2",
+      "label": {
+        "fi": "Työnvaativuusluokka 2",
+        "en": "Job demand class 2"
+      },
+      "jobTitles": [
+        {
+          "id": "th-2",
+          "fi": "Työnvaativuusluokka 2",
+          "en": "Job demand class 2"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.19
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.39
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.44
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.52
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.63
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.73
+          }
+        }
+      ]
+    },
+    {
+      "id": "TH-3",
+      "label": {
+        "fi": "Työnvaativuusluokka 3",
+        "en": "Job demand class 3"
+      },
+      "jobTitles": [
+        {
+          "id": "th-3",
+          "fi": "Työnvaativuusluokka 3",
+          "en": "Job demand class 3"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.69
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.89
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.94
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.02
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.13
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.23
+          }
+        }
+      ]
+    },
+    {
+      "id": "TH-4",
+      "label": {
+        "fi": "Työnvaativuusluokka 4",
+        "en": "Job demand class 4"
+      },
+      "jobTitles": [
+        {
+          "id": "th-4",
+          "fi": "Työnvaativuusluokka 4",
+          "en": "Job demand class 4"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.3
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.5
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.55
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.63
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.74
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.84
+          }
+        }
+      ]
+    },
+    {
+      "id": "TH-5",
+      "label": {
+        "fi": "Työnvaativuusluokka 5",
+        "en": "Job demand class 5"
+      },
+      "jobTitles": [
+        {
+          "id": "th-5",
+          "fi": "Työnvaativuusluokka 5",
+          "en": "Job demand class 5"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.13
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.33
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.38
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.46
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.57
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.67
+          }
+        }
+      ]
+    },
+    {
+      "id": "TH-6",
+      "label": {
+        "fi": "Työnvaativuusluokka 6",
+        "en": "Job demand class 6"
+      },
+      "jobTitles": [
+        {
+          "id": "th-6",
+          "fi": "Työnvaativuusluokka 6",
+          "en": "Job demand class 6"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.96
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.16
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.21
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.29
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.4
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.5
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

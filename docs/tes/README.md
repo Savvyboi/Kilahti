@@ -5,3 +5,8 @@ Batch 1 adds 11 agreements on top of the 5 Tier 1 files (16 total). Per-sector n
 Held back: `kemian-perusteollisuus-tes-2025` (unit of the table assumed, generally-binding status unconfirmed). It is described in `industry.md` but has no JSON file.
 
 All figures came from text reads of union/Finlex pages and PDFs and need a human spot-check against the official PDF before release. Placeholders and guesses are called out in each file's `sourceNote`.
+
+## Batch 2
+
+Adds 17 agreements (34 TES files in total): logistics (2), health and care (5), process industry (5), services (5). Notes per file are in `b2-*.md`. `kemian-perusteollisuus-tes-2025` is now included, with units derived from the monthly/hourly ratio (divisor about 162, not stated in the TES).
+`finlex-list.md` is the full list of 212 Finlex decisions; about 180 agreements are still without data, many of them not shift-relevant (education, white-collar, arts, forestry).

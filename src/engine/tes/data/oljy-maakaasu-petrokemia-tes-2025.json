@@ -1,0 +1,145 @@
+{
+  "id": "oljy-maakaasu-petrokemia-tes-2025",
+  "name": {
+    "fi": "Öljy-, maakaasu- ja petrokemianteollisuutta koskeva työehtosopimus",
+    "en": "Oil, natural gas and petrochemical industry collective agreement"
+  },
+  "union": "Teollisuusliitto",
+  "industry": "manufacturing",
+  "validFrom": "2026-04-01",
+  "validTo": "2027-12-31",
+  "sourceNote": "Kemianteollisuus ry / Teollisuusliitto, valid 21.2.2025-31.12.2027. Monthly group guide wages (Ryhmäohjepalkat, EUR/month) from 1.4.2026 (+2.9 %) from §14 of https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/669758/collectiveAgreement/Oljpetr2502.pdf and confirmed in https://www.teollisuusliitto.fi/wp-content/uploads/2026/02/Kemian-alojen-palkankorotusohje-2026.pdf . Divisor 159 (day/two-shift/interrupted 3-shift; 155 for continuous 3-shift work). Weekly overtime 8 h +50 % then +100 % (§11); daily overtime follows Working Hours Act (2 h +50 %, then +100 % assumed; Saturday/holiday-eve daily overtime 100 % not modelled); Sunday/holiday work +100 % (§11). NOT verified / not modelled: shift supplement percentages and time windows (not in the text read, so NO bonus rules), experience increases (5 % after 2, 5, 8, 11, 14 years - table layout garbled), lomaraha percentage (0.5 assumed), sick pay. Weekly hours 40 (34.6 / 35.8 in 3-shift work).",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 159,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "PR1",
+      "label": {
+        "fi": "Palkkaryhmä 1",
+        "en": "Pay group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "pr1-tyontekija",
+          "fi": "Palkkaryhmä 1",
+          "en": "Pay group 1"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2628
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR2",
+      "label": {
+        "fi": "Palkkaryhmä 2",
+        "en": "Pay group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "pr2-tyontekija",
+          "fi": "Palkkaryhmä 2",
+          "en": "Pay group 2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2435
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR3",
+      "label": {
+        "fi": "Palkkaryhmä 3",
+        "en": "Pay group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "pr3-tyontekija",
+          "fi": "Palkkaryhmä 3",
+          "en": "Pay group 3"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2310
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR4",
+      "label": {
+        "fi": "Palkkaryhmä 4",
+        "en": "Pay group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "pr4-tyontekija",
+          "fi": "Palkkaryhmä 4",
+          "en": "Pay group 4"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2191
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR5",
+      "label": {
+        "fi": "Palkkaryhmä 5",
+        "en": "Pay group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "pr5-tyontekija",
+          "fi": "Palkkaryhmä 5",
+          "en": "Pay group 5"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2112
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}
