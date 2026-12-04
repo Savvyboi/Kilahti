@@ -1,0 +1,129 @@
+{
+  "id": "kaupan-logistiikan-esihenkilot-tes-2026",
+  "name": {
+    "fi": "Kaupan logistiikan esihenkilöiden työehtosopimus",
+    "en": "Retail logistics supervisors' collective agreement"
+  },
+  "union": "PAM",
+  "industry": "logistics",
+  "validFrom": "2026-08-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Parties Kaupan liitto / PAM; agreement period 1.2.2025-31.1.2028. Monthly pay tables (groups II and III; group I is by agreement, not modelled) for the period 1.8.2026-30.4.2027 from the Finlex general-applicability text https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/670696/collectiveAgreement/Kaulogis2502.pdf (period labels were assigned from the extracted text order; the step 1.8.2026 is consistent with kaupan-tes-2026 and +2.5 % between tables). Experience columns '1st / 3rd / 5th year' mapped to minYears 0 / 2 / 4 (assumption). Region split: Helsinki, Espoo, Kauniainen, Vantaa = PKS; rest of Finland = MUU_SUOMI. Only supplement in the text: work before 06:00 +20 % (modelled as 00:00-06:00 every day). NOT in the supervisor text and therefore NOT verified: evening/night/Saturday/Sunday supplements, overtime rules, monthly divisor - the text says they follow the Kaupan TES by reference; overtime (daily 8 h: 2 h +50 % then +100 %; weekly >40 h +50 %), sundayMultiplier 1.0 and divisor 160 are copied from kaupan-tes-2026.json as a placeholder (computed: same as retail TES, secondary assumption). Call-out pay (2 h pay), vocational-qualification placement not modelled. Sick pay not modelled. This is the supervisors' agreement (the generally binding Finlex decision 8/2023); the logistics workers' agreement was not found/modelled.",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "ESIHENKILO-III",
+      "label": {
+        "fi": "Esihenkilö, ryhmä III",
+        "en": "Supervisor, group III"
+      },
+      "jobTitles": [
+        {
+          "id": "esihenkilo-3",
+          "fi": "Logistiikan esihenkilö (suora esihenkilötyö)",
+          "en": "Logistics supervisor (direct supervision)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2532,
+            "MUU_SUOMI": 2436
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 2599,
+            "MUU_SUOMI": 2502
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 2675,
+            "MUU_SUOMI": 2570
+          }
+        }
+      ]
+    },
+    {
+      "id": "ESIHENKILO-II",
+      "label": {
+        "fi": "Esihenkilö, ryhmä II",
+        "en": "Supervisor, group II"
+      },
+      "jobTitles": [
+        {
+          "id": "esihenkilo-2",
+          "fi": "Logistiikan esihenkilö (työnjohtajien esihenkilö)",
+          "en": "Logistics supervisor (supervises foremen)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2763,
+            "MUU_SUOMI": 2657
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 2865,
+            "MUU_SUOMI": 2752
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 2976,
+            "MUU_SUOMI": 2850
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "early",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "00:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.2,
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

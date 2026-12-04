@@ -1,0 +1,393 @@
+{
+  "id": "kumiteollisuus-tyontekijat-tes-2025",
+  "name": {
+    "fi": "Kumiteollisuuden työntekijöitä koskeva työehtosopimus",
+    "en": "Rubber industry workers' collective agreement"
+  },
+  "union": "Teollisuusliitto",
+  "industry": "manufacturing",
+  "validFrom": "2026-05-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Minimum hourly wages for fully able workers aged 18+ valid from 1.5.2026 (general raise 2.3 %), evening shift 1.50 and night shift 2.80 EUR/h from 1.5.2026 (7 § A): https://www.teollisuusliitto.fi/wp-content/uploads/2025/06/Kumiteollisuuden-tyoehtosopimus-2025-2028.pdf (agreement valid 4.3.2025-31.1.2028). The text read did not contain: evening/night clock windows (14-22 / 22-06 ASSUMED; the older text says no shift supplement for a shift ending by 18:00), overtime rules (statutory 2 h +50 %/+100 %, 8 h weekly assumed), Sunday premium (+100 % assumed), weekly hours (40 assumed), monthly divisor (placeholder; table is hourly), lomaraha % (0.5 assumed; 24 § unread). Not modelled: under-18 rates, piecework prices, repair-shop craftsmen table, service supplements. Older Finlex text (https://finlex.fi/api/media/collective-agreement-general-applicability-decision/547248/collectiveAgreement/Kumiteol2302.pdf) used only for the shift-end 18:00 rule.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "alkupalkka",
+      "label": {
+        "fi": "Alkupalkka",
+        "en": "Starting wage"
+      },
+      "jobTitles": [
+        {
+          "id": "alkupalkka-tyontekija",
+          "fi": "Alkupalkka",
+          "en": "Starting wage"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 10.54
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl1",
+      "label": {
+        "fi": "1. palkkaluokka",
+        "en": "Pay class 1"
+      },
+      "jobTitles": [
+        {
+          "id": "pl1-tyontekija",
+          "fi": "1. palkkaluokka",
+          "en": "Pay class 1"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.37
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl2",
+      "label": {
+        "fi": "2. palkkaluokka",
+        "en": "Pay class 2"
+      },
+      "jobTitles": [
+        {
+          "id": "pl2-tyontekija",
+          "fi": "2. palkkaluokka",
+          "en": "Pay class 2"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.69
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl3",
+      "label": {
+        "fi": "3. palkkaluokka",
+        "en": "Pay class 3"
+      },
+      "jobTitles": [
+        {
+          "id": "pl3-tyontekija",
+          "fi": "3. palkkaluokka",
+          "en": "Pay class 3"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.99
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl4",
+      "label": {
+        "fi": "4. palkkaluokka",
+        "en": "Pay class 4"
+      },
+      "jobTitles": [
+        {
+          "id": "pl4-tyontekija",
+          "fi": "4. palkkaluokka",
+          "en": "Pay class 4"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.41
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl5",
+      "label": {
+        "fi": "5. palkkaluokka",
+        "en": "Pay class 5"
+      },
+      "jobTitles": [
+        {
+          "id": "pl5-tyontekija",
+          "fi": "5. palkkaluokka",
+          "en": "Pay class 5"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.81
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl6",
+      "label": {
+        "fi": "6. palkkaluokka",
+        "en": "Pay class 6"
+      },
+      "jobTitles": [
+        {
+          "id": "pl6-tyontekija",
+          "fi": "6. palkkaluokka",
+          "en": "Pay class 6"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.23
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl7",
+      "label": {
+        "fi": "7. palkkaluokka",
+        "en": "Pay class 7"
+      },
+      "jobTitles": [
+        {
+          "id": "pl7-tyontekija",
+          "fi": "7. palkkaluokka",
+          "en": "Pay class 7"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.67
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl8",
+      "label": {
+        "fi": "8. palkkaluokka",
+        "en": "Pay class 8"
+      },
+      "jobTitles": [
+        {
+          "id": "pl8-tyontekija",
+          "fi": "8. palkkaluokka",
+          "en": "Pay class 8"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.01
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl9",
+      "label": {
+        "fi": "9. palkkaluokka (erittäin vaativat työt)",
+        "en": "Pay class 9 (very demanding)"
+      },
+      "jobTitles": [
+        {
+          "id": "pl9-tyontekija",
+          "fi": "9. palkkaluokka (erittäin vaativat työt)",
+          "en": "Pay class 9 (very demanding)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.29
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl10",
+      "label": {
+        "fi": "10. palkkaluokka (erittäin vaativat työt)",
+        "en": "Pay class 10 (very demanding)"
+      },
+      "jobTitles": [
+        {
+          "id": "pl10-tyontekija",
+          "fi": "10. palkkaluokka (erittäin vaativat työt)",
+          "en": "Pay class 10 (very demanding)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.53
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl11",
+      "label": {
+        "fi": "11. palkkaluokka (erittäin vaativat työt)",
+        "en": "Pay class 11 (very demanding)"
+      },
+      "jobTitles": [
+        {
+          "id": "pl11-tyontekija",
+          "fi": "11. palkkaluokka (erittäin vaativat työt)",
+          "en": "Pay class 11 (very demanding)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl12",
+      "label": {
+        "fi": "12. palkkaluokka (erittäin vaativat työt)",
+        "en": "Pay class 12 (very demanding)"
+      },
+      "jobTitles": [
+        {
+          "id": "pl12-tyontekija",
+          "fi": "12. palkkaluokka (erittäin vaativat työt)",
+          "en": "Pay class 12 (very demanding)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.03
+          }
+        }
+      ]
+    },
+    {
+      "id": "pl13",
+      "label": {
+        "fi": "13. palkkaluokka (erittäin vaativat työt)",
+        "en": "Pay class 13 (very demanding)"
+      },
+      "jobTitles": [
+        {
+          "id": "pl13-tyontekija",
+          "fi": "13. palkkaluokka (erittäin vaativat työt)",
+          "en": "Pay class 13 (very demanding)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.26
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "14:00",
+      "endTime": "22:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.5
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.8
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

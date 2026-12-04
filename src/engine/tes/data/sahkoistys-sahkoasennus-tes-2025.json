@@ -1,0 +1,209 @@
+{
+  "id": "sahkoistys-sahkoasennus-tes-2025",
+  "name": {
+    "fi": "Sähköistys- ja sähköasennusalan työehtosopimus",
+    "en": "Electrification and electrical installation collective agreement"
+  },
+  "union": "Sähköalojen ammattiliitto",
+  "industry": "electrical",
+  "validFrom": "2026-08-01",
+  "validTo": "2028-03-31",
+  "sourceNote": "Official pay tables and supplements (Taulukot ja lisät 1.4.2025-31.3.2028, TES 8 § A 2 perustuntipalkka column A, table valid 1.8.2026-30.6.2027): https://sahkoliitto.fi/wp-content/uploads/2025/06/Sahkoistys-ja-sahkoasennus_taulukot-ja-lisat-2025-2028.pdf . Supplements, overtime (daily 2 h +50 % then +100 %, weekly 8 h +50 % then +100 %), Sunday +100 % (statutory premium) and 8 h/40 h working time from the TES text https://sahkoliitto.fi/wp-content/uploads/2025/11/Sahkoistysalan-TES-2025-2028-Final-11.11.2025.pdf . Raise 1.8.2026 +2.6 % per https://sahkoliitto.fi/wp-content/uploads/2026/01/Allekirjoituspoytakirja-2025_2028_FINAL.pdf . Wage group S and 1-5 modelled as one tier each (no experience steps; the TES moves group 1 to group 2 after 1 year, not modelled); personal hourly pay column B, piecework, foreman supplements, vocational/dirty-work supplements not modelled. Evening supplement 1.49 EUR/h is 14-22 in shift work (non-shift evening work 18-22 also 1.49) - modelled as 14-22 for all days; night 22-06 2.72. Monthly divisor is a placeholder (hourly table).",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "palkkaryhma-s",
+      "label": {
+        "fi": "Palkkaryhmä S",
+        "en": "Pay group S"
+      },
+      "jobTitles": [
+        {
+          "id": "palkkaryhma-s-tyontekija",
+          "fi": "Palkkaryhmä S",
+          "en": "Pay group S"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.46
+          }
+        }
+      ]
+    },
+    {
+      "id": "palkkaryhma-1",
+      "label": {
+        "fi": "Palkkaryhmä 1",
+        "en": "Pay group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "palkkaryhma-1-tyontekija",
+          "fi": "Palkkaryhmä 1",
+          "en": "Pay group 1"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.28
+          }
+        }
+      ]
+    },
+    {
+      "id": "palkkaryhma-2",
+      "label": {
+        "fi": "Palkkaryhmä 2",
+        "en": "Pay group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "palkkaryhma-2-tyontekija",
+          "fi": "Palkkaryhmä 2",
+          "en": "Pay group 2"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.81
+          }
+        }
+      ]
+    },
+    {
+      "id": "palkkaryhma-3",
+      "label": {
+        "fi": "Palkkaryhmä 3",
+        "en": "Pay group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "palkkaryhma-3-tyontekija",
+          "fi": "Palkkaryhmä 3",
+          "en": "Pay group 3"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.93
+          }
+        }
+      ]
+    },
+    {
+      "id": "palkkaryhma-4",
+      "label": {
+        "fi": "Palkkaryhmä 4",
+        "en": "Pay group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "palkkaryhma-4-tyontekija",
+          "fi": "Palkkaryhmä 4",
+          "en": "Pay group 4"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 19.99
+          }
+        }
+      ]
+    },
+    {
+      "id": "palkkaryhma-5",
+      "label": {
+        "fi": "Palkkaryhmä 5",
+        "en": "Pay group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "palkkaryhma-5-tyontekija",
+          "fi": "Palkkaryhmä 5",
+          "en": "Pay group 5"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 21.14
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "14:00",
+      "endTime": "22:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.49
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.72
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

@@ -1,0 +1,329 @@
+{
+  "id": "tekstiili-muotiala-tes-2025",
+  "name": {
+    "fi": "Tekstiili- ja muotialan työehtosopimus",
+    "en": "Textile and fashion industry collective agreement"
+  },
+  "union": "Teollisuusliitto",
+  "industry": "manufacturing",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Hourly pay tables 4.2 (groups 1-5) and 4.2.1 (maintenance departments, groups 1-8) valid from 1.6.2026 (official Swedish translation of the TES 2025-2028, Finnish text prevails): https://www.teollisuusliitto.fi/wp-content/uploads/2025/08/Kollektivavtal-for-textil-och-modebranschen-2025-2028.pdf ; raises (tables +2.5 % 1.7.2025, +2.9 % 1.6.2026) per https://www.teollisuusliitto.fi/wp-content/uploads/2025/03/Tekstiili-ja-muotialan-allekirjoituspoytakirja-2025-2028.pdf ; term 14.3.2025-29.2.2028 per https://www.teollisuusliitto.fi/wp-content/uploads/2025/03/Tekstiili-ja-muotialan-neuvottelutulos-2025%E2%80%932028.pdf . Overtime (daily 2 h +50 % then +100 %, weekly 8 h +50 % then +100 %, Saturday/holiday-eve overtime +100 % from first hour NOT modelled), Sunday +100 % (3.16) from the same TES text. Monthly divisor 175 (40 h week) from the 2023 Finlex text https://finlex.fi/api/media/collective-agreement-general-applicability-decision/42224/collectiveAgreement/Tekstiilijamuotityt2303.pdf (4.10). NO bonus rules: base shift-supplement amounts (4.7) were not found in any readable text (only +2.9 % and +0.01 EUR on 1.6.2026). Not modelled: machine setter tables, shift working-time reduction compensation (8.7 % / 14.9 %), service-year supplement, lomaraha % (0.5 assumed).",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 175,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "palkkaryhma-1",
+      "label": {
+        "fi": "Palkkaryhmä 1",
+        "en": "Pay group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "palkkaryhma-1-tyontekija",
+          "fi": "Palkkaryhmä 1",
+          "en": "Pay group 1"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 10.74
+          }
+        }
+      ]
+    },
+    {
+      "id": "palkkaryhma-2",
+      "label": {
+        "fi": "Palkkaryhmä 2",
+        "en": "Pay group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "palkkaryhma-2-tyontekija",
+          "fi": "Palkkaryhmä 2",
+          "en": "Pay group 2"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.01
+          }
+        }
+      ]
+    },
+    {
+      "id": "palkkaryhma-3",
+      "label": {
+        "fi": "Palkkaryhmä 3",
+        "en": "Pay group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "palkkaryhma-3-tyontekija",
+          "fi": "Palkkaryhmä 3",
+          "en": "Pay group 3"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.32
+          }
+        }
+      ]
+    },
+    {
+      "id": "palkkaryhma-4",
+      "label": {
+        "fi": "Palkkaryhmä 4",
+        "en": "Pay group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "palkkaryhma-4-tyontekija",
+          "fi": "Palkkaryhmä 4",
+          "en": "Pay group 4"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.65
+          }
+        }
+      ]
+    },
+    {
+      "id": "palkkaryhma-5",
+      "label": {
+        "fi": "Palkkaryhmä 5",
+        "en": "Pay group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "palkkaryhma-5-tyontekija",
+          "fi": "Palkkaryhmä 5",
+          "en": "Pay group 5"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.05
+          }
+        }
+      ]
+    },
+    {
+      "id": "kunnossapito-1",
+      "label": {
+        "fi": "Kunnossapito, ryhmä 1",
+        "en": "Maintenance, group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "kunnossapito-1-tyontekija",
+          "fi": "Kunnossapidon ryhmä 1",
+          "en": "Maintenance group 1"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.41
+          }
+        }
+      ]
+    },
+    {
+      "id": "kunnossapito-2",
+      "label": {
+        "fi": "Kunnossapito, ryhmä 2",
+        "en": "Maintenance, group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "kunnossapito-2-tyontekija",
+          "fi": "Kunnossapidon ryhmä 2",
+          "en": "Maintenance group 2"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.94
+          }
+        }
+      ]
+    },
+    {
+      "id": "kunnossapito-3",
+      "label": {
+        "fi": "Kunnossapito, ryhmä 3",
+        "en": "Maintenance, group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "kunnossapito-3-tyontekija",
+          "fi": "Kunnossapidon ryhmä 3",
+          "en": "Maintenance group 3"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.16
+          }
+        }
+      ]
+    },
+    {
+      "id": "kunnossapito-4",
+      "label": {
+        "fi": "Kunnossapito, ryhmä 4",
+        "en": "Maintenance, group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "kunnossapito-4-tyontekija",
+          "fi": "Kunnossapidon ryhmä 4",
+          "en": "Maintenance group 4"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.81
+          }
+        }
+      ]
+    },
+    {
+      "id": "kunnossapito-5",
+      "label": {
+        "fi": "Kunnossapito, ryhmä 5",
+        "en": "Maintenance, group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "kunnossapito-5-tyontekija",
+          "fi": "Kunnossapidon ryhmä 5",
+          "en": "Maintenance group 5"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.51
+          }
+        }
+      ]
+    },
+    {
+      "id": "kunnossapito-6",
+      "label": {
+        "fi": "Kunnossapito, ryhmä 6",
+        "en": "Maintenance, group 6"
+      },
+      "jobTitles": [
+        {
+          "id": "kunnossapito-6-tyontekija",
+          "fi": "Kunnossapidon ryhmä 6",
+          "en": "Maintenance group 6"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "kunnossapito-7",
+      "label": {
+        "fi": "Kunnossapito, ryhmä 7",
+        "en": "Maintenance, group 7"
+      },
+      "jobTitles": [
+        {
+          "id": "kunnossapito-7-tyontekija",
+          "fi": "Kunnossapidon ryhmä 7",
+          "en": "Maintenance group 7"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.97
+          }
+        }
+      ]
+    },
+    {
+      "id": "kunnossapito-8",
+      "label": {
+        "fi": "Kunnossapito, ryhmä 8",
+        "en": "Maintenance, group 8"
+      },
+      "jobTitles": [
+        {
+          "id": "kunnossapito-8-tyontekija",
+          "fi": "Kunnossapidon ryhmä 8",
+          "en": "Maintenance group 8"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.77
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

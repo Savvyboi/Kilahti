@@ -1,0 +1,299 @@
+{
+  "id": "apteekkien-tyontekijat-tes-2026",
+  "name": {
+    "fi": "Apteekkien työntekijöiden työehtosopimus 2025-2028",
+    "en": "Pharmacy employees collective agreement 2025-2028"
+  },
+  "union": "PAM",
+  "industry": "pharmacy",
+  "validFrom": "2026-10-01",
+  "validTo": "2028-04-30",
+  "sourceNote": "Pay: minimum monthly pay of demand groups 1-4 from 1.10.2026 (1900.00 / 2040.00 / 2146.00 / 2245.00 EUR) from the employer-side training deck of Apteekkariliitto, https://apta.fi/wp-content/uploads/2026/03/Apteekkien-tyontekijoiden-palkkausjarjestelma-19.3.2026_FINAL.pdf (secondary source: that deck; its rows are unlabelled and matched to groups 1-4 in order; groups 1 and 2 cross-checked in PAM guidance https://www.pam.fi/wp-content/uploads/2026/02/Apteekkien-tyontekijat_ohjeistus-uudesta-palkkausjarjestelmasta-7.1.2026-FINAL.pdf). Service-year guarantee +4 % (3 y), +8 % (6 y), +12 % (8 y) on group minimum, tiers computed: group minimum x 1.04 / 1.08 / 1.12 rounded to cents. The 1.8.2027 table (includes a further general raise) not read. Supplements/overtime/divisor from the TES text https://www.pam.fi/wp-content/uploads/2026/04/TES_apteekki_2025_WEB.pdf (values from 1.7.2025, next change 1.8.2027): evening 18-22 4.06 EUR/h (not on Saturday evenings), Saturday after 15:00 4.34, night 22-08 5.21 (not for shifts starting in the morning), Sunday/holiday supplements doubled (modelled for evening and night only), Sunday work paid double (sundayMultiplier 1.0). Overtime: daily over 9 h first 2 h +50 % then +100 %, weekly over 48 h +50 % (period overtime not modelled). Hourly divisor 160. Sick pay per section 14.5 (10 days approximating waiting period, 28 / 35 / 42 days). Lomaraha 50 % of holiday pay. NOT VERIFIED / NOT MODELLED: standardWeeklyHours 37.5 is an assumption; Saturday supplement doubling on Sundays, holiday doubling, Sunday-night wrap from Saturday, job titles per group (only descriptive).",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "VR1",
+      "label": {
+        "fi": "Vaativuusryhmä 1",
+        "en": "Demand group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "apteekki-avustava",
+          "fi": "Avustava apteekin työntekijä (rajattu tehtäväalue)",
+          "en": "Pharmacy support worker (limited task area)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1900.0
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1976.0
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2052.0
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2128.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "VR2",
+      "label": {
+        "fi": "Vaativuusryhmä 2",
+        "en": "Demand group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "apteekin-tyontekija",
+          "fi": "Apteekin työntekijä (itsenäinen ydintehtävä)",
+          "en": "Pharmacy worker (independent core role)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2040.0
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2121.6
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2203.2
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2284.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "VR3",
+      "label": {
+        "fi": "Vaativuusryhmä 3",
+        "en": "Demand group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "apteekin-erityisosaaja",
+          "fi": "Apteekin työntekijä, erityisosaamisalue",
+          "en": "Pharmacy worker with specialist area"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2146.0
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2231.84
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2317.68
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2403.52
+          }
+        }
+      ]
+    },
+    {
+      "id": "VR4",
+      "label": {
+        "fi": "Vaativuusryhmä 4",
+        "en": "Demand group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "apteekin-toimihenkilo",
+          "fi": "Toimihenkilö / selkeä vastuualue",
+          "en": "Pharmacy white-collar / responsibility-area worker"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2245.0
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2334.8
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2424.6
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2514.4
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 4.06
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "evening-sunday",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 8.12
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "15:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 4.34
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "startTime": "22:00",
+      "endTime": "08:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 5.21
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night-sunday",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "08:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 10.42
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 9,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 48,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 10
+      },
+      {
+        "minMonths": 2,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 1
+  },
+  "lomarahaRate": 0.5
+}

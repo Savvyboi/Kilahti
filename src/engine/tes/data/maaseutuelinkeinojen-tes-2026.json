@@ -1,0 +1,166 @@
+{
+  "id": "maaseutuelinkeinojen-tes-2026",
+  "name": {
+    "fi": "Maaseutuelinkeinojen työehtosopimus",
+    "en": "Rural industries collective agreement"
+  },
+  "union": "Teollisuusliitto",
+  "industry": "agriculture / rural industries",
+  "validFrom": "2026-05-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Pay table: https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/684916/collectiveAgreement/Maaseu2502.pdf and https://www.teollisuusliitto.fi/wp-content/uploads/2025/04/Maaseutuelinkeinojen-allekirjoituspoytakirja-2025–2028.pdf ; supplements (par. 30) from English text https://www.teollisuusliitto.fi/wp-content/uploads/2025/04/Collective-agreement-for-the-rural-industries-2025–2028.pdf . Skill supplement (min 4%) is included in the table rates; 1.5.2026 table, next step 2027-05-01. Agreement 1.2.2025-31.1.2028 (termination option effective 2027-01-31, notice by 2026-11-30). Hourly; monthly pay = hourly x 172 (par. 26); 40 h/week, 8 h/day. Overtime par. 30: daily +50% first 2 h then +100%; weekly +50% first 8 h then +100% (weekly modelled as +50% only for the first tier; the 8 h cap is not modelled). Sunday/church holiday/Independence Day +100%. Lomaraha (end-of-holiday bonus) 50% of holiday pay. NOT modelled: experience/skill supplement 4-30%, service-year supplement, Christmas Eve/Easter Saturday/Midsummer Eve +100%, emergency work, call-out pay, apprentice/student/trial rates (85/95/70/90% of group 1), piece-rate, sick pay. Night work outside shift work 22-05 +20% of regular hourly wage modelled; shift evening +10% and shift night +20% have no clock hours in the TES (workplace shift schedule) and evening is NOT modelled; shift night is only covered by the 22-05 window.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 172,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "1",
+      "label": {
+        "fi": "Vaativuusryhmä 1",
+        "en": "Pay group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "maaseutu-1",
+          "fi": "Maaseutuelinkeinojen työntekijä (1)",
+          "en": "Rural industries worker (1)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 10.59
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "label": {
+        "fi": "Vaativuusryhmä 2",
+        "en": "Pay group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "maaseutu-2",
+          "fi": "Maaseutuelinkeinojen työntekijä (2)",
+          "en": "Rural industries worker (2)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.03
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": {
+        "fi": "Vaativuusryhmä 3",
+        "en": "Pay group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "maaseutu-3",
+          "fi": "Maaseutuelinkeinojen työntekijä (3)",
+          "en": "Rural industries worker (3)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.54
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": {
+        "fi": "Vaativuusryhmä 4",
+        "en": "Pay group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "maaseutu-4",
+          "fi": "Maaseutuelinkeinojen työntekijä (4)",
+          "en": "Rural industries worker (4)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.07
+          }
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": {
+        "fi": "Vaativuusryhmä 5",
+        "en": "Pay group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "maaseutu-5",
+          "fi": "Maaseutuelinkeinojen työntekijä (5)",
+          "en": "Rural industries worker (5)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.62
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "05:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

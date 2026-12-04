@@ -1,0 +1,186 @@
+{
+  "id": "asfalttiala-tes-2026",
+  "name": {
+    "fi": "Asfalttialan työehtosopimus",
+    "en": "Asphalt industry collective agreement"
+  },
+  "union": "Rakennusliitto",
+  "industry": "asphalt paving",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Source: https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/725100/collectiveAgreement/Asfaltti2503.pdf (agreement 1.3.2025-29.2.2028). Time-pay table (aikapalkka) from 2026-06-01, next step 2027-06-01. Supplements 1.6.2026: evening 1.76 EUR/h (modelled 16-21 per shifted-hours clause; the shift-evening clock hours are not stated in the text read), night 21-05 5.71 EUR/h (rises to 5.99/6.29/6.58 after 4/8/12 continuous night weeks: NOT modelled). Sunday +100%; overtime daily +50% first 2 h then +100%, weekly +50% first 8 h then +100% (8 h cap not modelled); 40 h/week. UNVERIFIED: lomaraha rate (0.5 assumed), monthly divisor (not used, hourly table; 173 placeholder). NOT modelled: production pay (tuotantopalkkio), traffic controller rate 13.69, Easter Saturday, public holiday pay conditions.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 173,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "I",
+      "label": {
+        "fi": "Vaativuusryhmä I",
+        "en": "Pay group I"
+      },
+      "jobTitles": [
+        {
+          "id": "asfaltti-i",
+          "fi": "Asfalttityöntekijä (I)",
+          "en": "Asphalt worker (I)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.68
+          }
+        }
+      ]
+    },
+    {
+      "id": "II",
+      "label": {
+        "fi": "Vaativuusryhmä II",
+        "en": "Pay group II"
+      },
+      "jobTitles": [
+        {
+          "id": "asfaltti-ii",
+          "fi": "Asfalttityöntekijä (II)",
+          "en": "Asphalt worker (II)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "III",
+      "label": {
+        "fi": "Vaativuusryhmä III",
+        "en": "Pay group III"
+      },
+      "jobTitles": [
+        {
+          "id": "asfaltti-iii",
+          "fi": "Asfalttityöntekijä (III)",
+          "en": "Asphalt worker (III)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.12
+          }
+        }
+      ]
+    },
+    {
+      "id": "IV",
+      "label": {
+        "fi": "Vaativuusryhmä IV",
+        "en": "Pay group IV"
+      },
+      "jobTitles": [
+        {
+          "id": "asfaltti-iv",
+          "fi": "Asfalttityöntekijä (IV)",
+          "en": "Asphalt worker (IV)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 19.11
+          }
+        }
+      ]
+    },
+    {
+      "id": "V",
+      "label": {
+        "fi": "Vaativuusryhmä V",
+        "en": "Pay group V"
+      },
+      "jobTitles": [
+        {
+          "id": "asfaltti-v",
+          "fi": "Asfalttityöntekijä (V)",
+          "en": "Asphalt worker (V)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 20.12
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "16:00",
+      "endTime": "21:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.76
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "21:00",
+      "endTime": "05:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 5.71
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

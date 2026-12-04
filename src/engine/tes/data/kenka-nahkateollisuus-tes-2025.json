@@ -1,0 +1,186 @@
+{
+  "id": "kenka-nahkateollisuus-tes-2025",
+  "name": {
+    "fi": "Kenkä- ja nahkateollisuuden työehtosopimus",
+    "en": "Footwear and leather industry collective agreement"
+  },
+  "union": "Teollisuusliitto",
+  "industry": "manufacturing",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "COMPUTED values, not an official table: the 2025-2028 table text was not readable. Base = guide hourly wages (ohjetuntipalkat, 9 §) valid from 1.6.2024 (975/1005/1043/1075/1126 c/h, groups 1-5) and shift supplements from 1.3.2024 (evening 96, night 179 c/h) in the Finlex text https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/674955/collectiveAgreement/Kenknah2303.pdf ; computed: base x 1.025 (1.7.2025) x 1.029 (1.6.2026), rounded to cents after each step, using the table/shift supplement raises 2.5 % and 2.9 % from https://www.teollisuusliitto.fi/wp-content/uploads/2025/03/Kenka-ja-nahkateollisuuden-neuvottelutulos-2025%E2%80%932028.pdf (term 1.3.2025-29.2.2028). Real table may differ by about 0.01-0.02 EUR (rounding, whether table raise equals the total 2.5/2.9 %). Overtime (2 h +50 % then +100 %; weekly 8 h +50 % then +100 %) from the Finlex text; evening 18-22 / night 22-06 are the non-shift definitions - modelled for all days; Sunday premium % not stated in the text read (+100 % ASSUMED). Monthly divisor 170 (+4.3 % holiday effect) quoted from the Finlex text 9.3 but table is hourly. Not modelled: lomaraha % (0.5 assumed; appendix 8 unread), home workers, 16:00 evening rule.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 170,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "ryhma-1",
+      "label": {
+        "fi": "Ohjetuntipalkka, ryhmä 1",
+        "en": "Guide hourly wage, group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "ryhma-1-tyontekija",
+          "fi": "Ryhmä 1",
+          "en": "Group 1"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 10.28
+          }
+        }
+      ]
+    },
+    {
+      "id": "ryhma-2",
+      "label": {
+        "fi": "Ohjetuntipalkka, ryhmä 2",
+        "en": "Guide hourly wage, group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "ryhma-2-tyontekija",
+          "fi": "Ryhmä 2",
+          "en": "Group 2"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 10.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "ryhma-3",
+      "label": {
+        "fi": "Ohjetuntipalkka, ryhmä 3",
+        "en": "Guide hourly wage, group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "ryhma-3-tyontekija",
+          "fi": "Ryhmä 3",
+          "en": "Group 3"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ryhma-4",
+      "label": {
+        "fi": "Ohjetuntipalkka, ryhmä 4",
+        "en": "Guide hourly wage, group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "ryhma-4-tyontekija",
+          "fi": "Ryhmä 4",
+          "en": "Group 4"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.34
+          }
+        }
+      ]
+    },
+    {
+      "id": "ryhma-5",
+      "label": {
+        "fi": "Ohjetuntipalkka, ryhmä 5",
+        "en": "Guide hourly wage, group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "ryhma-5-tyontekija",
+          "fi": "Ryhmä 5",
+          "en": "Group 5"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.87
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.01
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.88
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

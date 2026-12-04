@@ -1,0 +1,283 @@
+{
+  "id": "sosiaalialan-jarjestot-tes-2026",
+  "name": {
+    "fi": "Sosiaalialan järjestöjä koskeva työehtosopimus 2025-2028",
+    "en": "Social sector organisations collective agreement 2025-2028"
+  },
+  "union": "Erto",
+  "industry": "social-organisations",
+  "validFrom": "2026-11-01",
+  "validTo": "2028-04-30",
+  "sourceNote": "Finlex general-applicability text https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/677228/collectiveAgreement/Sosjar2505.pdf (TES 1.5.2025-30.4.2028, parties Hyvinvointiala HALI and Erto). Minimum monthly pay of groups 1-7 from 1.11.2026: 1905.75 / 2007.34 / 2187.33 / 2398.69 / 2649.21 / 2936.25 / 3226.48 EUR (no service-year tiers in the table). Supplements on base hourly pay: evening 18-21 +15 %, night 21-06 +30 %, Saturday 06-20 +25 % (not paid if a higher rate applies), Sunday/holidays +100 % (sundayMultiplier 1.0). Overtime: daily +50 % first 2 h then +100 %, weekly +50 % first 8 h then +100 %. Hourly divisor 160, regular time 7 h 30 min/day and 37.5 h/week. Sick pay (21 §): under 1 month 9+1 days at 50 %, 28 / 35 / 42 / 56 calendar days by length of service. Lomaraha 50 % of holiday pay. NOT VERIFIED / NOT MODELLED: daily overtime threshold taken as the regular 7.5 h and weekly 37.5 h (text says 'daily/weekly maximum'); Sunday extension 20-24 on the previous day and holiday-eve +100 %; on-call and call-out pay; 85 % trainee pay; group descriptions are criteria summaries, not job titles; percentage raises of the signing protocol not read (table values read directly).",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "VR1",
+      "label": {
+        "fi": "Vaativuusryhmä 1",
+        "en": "Demand group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "vr1",
+          "fi": "Tukitehtävät",
+          "en": "Support tasks"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1905.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "VR2",
+      "label": {
+        "fi": "Vaativuusryhmä 2",
+        "en": "Demand group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "vr2",
+          "fi": "Ammattitaitoa vaativat tehtävät",
+          "en": "Tasks requiring professional skill"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2007.34
+          }
+        }
+      ]
+    },
+    {
+      "id": "VR3",
+      "label": {
+        "fi": "Vaativuusryhmä 3",
+        "en": "Demand group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "vr3",
+          "fi": "Vaativat ammattitehtävät",
+          "en": "Demanding professional tasks"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2187.33
+          }
+        }
+      ]
+    },
+    {
+      "id": "VR4",
+      "label": {
+        "fi": "Vaativuusryhmä 4",
+        "en": "Demand group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "vr4",
+          "fi": "Osatoiminnon / asiantuntijatehtävät",
+          "en": "Sub-function / specialist tasks"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2398.69
+          }
+        }
+      ]
+    },
+    {
+      "id": "VR5",
+      "label": {
+        "fi": "Vaativuusryhmä 5",
+        "en": "Demand group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "vr5",
+          "fi": "Osatoiminnon suunnittelu- ja asiantuntijatehtävät",
+          "en": "Sub-function planning and specialist tasks"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2649.21
+          }
+        }
+      ]
+    },
+    {
+      "id": "VR6",
+      "label": {
+        "fi": "Vaativuusryhmä 6",
+        "en": "Demand group 6"
+      },
+      "jobTitles": [
+        {
+          "id": "vr6",
+          "fi": "Toiminnon johtaminen / syväasiantuntija",
+          "en": "Function management / in-depth specialist"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2936.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "VR7",
+      "label": {
+        "fi": "Vaativuusryhmä 7",
+        "en": "Demand group 7"
+      },
+      "jobTitles": [
+        {
+          "id": "vr7",
+          "fi": "Toiminnon johtaminen, merkittävä tulosvastuu",
+          "en": "Function management with major results responsibility"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3226.48
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "evening-sat",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "20:00",
+      "endTime": "21:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "21:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "06:00",
+      "endTime": "20:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.25
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 7.5,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 37.5,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      },
+      {
+        "minMonths": 120,
+        "days": 56
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 1
+  },
+  "lomarahaRate": 0.5
+}

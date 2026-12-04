@@ -1,0 +1,235 @@
+{
+  "id": "kristilliset-jarjestot-tes-2026",
+  "name": {
+    "fi": "Kristillisiä järjestöjä koskeva työehtosopimus 2025-2028",
+    "en": "Christian organisations collective agreement 2025-2028"
+  },
+  "union": "AKI-liitot",
+  "industry": "christian-organisations",
+  "validFrom": "2026-12-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Finlex unofficial Swedish translation of the TES 13.3.2025-31.1.2028 (Finnish text prevails), https://finlex.fi/api/media/collective-agreement-general-applicability-decision/675280/collectiveAgreement/KristilljarjStmRuotsi2503.pdf. Table pay groups 1-5 from 1.12.2026: 1879.99 / 2011.24 / 2147.13 / 2359.65 / 3013.51 EUR/month. Experience supplement +4 % after 4 y, +8 % after 8 y, +12 % after 10 y of the group lower limit: tiers computed as table x 1.04 / 1.08 / 1.12 rounded to cents. Sunday work +100 % (sundayMultiplier 1.0), no evening/night supplements in the text (bonusRules empty). Overtime daily +50 % first 2 h then +100 %, weekly +50 % first 8 h then +100 %; hourly divisor 160. Lomaraha 50 %. NOT VERIFIED / NOT MODELLED: daily 8 h and weekly 40 h thresholds are taken from the older 2023-2025 text (Kristilljarj2303.pdf), the 2025 text does not state them in the readable excerpt; standardWeeklyHours 37.5 from the divisor clause; sick pay (not read in the 2025 text) omitted; union name uncertain (translation lists PALTA, Kyrkliga sektorn rf and AKI-liitot); job titles not given; 1.6.2027 table not used.",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "PR1",
+      "label": {
+        "fi": "Palkkaryhmä 1",
+        "en": "Pay group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "pr1",
+          "fi": "Palkkaryhmä 1 tehtävät",
+          "en": "Pay group 1 duties"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1879.99
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1955.19
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2030.39
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2105.59
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR2",
+      "label": {
+        "fi": "Palkkaryhmä 2",
+        "en": "Pay group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "pr2",
+          "fi": "Palkkaryhmä 2 tehtävät",
+          "en": "Pay group 2 duties"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2011.24
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2091.69
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2172.14
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2252.59
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR3",
+      "label": {
+        "fi": "Palkkaryhmä 3",
+        "en": "Pay group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "pr3",
+          "fi": "Palkkaryhmä 3 tehtävät",
+          "en": "Pay group 3 duties"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2147.13
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2233.02
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2318.9
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2404.79
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR4",
+      "label": {
+        "fi": "Palkkaryhmä 4",
+        "en": "Pay group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "pr4",
+          "fi": "Palkkaryhmä 4 tehtävät",
+          "en": "Pay group 4 duties"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2359.65
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2454.04
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2548.42
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2642.81
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR5",
+      "label": {
+        "fi": "Palkkaryhmä 5",
+        "en": "Pay group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "pr5",
+          "fi": "Palkkaryhmä 5 tehtävät",
+          "en": "Pay group 5 duties"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3013.51
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3134.05
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3254.59
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3375.13
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

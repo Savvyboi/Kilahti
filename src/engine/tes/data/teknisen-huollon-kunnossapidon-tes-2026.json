@@ -1,0 +1,484 @@
+{
+  "id": "teknisen-huollon-kunnossapidon-tes-2026",
+  "name": {
+    "fi": "Teknisen huollon ja kunnossapidon työehtosopimus",
+    "en": "Technical maintenance and upkeep collective agreement"
+  },
+  "union": "Teollisuusliitto",
+  "industry": "technical-maintenance",
+  "validFrom": "2026-03-01",
+  "validTo": "2027-11-30",
+  "sourceNote": "Official: Teollisuusliitto TES text https://www.teollisuusliitto.fi/wp-content/uploads/2025/06/Teknisen-huollon-ja-kunnossapidon-tyoehtosopimus-2025–2027.pdf (text layer read) and negotiation result https://www.teollisuusliitto.fi/wp-content/uploads/2025/03/Teknisen-huollon-ja-kunnossapidon-neuvottelutulos-2025–2027.pdf. In force 2025-03-14..2027-11-30 (para 2; terminable effective 2026-11-30 with notice by 2026-09-30 - check). Hourly task-based table valid from 2026-03-01 (next 2027-03-01), groups 1-7 with personal share 0/5/7/12/16/21/26 %; the 7 personal-share columns are mapped to tiers by minYears 0..6 (a proxy: personal share is individually set, not by years of service). Verified: shift supplements from 2026-03-01: evening shift 1.39 EUR/h, night shift 2.57 EUR/h; regular time 8 h/day, 40 h/week; daily OT first 2 h +50 % then +100 % (Saturday/holiday eve +100 % all hours); weekly OT first 8 h +50 % then +100 %; Sunday work +100 % of average hourly earnings (sundayMultiplier 1.0); monthly salary divisor 169 for overtime. NOT VERIFIED: time windows of evening/night shift (assumed 14:00-22:00 and 22:00-06:00 for non-shift users) and lomaraha rate (para 10 not in text read; 0.5 assumed). Not modelled: 3-shift work 11.0 %/14.3 % of average hourly earnings, continuous shift supplement 2.57, temporary deviation 0.69 and exceptional-nuisance 0.52 supplements, Saturday supplement, reduced weekly hours in 3-shift work (35.8/34.9 h), 12-month averaging.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 169,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "ryhma-1",
+      "label": {
+        "fi": "Palkkaryhmä 1",
+        "en": "Pay group 1"
+      },
+      "unit": "HOURLY",
+      "jobTitles": [
+        {
+          "id": "tekn-huolto-1",
+          "fi": "Teknisen huollon työntekijä, palkkaryhmä 1",
+          "en": "Technical maintenance worker, pay group 1"
+        }
+      ],
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 10.56
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.09
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.3
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.83
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.25
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.78
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.31
+          }
+        }
+      ]
+    },
+    {
+      "id": "ryhma-2",
+      "label": {
+        "fi": "Palkkaryhmä 2",
+        "en": "Pay group 2"
+      },
+      "unit": "HOURLY",
+      "jobTitles": [
+        {
+          "id": "tekn-huolto-2",
+          "fi": "Teknisen huollon työntekijä, palkkaryhmä 2",
+          "en": "Technical maintenance worker, pay group 2"
+        }
+      ],
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.3
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 11.87
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.09
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.66
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.11
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.67
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.24
+          }
+        }
+      ]
+    },
+    {
+      "id": "ryhma-3",
+      "label": {
+        "fi": "Palkkaryhmä 3",
+        "en": "Pay group 3"
+      },
+      "unit": "HOURLY",
+      "jobTitles": [
+        {
+          "id": "tekn-huolto-3",
+          "fi": "Teknisen huollon työntekijä, palkkaryhmä 3",
+          "en": "Technical maintenance worker, pay group 3"
+        }
+      ],
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.09
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.69
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.94
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.54
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.02
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.63
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.23
+          }
+        }
+      ]
+    },
+    {
+      "id": "ryhma-4",
+      "label": {
+        "fi": "Palkkaryhmä 4",
+        "en": "Pay group 4"
+      },
+      "unit": "HOURLY",
+      "jobTitles": [
+        {
+          "id": "tekn-huolto-4",
+          "fi": "Teknisen huollon työntekijä, palkkaryhmä 4",
+          "en": "Technical maintenance worker, pay group 4"
+        }
+      ],
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.94
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.58
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.84
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.48
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.0
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.65
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.29
+          }
+        }
+      ]
+    },
+    {
+      "id": "ryhma-5",
+      "label": {
+        "fi": "Palkkaryhmä 5",
+        "en": "Pay group 5"
+      },
+      "unit": "HOURLY",
+      "jobTitles": [
+        {
+          "id": "tekn-huolto-5",
+          "fi": "Teknisen huollon työntekijä, palkkaryhmä 5",
+          "en": "Technical maintenance worker, pay group 5"
+        }
+      ],
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.84
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.53
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.81
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.5
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.05
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.75
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.44
+          }
+        }
+      ]
+    },
+    {
+      "id": "ryhma-6",
+      "label": {
+        "fi": "Palkkaryhmä 6",
+        "en": "Pay group 6"
+      },
+      "unit": "HOURLY",
+      "jobTitles": [
+        {
+          "id": "tekn-huolto-6",
+          "fi": "Teknisen huollon työntekijä, palkkaryhmä 6",
+          "en": "Technical maintenance worker, pay group 6"
+        }
+      ],
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.81
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.55
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.85
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.59
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.18
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.92
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.66
+          }
+        }
+      ]
+    },
+    {
+      "id": "ryhma-7",
+      "label": {
+        "fi": "Palkkaryhmä 7",
+        "en": "Pay group 7"
+      },
+      "unit": "HOURLY",
+      "jobTitles": [
+        {
+          "id": "tekn-huolto-7",
+          "fi": "Teknisen huollon työntekijä, palkkaryhmä 7",
+          "en": "Technical maintenance worker, pay group 7"
+        }
+      ],
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.85
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.64
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.96
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.75
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.39
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 19.18
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 19.97
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "14:00",
+      "endTime": "22:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.39
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.57
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

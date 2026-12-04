@@ -1,0 +1,207 @@
+{
+  "id": "hammaslaboratorioala-tes-2026",
+  "name": {
+    "fi": "Hammaslaboratorioalan työehtosopimus 2025-2028",
+    "en": "Dental laboratory sector collective agreement 2025-2028"
+  },
+  "union": "Pro",
+  "industry": "dental-laboratory",
+  "validFrom": "2026-07-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Union summary of the TES 28.5.2025-31.1.2028 by Pro, https://proliitto.fi/hammaslaboratorioala-tes (secondary source: that page; pay table EUR/month from 1.7.2026, the table raise 2.2 % from 1.7.2026; the next table 1.7.2027 not used). Overtime: daily over 8 h first 2 h +50 % then +100 % (Saturdays and holiday eves +100 % for all hours), weekly over 40 h first 8 h +50 % then +100 %; hourly divisor 160 (158 for a 37.5 h week). Lomaraha 50 % of holiday pay. NOT VERIFIED / NOT MODELLED: abbreviations HTT/HBL/HT are assumed to be dental lab worker / dental laboratory assistant / dental technician (page gives only the abbreviations); no evening/night/Saturday/Sunday supplements found (bonusRules empty, sundayMultiplier 1.0 is an assumption); sick pay not read; HTM 10 % qualification supplement, apprentice/EHT rates not modelled; local pay settlements may replace the table raise; general bindingness of the 2025 agreement not checked (Finlex decision 17/2015 found).",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "HTT",
+      "label": {
+        "fi": "Ryhmä HTT",
+        "en": "Group HTT"
+      },
+      "jobTitles": [
+        {
+          "id": "htt",
+          "fi": "Hammaslaboratorion työntekijä (HTT)",
+          "en": "Dental laboratory worker (HTT)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1825
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1912
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2008
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2104
+          }
+        },
+        {
+          "minYears": 9,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2209
+          }
+        },
+        {
+          "minYears": 12,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2320
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2436
+          }
+        }
+      ]
+    },
+    {
+      "id": "HBL",
+      "label": {
+        "fi": "Ryhmä HBL",
+        "en": "Group HBL"
+      },
+      "jobTitles": [
+        {
+          "id": "hbl",
+          "fi": "Hammaslaborantti (HBL)",
+          "en": "Dental laboratory assistant (HBL)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2099
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2202
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2307
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2421
+          }
+        },
+        {
+          "minYears": 9,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2541
+          }
+        },
+        {
+          "minYears": 12,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2668
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2800
+          }
+        }
+      ]
+    },
+    {
+      "id": "HT",
+      "label": {
+        "fi": "Ryhmä HT",
+        "en": "Group HT"
+      },
+      "jobTitles": [
+        {
+          "id": "ht",
+          "fi": "Hammasteknikko (HT)",
+          "en": "Dental technician (HT)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2400
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2480
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2648
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2771
+          }
+        },
+        {
+          "minYears": 9,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2909
+          }
+        },
+        {
+          "minYears": 12,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3054
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3208
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

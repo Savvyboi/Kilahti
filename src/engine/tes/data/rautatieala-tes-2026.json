@@ -1,0 +1,596 @@
+{
+  "id": "rautatieala-tes-2026",
+  "name": {
+    "fi": "Rautatiealan työehtosopimus (rautatieliikenteeseen liittyvät työt, palkkaliite 1)",
+    "en": "Railway industry collective agreement (railway traffic work, pay annex 1)"
+  },
+  "union": "JHL",
+  "industry": "transport",
+  "validFrom": "2026-07-01",
+  "validTo": "2028-03-31",
+  "sourceNote": "Palta / JHL Rautatiealan TES 2025-2028 (1.4.2025-31.3.2028). Monthly pay table in force from 1.7.2026 (palkkaliite 1, railway traffic work; groups 1-19; 'työkohtainen palkka' = minYears 0, '3 years +3 %' = minYears 3) from JHL: https://www.jhl.fi/app/uploads/2025/04/Rautatieala-palkkaliite-1-palkkataulukot-2025-2027.pdf ; validity/raises from https://www.jhl.fi/app/uploads/2025/04/Allekirjoitusptk-RT-JHL-TES-2025.pdf (2.5 % 1.8.2025, 2.9 % 1.7.2026, 2.4 % 1.7.2027). Annex 2 (rolling stock), 3 (track maintenance), 4 (urban rail) and the VR-Yhtymä supplementary TES are NOT modelled; years 7+ and Hko (personal) steps not modelled. Main agreement text 2025-2028 was not retrievable; the following come from the older 2023-2025 Finlex text https://finlex.fi/api/media/collective-agreement-general-applicability-decision/542759/collectiveAgreement/Rautatieala2303.pdf and are UNVERIFIED for the current text: weekly hours 38 h 20 min; Saturday 06-18 +25 % of simple hourly pay; Sunday hours double (weekend shift). Monthly divisor 166.11 is computed: 38.3333 h x 52 / 12 (not stated in the TES). Night supplement (min 38 % when agreed in writing, otherwise time credit + euro supplement), evening supplements, weekend-shift 1.5x Saturday hours and euro supplements not modelled. Overtime rules were not read: statutory Working Hours Act placeholder (daily 8 h, 2 h +50 % then +100 %; weekly 40 h +50 %). Sick pay not modelled. Verify against the official TES.",
+  "standardWeeklyHours": 38.3333,
+  "monthlyToHourlyDivisor": 166.11,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "PR1",
+      "label": {
+        "fi": "Palkkaryhmä 1",
+        "en": "Pay group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "pr1",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 1",
+          "en": "Railway traffic work, pay group 1"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2252.14
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2319.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR2",
+      "label": {
+        "fi": "Palkkaryhmä 2",
+        "en": "Pay group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "pr2",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 2",
+          "en": "Railway traffic work, pay group 2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2324.66
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2394.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR3",
+      "label": {
+        "fi": "Palkkaryhmä 3",
+        "en": "Pay group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "pr3",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 3",
+          "en": "Railway traffic work, pay group 3"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2397.48
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2469.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR4",
+      "label": {
+        "fi": "Palkkaryhmä 4",
+        "en": "Pay group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "pr4",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 4",
+          "en": "Railway traffic work, pay group 4"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2442.48
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2515.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR5",
+      "label": {
+        "fi": "Palkkaryhmä 5",
+        "en": "Pay group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "pr5",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 5",
+          "en": "Railway traffic work, pay group 5"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2487.54
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2562.17
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR6",
+      "label": {
+        "fi": "Palkkaryhmä 6",
+        "en": "Pay group 6"
+      },
+      "jobTitles": [
+        {
+          "id": "pr6",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 6",
+          "en": "Railway traffic work, pay group 6"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2532.63
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2608.61
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR7",
+      "label": {
+        "fi": "Palkkaryhmä 7",
+        "en": "Pay group 7"
+      },
+      "jobTitles": [
+        {
+          "id": "pr7",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 7",
+          "en": "Railway traffic work, pay group 7"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2577.69
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2655.02
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR8",
+      "label": {
+        "fi": "Palkkaryhmä 8",
+        "en": "Pay group 8"
+      },
+      "jobTitles": [
+        {
+          "id": "pr8",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 8",
+          "en": "Railway traffic work, pay group 8"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2622.79
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2701.47
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR9",
+      "label": {
+        "fi": "Palkkaryhmä 9",
+        "en": "Pay group 9"
+      },
+      "jobTitles": [
+        {
+          "id": "pr9",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 9",
+          "en": "Railway traffic work, pay group 9"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2667.85
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2747.89
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR10",
+      "label": {
+        "fi": "Palkkaryhmä 10",
+        "en": "Pay group 10"
+      },
+      "jobTitles": [
+        {
+          "id": "pr10",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 10",
+          "en": "Railway traffic work, pay group 10"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2712.92
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2794.31
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR11",
+      "label": {
+        "fi": "Palkkaryhmä 11",
+        "en": "Pay group 11"
+      },
+      "jobTitles": [
+        {
+          "id": "pr11",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 11",
+          "en": "Railway traffic work, pay group 11"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2757.99
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2840.73
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR12",
+      "label": {
+        "fi": "Palkkaryhmä 12",
+        "en": "Pay group 12"
+      },
+      "jobTitles": [
+        {
+          "id": "pr12",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 12",
+          "en": "Railway traffic work, pay group 12"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2848.11
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2933.55
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR13",
+      "label": {
+        "fi": "Palkkaryhmä 13",
+        "en": "Pay group 13"
+      },
+      "jobTitles": [
+        {
+          "id": "pr13",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 13",
+          "en": "Railway traffic work, pay group 13"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3028.39
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3119.24
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR14",
+      "label": {
+        "fi": "Palkkaryhmä 14",
+        "en": "Pay group 14"
+      },
+      "jobTitles": [
+        {
+          "id": "pr14",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 14",
+          "en": "Railway traffic work, pay group 14"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3163.63
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3258.54
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR15",
+      "label": {
+        "fi": "Palkkaryhmä 15",
+        "en": "Pay group 15"
+      },
+      "jobTitles": [
+        {
+          "id": "pr15",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 15",
+          "en": "Railway traffic work, pay group 15"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3238.74
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3335.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR16",
+      "label": {
+        "fi": "Palkkaryhmä 16",
+        "en": "Pay group 16"
+      },
+      "jobTitles": [
+        {
+          "id": "pr16",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 16",
+          "en": "Railway traffic work, pay group 16"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3358.94
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3459.71
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR17",
+      "label": {
+        "fi": "Palkkaryhmä 17",
+        "en": "Pay group 17"
+      },
+      "jobTitles": [
+        {
+          "id": "pr17",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 17",
+          "en": "Railway traffic work, pay group 17"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3494.14
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3598.96
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR18",
+      "label": {
+        "fi": "Palkkaryhmä 18",
+        "en": "Pay group 18"
+      },
+      "jobTitles": [
+        {
+          "id": "pr18",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 18",
+          "en": "Railway traffic work, pay group 18"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3629.1
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3737.97
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR19",
+      "label": {
+        "fi": "Palkkaryhmä 19",
+        "en": "Pay group 19"
+      },
+      "jobTitles": [
+        {
+          "id": "pr19",
+          "fi": "Rautatieliikenteen työ, palkkaryhmä 19",
+          "en": "Railway traffic work, pay group 19"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3764.05
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3876.97
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "06:00",
+      "endTime": "18:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.25
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}
