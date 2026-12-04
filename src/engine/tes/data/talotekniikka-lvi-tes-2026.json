@@ -1,0 +1,145 @@
+{
+  "id": "talotekniikka-lvi-tes-2026",
+  "name": {
+    "fi": "Talotekniikka-alan LVI-toimialan työehtosopimus (työntekijät)",
+    "en": "Building services HVAC sector collective agreement (workers)"
+  },
+  "union": "Rakennusliitto",
+  "industry": "building services (HVAC)",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Source: https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/724912/collectiveAgreement/TaloLvi2503.pdf (agreement 1.3.2025-29.2.2028; may be terminated effective 2027-02-28, notice by 2026-12-31). Base hourly wages from 1.6.2026 (next 2027-06-01); personal pay components above base are NOT modelled. Monthly conversion: personal hourly x 173 (overtime hourly = monthly / 160). Supplements 1.6.2026: evening shift/work 1.21 EUR/h, night shift/work 2.47 EUR/h -- clock hours are not in the text read, so NO bonus rules are modelled. UNVERIFIED / not modelled: overtime percentages (par. 8 not read; statutory-style 50%/100% assumed), Sunday/Saturday pay (sundayMultiplier 0 = not modelled), lomaraha (0.5 assumed), qualification supplements.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 173,
+  "sundayMultiplier": 0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "S",
+      "label": {
+        "fi": "Palkkaryhmä S",
+        "en": "Pay group S"
+      },
+      "jobTitles": [
+        {
+          "id": "lvi-s",
+          "fi": "LVI-asentaja (S)",
+          "en": "HVAC installer (S)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "label": {
+        "fi": "Palkkaryhmä 1",
+        "en": "Pay group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "lvi-1",
+          "fi": "LVI-asentaja (1)",
+          "en": "HVAC installer (1)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.66
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "label": {
+        "fi": "Palkkaryhmä 2",
+        "en": "Pay group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "lvi-2",
+          "fi": "LVI-asentaja (2)",
+          "en": "HVAC installer (2)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.52
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": {
+        "fi": "Palkkaryhmä 3",
+        "en": "Pay group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "lvi-3",
+          "fi": "LVI-asentaja (3)",
+          "en": "HVAC installer (3)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 19.48
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": {
+        "fi": "Palkkaryhmä 4",
+        "en": "Pay group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "lvi-4",
+          "fi": "LVI-asentaja (4)",
+          "en": "HVAC installer (4)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 20.55
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

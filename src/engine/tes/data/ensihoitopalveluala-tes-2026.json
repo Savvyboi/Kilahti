@@ -1,0 +1,184 @@
+{
+  "id": "ensihoitopalveluala-tes-2026",
+  "name": {
+    "fi": "Ensihoitopalvelualan työehtosopimus 2026-2028",
+    "en": "Emergency care services sector collective agreement 2026-2028"
+  },
+  "union": "Tehy / Hyvinvointiala HALI",
+  "industry": "emergency-care",
+  "validFrom": "2026-11-01",
+  "validTo": "2028-04-30",
+  "sourceNote": "Table minimum pay of 1.12.2025 (perustaso 2467.29 / 2615.33 / 2714.02 / 2788.04, hoitotaso 2833.96 / 3004.00 / 3117.36 / 3202.38 EUR/month at 0 / 4 / 7 / 10 service years) from https://www.hyvinvointiala.fi/wp-content/uploads/2025/05/ensihoitopalvelualan-palkkataulukot-1-10-2023-lukien.pdf (column labels inferred from percentages 6/10/13 %). Computed: table x 1.029 (general raise of 2.9 % from 1.11.2026 on table wages valid 31.10.2026, per signing protocol https://www.hyvinvointiala.fi/wp-content/uploads/2026/06/yksityisen-ensihoitopalvelualan-allekirjoituspoytakirja-final-25052026.pdf; Tehy summary https://www.tehy.fi/en/bulletin/new-collective-agreement-emergency-care-sector-general-pay-rise), rounded to cents. Agreement term 1.5.2026-30.4.2028; the 2.4 % raise from 1.9.2027 not included. Rules from the previous TES text (Finlex https://finlex.fi/api/media/collective-agreement-general-applicability-decision/674451/collectiveAgreement/Ensihoitopalveluala2405.pdf, 2024-2026; the 2026-2028 consolidated text was not read, protocol keeps night supplement 40 % shift / 30 % other and lomaraha 50 %): evening 18-22 +15 %, night 22-07 +40 % (shift work), Saturday 06-24 +20 %, Sunday work simple hourly pay on top (sundayMultiplier 1.0), hourly divisor 163, working time 38 h 15 min/week, 114 h 45 min per 3-week period, overtime outside shift work first 5 weekly hours +50 % then +100 %, shift work first 18 h per period +50 % then +100 %, sick pay 60 calendar days (14 if employed under 1 month). NOT VERIFIED / NOT MODELLED: daily overtime threshold (12 h = maximum shift, 2 h first tier) is an assumption; weekly second tier; holiday-eve +100 %; night +30 % outside shift work; on-call and call-out pay (31 EUR); table in the 2026-2028 agreement text not read.",
+  "standardWeeklyHours": 38.25,
+  "monthlyToHourlyDivisor": 163,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "PR1",
+      "label": {
+        "fi": "Palkkaryhmä I (perustaso)",
+        "en": "Pay group I (basic level)"
+      },
+      "jobTitles": [
+        {
+          "id": "perustaso",
+          "fi": "Perustason ensihoitaja",
+          "en": "Basic-level emergency care worker"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2538.84
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2691.17
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2792.73
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2868.89
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR2",
+      "label": {
+        "fi": "Palkkaryhmä II (hoitotaso)",
+        "en": "Pay group II (advanced level)"
+      },
+      "jobTitles": [
+        {
+          "id": "hoitotaso",
+          "fi": "Hoitotason ensihoitaja",
+          "en": "Advanced-level paramedic"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2916.14
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3091.12
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3207.76
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3295.25
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "07:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.4
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "06:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 12,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 38.25,
+    "weeklyMultiplier": 0.5,
+    "period3wThresholdHours": 114.75,
+    "periodFirstTierHours": 18,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 14
+      },
+      {
+        "minMonths": 1,
+        "days": 60
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 0
+  },
+  "lomarahaRate": 0.5
+}

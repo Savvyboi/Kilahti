@@ -1,0 +1,209 @@
+{
+  "id": "infra-ala-tes-2026",
+  "name": {
+    "fi": "Infra-alan työehtosopimus",
+    "en": "Infrastructure sector collective agreement"
+  },
+  "union": "Rakennusliitto",
+  "industry": "infrastructure construction",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Source: https://rakennusliitto.fi/media/infraalantes_2025-2028_nettipdf.pdf (agreement 1.3.2025-29.2.2028). Hourly table 1.6.2026 (next 2027-06-01). Par. 15 supplements: evening work 16-23 1.41 EUR/h, night 23-06 2.64 EUR/h (shift evening/night same amounts); the text does not state which year these amounts apply to (assumed current, UNVERIFIED). Overtime par. 14: daily +50% first 2 h then +100%, weekly +50% first 8 h then +100% (8 h cap not modelled); 40 h/week. Lomaraha in the text is 18.5% of earnings (this is the holiday-pay-related rate, not the 0.5 holiday-bonus ratio); lomarahaRate 0.5 is a placeholder, UNVERIFIED. NOT verified/modelled: Sunday work compensation percentage (set 0 = not modelled), Saturday supplement, monthly divisor (173 placeholder), Easter Saturday.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 173,
+  "sundayMultiplier": 0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "I",
+      "label": {
+        "fi": "Palkkaryhmä I",
+        "en": "Pay group I"
+      },
+      "jobTitles": [
+        {
+          "id": "infra-i",
+          "fi": "Infra-alan työntekijä (I)",
+          "en": "Infrastructure worker (I)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.59
+          }
+        }
+      ]
+    },
+    {
+      "id": "II",
+      "label": {
+        "fi": "Palkkaryhmä II",
+        "en": "Pay group II"
+      },
+      "jobTitles": [
+        {
+          "id": "infra-ii",
+          "fi": "Infra-alan työntekijä (II)",
+          "en": "Infrastructure worker (II)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.66
+          }
+        }
+      ]
+    },
+    {
+      "id": "III",
+      "label": {
+        "fi": "Palkkaryhmä III",
+        "en": "Pay group III"
+      },
+      "jobTitles": [
+        {
+          "id": "infra-iii",
+          "fi": "Infra-alan työntekijä (III)",
+          "en": "Infrastructure worker (III)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.71
+          }
+        }
+      ]
+    },
+    {
+      "id": "IV",
+      "label": {
+        "fi": "Palkkaryhmä IV",
+        "en": "Pay group IV"
+      },
+      "jobTitles": [
+        {
+          "id": "infra-iv",
+          "fi": "Infra-alan työntekijä (IV)",
+          "en": "Infrastructure worker (IV)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "V",
+      "label": {
+        "fi": "Palkkaryhmä V",
+        "en": "Pay group V"
+      },
+      "jobTitles": [
+        {
+          "id": "infra-v",
+          "fi": "Infra-alan työntekijä (V)",
+          "en": "Infrastructure worker (V)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.17
+          }
+        }
+      ]
+    },
+    {
+      "id": "VI",
+      "label": {
+        "fi": "Palkkaryhmä VI",
+        "en": "Pay group VI"
+      },
+      "jobTitles": [
+        {
+          "id": "infra-vi",
+          "fi": "Infra-alan työntekijä (VI)",
+          "en": "Infrastructure worker (VI)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 19.64
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "16:00",
+      "endTime": "23:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.41
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "23:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.64
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

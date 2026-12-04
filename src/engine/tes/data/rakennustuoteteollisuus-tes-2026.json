@@ -1,0 +1,209 @@
+{
+  "id": "rakennustuoteteollisuus-tes-2026",
+  "name": {
+    "fi": "Rakennustuoteteollisuuden työehtosopimus (kivipohjainen)",
+    "en": "Building products industry collective agreement (stone-based)"
+  },
+  "union": "Rakennusliitto",
+  "industry": "building products",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Source: https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/687382/collectiveAgreement/Rakennustuoteteollisuus2503.pdf (agreement 1.3.2025-29.2.2028). Hourly table from 2026-06-01 (next 2027-06-01). Supplements from 2026-06-01: evening after 16:00 1.62 EUR/h, night 23:00-06:00 2.79 EUR/h (shift work rates; non-shift equivalents, not paid for overtime). Overtime daily +50% first 2 h then +100%, weekly +50% first 8 h then +100% (8 h cap not modelled); 40 h/week. UNVERIFIED / NOT modelled: Sunday work premium (not found in text read; sundayMultiplier set to 0 = not modelled), lomaraha rate (0.5 assumed), monthly divisor (hourly table; 173 placeholder), service-length supplement, youth rates (under 17: 10.48, under 18: 10.93), mine supplement.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 173,
+  "sundayMultiplier": 0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "1",
+      "label": {
+        "fi": "Palkkaryhmä 1",
+        "en": "Pay group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "rakennustuote-1",
+          "fi": "Rakennustuotetyöntekijä (1)",
+          "en": "Building products worker (1)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 12.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "label": {
+        "fi": "Palkkaryhmä 2",
+        "en": "Pay group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "rakennustuote-2",
+          "fi": "Rakennustuotetyöntekijä (2)",
+          "en": "Building products worker (2)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": {
+        "fi": "Palkkaryhmä 3",
+        "en": "Pay group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "rakennustuote-3",
+          "fi": "Rakennustuotetyöntekijä (3)",
+          "en": "Building products worker (3)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.88
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": {
+        "fi": "Palkkaryhmä 4",
+        "en": "Pay group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "rakennustuote-4",
+          "fi": "Rakennustuotetyöntekijä (4)",
+          "en": "Building products worker (4)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.47
+          }
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": {
+        "fi": "Palkkaryhmä 5",
+        "en": "Pay group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "rakennustuote-5",
+          "fi": "Rakennustuotetyöntekijä (5)",
+          "en": "Building products worker (5)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": {
+        "fi": "Palkkaryhmä 6",
+        "en": "Pay group 6"
+      },
+      "jobTitles": [
+        {
+          "id": "rakennustuote-6",
+          "fi": "Rakennustuotetyöntekijä (6)",
+          "en": "Building products worker (6)"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 16.54
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "16:00",
+      "endTime": "23:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.62
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "23:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.79
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

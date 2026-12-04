@@ -1,0 +1,168 @@
+{
+  "id": "museot-tes-2026",
+  "name": {
+    "fi": "Museoiden työehtosopimus",
+    "en": "Museums collective agreement"
+  },
+  "union": "not verified (JHL/Pro side; employer Palta)",
+  "industry": "museums",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Official: Finlex general-applicability text https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/1154478/collectiveAgreement/Museo2505.pdf (text layer read). In force 2025-05-08..2028-02-29 (para 27; terminable effective 2027-02-28). Monthly minimum table from 2026-06-01 (+1.5 %), one amount per group, no experience tiers, no regions. Verified: regular time 7 h 15 min/day and 36 h 15 min/week (36.25); Sunday work +1 simple base pay (sundayMultiplier 1.0); no evening/night/Saturday supplements in the TES; overtime daily first 2 h +50 % then +100 %, weekly first 8 h +50 % then +100 %; hourly divisor 163; lomaltapaluuraha 50 % of statutory holiday pay. NOT VERIFIED: the overtime thresholds in the engine are 8 h/day and 40 h/week (statutory, assumed; TES may count from the 7 h 15 min regular day or 36.25 h week). Union name not read. Not modelled: sick pay, local agreements.",
+  "standardWeeklyHours": 36.25,
+  "monthlyToHourlyDivisor": 163,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "I1",
+      "label": {
+        "fi": "Varsinainen toiminta: ammatilliset tehtävät",
+        "en": "Core operations: professional tasks"
+      },
+      "unit": "MONTHLY",
+      "jobTitles": [
+        {
+          "id": "museo-i1",
+          "fi": "Varsinainen toiminta: ammatilliset tehtävät",
+          "en": "Core operations: professional tasks"
+        }
+      ],
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1896.98
+          }
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "label": {
+        "fi": "Varsinainen toiminta: vaativat ammatilliset ja asiantuntijatehtävät",
+        "en": "Core operations: demanding professional and expert tasks"
+      },
+      "unit": "MONTHLY",
+      "jobTitles": [
+        {
+          "id": "museo-i2",
+          "fi": "Varsinainen toiminta: vaativat ammatilliset ja asiantuntijatehtävät",
+          "en": "Core operations: demanding professional and expert tasks"
+        }
+      ],
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2134.15
+          }
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "label": {
+        "fi": "Varsinainen toiminta: vaativat asiantuntijatehtävät",
+        "en": "Core operations: demanding expert tasks"
+      },
+      "unit": "MONTHLY",
+      "jobTitles": [
+        {
+          "id": "museo-i3",
+          "fi": "Varsinainen toiminta: vaativat asiantuntijatehtävät",
+          "en": "Core operations: demanding expert tasks"
+        }
+      ],
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2651.83
+          }
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "label": {
+        "fi": "Varsinainen toiminta: erityisen vaativat tehtävät ja esimiehet",
+        "en": "Core operations: especially demanding tasks and supervisors"
+      },
+      "unit": "MONTHLY",
+      "jobTitles": [
+        {
+          "id": "museo-i4",
+          "fi": "Varsinainen toiminta: erityisen vaativat tehtävät ja esimiehet",
+          "en": "Core operations: especially demanding tasks and supervisors"
+        }
+      ],
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2917.55
+          }
+        }
+      ]
+    },
+    {
+      "id": "II1",
+      "label": {
+        "fi": "Toimisto- ja tukitoiminnot: avustavat tehtävät",
+        "en": "Office and support: assisting tasks"
+      },
+      "unit": "MONTHLY",
+      "jobTitles": [
+        {
+          "id": "museo-ii1",
+          "fi": "Toimisto- ja tukitoiminnot: avustavat tehtävät",
+          "en": "Office and support: assisting tasks"
+        }
+      ],
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1754.48
+          }
+        }
+      ]
+    },
+    {
+      "id": "II2",
+      "label": {
+        "fi": "Toimisto- ja tukitoiminnot: hallinto- ja toimistotehtävät",
+        "en": "Office and support: administrative and clerical tasks"
+      },
+      "unit": "MONTHLY",
+      "jobTitles": [
+        {
+          "id": "museo-ii2",
+          "fi": "Toimisto- ja tukitoiminnot: hallinto- ja toimistotehtävät",
+          "en": "Office and support: administrative and clerical tasks"
+        }
+      ],
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1991.88
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}
