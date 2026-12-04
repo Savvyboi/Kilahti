@@ -1,0 +1,314 @@
+{
+  "id": "liha-ala-tes-2025",
+  "name": {
+    "fi": "Liha-alan työehtosopimus",
+    "en": "Meat industry collective agreement"
+  },
+  "union": "Elintarviketyöläisten Liitto (SEL)",
+  "industry": "food manufacturing",
+  "validFrom": "2026-05-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Liha-alan TES, in force 14.4.2025-31.1.2028; guide hourly wages (snt/h, PKS / muu Suomi) from 1.5.2026 read from https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/682880/collectiveAgreement/Liha-ala2504.pdf (main scale 6 groups + maintenance scale 4 groups). Supplements from 1.5.2026: evening 2.40, night 4.80 EUR/h; non-shift evening work 16-23, night 23-06 get the same amounts (per TES text); shift-work windows not verified. Overtime 2 h +50 % then +100 %; weekly 8 h +50 % then +100 %; holiday-eve overtime 100 %. Divisor 160 (overtime). Sunday +100 % is from the Working Hours Act, not verified in the TES text. NOT verified / not modelled: lomaraha percentage (0.5 assumed, section 33 not read), pre-06:00 100 % pay, Saturday evening 100 % in continuous shift work, service-year supplements (1-4 y 0.32 ... 30+ y 0.64 EUR/h), cold storage etc., sick pay. Next step 1.5.2027 not in force.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "PR1",
+      "label": {
+        "fi": "Palkkaryhmä 1",
+        "en": "Pay group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "pr1-tyontekija",
+          "fi": "Palkkaryhmä 1",
+          "en": "Pay group 1"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 12.76,
+            "MUU_SUOMI": 12.15
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR2",
+      "label": {
+        "fi": "Palkkaryhmä 2",
+        "en": "Pay group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "pr2-tyontekija",
+          "fi": "Palkkaryhmä 2",
+          "en": "Pay group 2"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 13.35,
+            "MUU_SUOMI": 12.71
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR3",
+      "label": {
+        "fi": "Palkkaryhmä 3",
+        "en": "Pay group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "pr3-tyontekija",
+          "fi": "Palkkaryhmä 3",
+          "en": "Pay group 3"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 13.99,
+            "MUU_SUOMI": 13.32
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR4",
+      "label": {
+        "fi": "Palkkaryhmä 4",
+        "en": "Pay group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "pr4-tyontekija",
+          "fi": "Palkkaryhmä 4",
+          "en": "Pay group 4"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 14.62,
+            "MUU_SUOMI": 13.92
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR5",
+      "label": {
+        "fi": "Palkkaryhmä 5",
+        "en": "Pay group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "pr5-tyontekija",
+          "fi": "Palkkaryhmä 5",
+          "en": "Pay group 5"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 15.35,
+            "MUU_SUOMI": 14.62
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR6",
+      "label": {
+        "fi": "Palkkaryhmä 6",
+        "en": "Pay group 6"
+      },
+      "jobTitles": [
+        {
+          "id": "pr6-tyontekija",
+          "fi": "Palkkaryhmä 6",
+          "en": "Pay group 6"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 16.09,
+            "MUU_SUOMI": 15.32
+          }
+        }
+      ]
+    },
+    {
+      "id": "YP1",
+      "label": {
+        "fi": "Ylläpito, palkkaryhmä 1",
+        "en": "Maintenance, pay group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "yp1-tyontekija",
+          "fi": "Ylläpito, palkkaryhmä 1",
+          "en": "Maintenance, pay group 1"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 12.87,
+            "MUU_SUOMI": 12.26
+          }
+        }
+      ]
+    },
+    {
+      "id": "YP2",
+      "label": {
+        "fi": "Ylläpito, palkkaryhmä 2",
+        "en": "Maintenance, pay group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "yp2-tyontekija",
+          "fi": "Ylläpito, palkkaryhmä 2",
+          "en": "Maintenance, pay group 2"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 14.22,
+            "MUU_SUOMI": 13.54
+          }
+        }
+      ]
+    },
+    {
+      "id": "YP3",
+      "label": {
+        "fi": "Ylläpito, palkkaryhmä 3",
+        "en": "Maintenance, pay group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "yp3-tyontekija",
+          "fi": "Ylläpito, palkkaryhmä 3",
+          "en": "Maintenance, pay group 3"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 15.1,
+            "MUU_SUOMI": 14.38
+          }
+        }
+      ]
+    },
+    {
+      "id": "YP4",
+      "label": {
+        "fi": "Ylläpito, palkkaryhmä 4",
+        "en": "Maintenance, pay group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "yp4-tyontekija",
+          "fi": "Ylläpito, palkkaryhmä 4",
+          "en": "Maintenance, pay group 4"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 16.62,
+            "MUU_SUOMI": 15.83
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "16:00",
+      "endTime": "23:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 2.4,
+        "MUU_SUOMI": 2.4
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "23:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 4.8,
+        "MUU_SUOMI": 4.8
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

@@ -1,0 +1,216 @@
+{
+  "id": "hiihtokeskus-tes-2026",
+  "name": {
+    "fi": "Hiihtokeskusalan työehtosopimus",
+    "en": "Ski resort sector collective agreement"
+  },
+  "union": "PAM",
+  "industry": "ski resorts",
+  "validFrom": "2026-09-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Monthly table valid from 2026-09-01 (next step 2027-02-01), agreement 2025-02-01..2028-01-31. Sources: PAM pay table https://pam.fi/wp-content/uploads/2025/03/Hiihtokeskusala_palkat2025_2027.pdf and TES text https://www.pam.fi/wp-content/uploads/2026/04/TES_Hiihtokeskus_2025.pdf. Monthly pay based on 112.5 h per 3 weeks; divisor 159 per TES. Experience steps 0-1 / over 1 / over 3 / over 5 / over 10 years -> minYears 0/1/3/5/10. Supplements from 2026-09-01: evening 18-21 0.90 EUR/h, night 21-06 2.51 EUR/h (snowmaking 1.55 EUR/h NOT modelled). Sunday/church holidays/Vappu/Independence Day +100 %. NOT modelled: Christmas Day +150 %, eve-of-holiday +50 % from 15:00, weekly rest day work +100 %, X/Z-day pay, under-18 (80 %) and trial-period (90 %) rates, lomaltapaluuraha rate (not found in text read; 0.5 assumed, UNVERIFIED). Job titles per group are generic: group definitions not read. Overtime: over 120 h per 3-week period first 18 h +50 % then +100 %; 3-week 120 h thresholds verified; daily 8 h / weekly 40 h non-period values are statutory assumptions, UNVERIFIED. Sick pay not modelled.",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 159,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "A",
+      "label": {
+        "fi": "Vaativuusryhmä A",
+        "en": "Complexity group A"
+      },
+      "jobTitles": [
+        {
+          "id": "hiihtokeskus-a",
+          "fi": "Hiihtokeskuksen työntekijä (ryhmä A)",
+          "en": "Ski resort employee (group A)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1910.0
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1947.0
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2003.0
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2061.0
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2098.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "label": {
+        "fi": "Vaativuusryhmä B",
+        "en": "Complexity group B"
+      },
+      "jobTitles": [
+        {
+          "id": "hiihtokeskus-b",
+          "fi": "Hiihtokeskuksen työntekijä (ryhmä B)",
+          "en": "Ski resort employee (group B)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2078.0
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2118.0
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2179.0
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2240.0
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2280.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "label": {
+        "fi": "Vaativuusryhmä C",
+        "en": "Complexity group C"
+      },
+      "jobTitles": [
+        {
+          "id": "hiihtokeskus-c",
+          "fi": "Hiihtokeskuksen työntekijä (ryhmä C)",
+          "en": "Ski resort employee (group C)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2280.0
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2327.0
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2396.0
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2461.0
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2505.0
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.9
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "21:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.51
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5,
+    "period3wThresholdHours": 120,
+    "periodFirstTierHours": 18,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "lomarahaRate": 0.5
+}

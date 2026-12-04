@@ -1,0 +1,285 @@
+{
+  "id": "kaupan-automiesten-tes-2026",
+  "name": {
+    "fi": "Kaupan automiesten työehtosopimus",
+    "en": "Retail trade drivers collective agreement"
+  },
+  "union": "AKT",
+  "industry": "transport",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Monthly table valid 1.6.2026-31.7.2027 (next step 1.8.2027) from AKT PDF https://www.akt.fi/site/assets/files/18104/kaupan_automiesten_tyoehtosopimus_2025-2028-1.pdf (validity 1.3.2025-29.2.2028). Divisor 160 stated in TES (hourly = monthly/160). Experience steps <4 / 4-8 / 8-10 / >10 years -> minYears 0/4/8/10; assistant only <4 / >4. UNVERIFIED: the PDF text gives two figures per row for 'Helsinki, Espoo, Kauniainen, Vantaa' and 'Muu Suomi'; first=PKS, second=Muu Suomi is an assumption from the column layout (first is always larger). Supplements: evening 18-22 +15 %, night 22-06 +25 % (stated). Saturday supplement not specified in text; Sunday and overtime are by Working Time Act s.20, percentages NOT stated in TES text: modelled with statutory values (daily OT first 2 h +50 % then +100 %, weekly >40 h +50 %, Sunday +100 %). Extra work (lisatyo) +50 %, 100 h annual working-time reduction, HCT/ADR 5 %, single-working/frozen/carcass supplements, call-out pay not modelled. standardWeeklyHours 40 assumed from 100 h reduction for 40 h schedules. Sick pay not modelled. Verify against official TES.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "henkilo-paketti",
+      "label": {
+        "fi": "Henkilö- ja pakettiauton kuljettaja",
+        "en": "Car and van driver"
+      },
+      "jobTitles": [
+        {
+          "id": "henkilo-paketti",
+          "fi": "Henkilö- ja pakettiauton kuljettaja",
+          "en": "Car and van driver"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2544,
+            "MUU_SUOMI": 2378
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 2619,
+            "MUU_SUOMI": 2448
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 2700,
+            "MUU_SUOMI": 2523
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2757,
+            "MUU_SUOMI": 2577
+          }
+        }
+      ]
+    },
+    {
+      "id": "kuorma-auto",
+      "label": {
+        "fi": "Kuorma-autonkuljettaja",
+        "en": "Truck driver"
+      },
+      "jobTitles": [
+        {
+          "id": "kuorma-auto",
+          "fi": "Kuorma-autonkuljettaja",
+          "en": "Truck driver"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2630,
+            "MUU_SUOMI": 2458
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 2718,
+            "MUU_SUOMI": 2540
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 2803,
+            "MUU_SUOMI": 2620
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2858,
+            "MUU_SUOMI": 2671
+          }
+        }
+      ]
+    },
+    {
+      "id": "puoliperavaunu",
+      "label": {
+        "fi": "Puoliperävaunuauton kuljettaja",
+        "en": "Semi-trailer truck driver"
+      },
+      "jobTitles": [
+        {
+          "id": "puoliperavaunu",
+          "fi": "Puoliperävaunuauton kuljettaja",
+          "en": "Semi-trailer truck driver"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2668,
+            "MUU_SUOMI": 2493
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 2748,
+            "MUU_SUOMI": 2568
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 2838,
+            "MUU_SUOMI": 2652
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2889,
+            "MUU_SUOMI": 2700
+          }
+        }
+      ]
+    },
+    {
+      "id": "taysperavaunu",
+      "label": {
+        "fi": "Täysperävaunuauton kuljettaja",
+        "en": "Full-trailer truck driver"
+      },
+      "jobTitles": [
+        {
+          "id": "taysperavaunu",
+          "fi": "Täysperävaunuauton kuljettaja",
+          "en": "Full-trailer truck driver"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2699,
+            "MUU_SUOMI": 2522
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 2781,
+            "MUU_SUOMI": 2599
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 2871,
+            "MUU_SUOMI": 2683
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2922,
+            "MUU_SUOMI": 2731
+          }
+        }
+      ]
+    },
+    {
+      "id": "apumies",
+      "label": {
+        "fi": "Auton apumies",
+        "en": "Vehicle assistant"
+      },
+      "jobTitles": [
+        {
+          "id": "apumies",
+          "fi": "Auton apumies",
+          "en": "Vehicle assistant"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2458,
+            "MUU_SUOMI": 2297
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 2529,
+            "MUU_SUOMI": 2364
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.15,
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.25,
+        "MUU_SUOMI": 0.25
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}
