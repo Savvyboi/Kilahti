@@ -1,0 +1,186 @@
+{
+  "id": "kemian-perusteollisuus-tes-2025",
+  "name": {
+    "fi": "Kemian perusteollisuuden työehtosopimus",
+    "en": "Basic chemical industry collective agreement"
+  },
+  "union": "Teollisuusliitto",
+  "industry": "manufacturing",
+  "validFrom": "2026-04-01",
+  "validTo": "2027-12-31",
+  "sourceNote": "Kemianteollisuus ry / Teollisuusliitto, valid 2025-31.12.2027. Minimum pay by job demand class (section 4.1.2 of https://www.teollisuusliitto.fi/wp-content/uploads/2026/02/Kemian-alojen-palkankorotusohje-2026.pdf ) from 1.4.2026, column TAM15-TAM27. Units: the source table has no unit row; cents/h (snt/h) is inferred and cross-checked: the EUR/month column of the same row divided by the hourly figure is about 162.0 for TAM15-27 in every class (2200/13.58, 2384/14.71, 2578/15.91, 2795/17.25), consistent with snt/h. Divisor 162 is DERIVED from that ratio, not quoted from the TES. Shift supplements from 1.4.2026: evening 1.30, night 2.43 EUR/h (section 4.5.1); time windows 14-22 / 22-06 are ASSUMED. Overtime (2 h +50 % then +100 %, weekly 8 h +50 % then +100 %) and Sunday +100 % follow the Working Hours Act / industry norm and were NOT verified in the TES text (the Finlex text of this agreement was not read). Not modelled: TAM35-37 columns, service-year supplements (5-9 y 0.20 ... 25+ y 0.57 EUR/h), lomaraha percentage (0.5 assumed), sick pay. Whether the agreement is currently yleissitova not confirmed.",
+  "standardWeeklyHours": 36.4,
+  "monthlyToHourlyDivisor": 162,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "TVL1",
+      "label": {
+        "fi": "Työnvaativuusluokka 1",
+        "en": "Job demand class 1"
+      },
+      "jobTitles": [
+        {
+          "id": "tvl1-tyontekija",
+          "fi": "Työnvaativuusluokka 1",
+          "en": "Job demand class 1"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 13.58
+          }
+        }
+      ]
+    },
+    {
+      "id": "TVL2",
+      "label": {
+        "fi": "Työnvaativuusluokka 2",
+        "en": "Job demand class 2"
+      },
+      "jobTitles": [
+        {
+          "id": "tvl2-tyontekija",
+          "fi": "Työnvaativuusluokka 2",
+          "en": "Job demand class 2"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 14.71
+          }
+        }
+      ]
+    },
+    {
+      "id": "TVL3",
+      "label": {
+        "fi": "Työnvaativuusluokka 3",
+        "en": "Job demand class 3"
+      },
+      "jobTitles": [
+        {
+          "id": "tvl3-tyontekija",
+          "fi": "Työnvaativuusluokka 3",
+          "en": "Job demand class 3"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 15.91
+          }
+        }
+      ]
+    },
+    {
+      "id": "TVL4",
+      "label": {
+        "fi": "Työnvaativuusluokka 4",
+        "en": "Job demand class 4"
+      },
+      "jobTitles": [
+        {
+          "id": "tvl4-tyontekija",
+          "fi": "Työnvaativuusluokka 4",
+          "en": "Job demand class 4"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 17.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "TVL5",
+      "label": {
+        "fi": "Työnvaativuusluokka 5",
+        "en": "Job demand class 5"
+      },
+      "jobTitles": [
+        {
+          "id": "tvl5-tyontekija",
+          "fi": "Työnvaativuusluokka 5",
+          "en": "Job demand class 5"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 18.68
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "14:00",
+      "endTime": "22:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.3
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.43
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

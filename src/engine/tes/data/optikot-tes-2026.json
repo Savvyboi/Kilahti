@@ -1,0 +1,115 @@
+{
+  "id": "optikot-tes-2026",
+  "name": {
+    "fi": "Optikoiden työehtosopimus 2025-2028",
+    "en": "Opticians' collective agreement 2025-2028"
+  },
+  "union": "Erto / PAM",
+  "industry": "retail-optical",
+  "validFrom": "2026-07-01",
+  "validTo": "2028-03-31",
+  "sourceNote": "Optikoiden TES 1.4.2025-31.3.2028, Erto text https://www.erto.fi/hubfs/Erto/d_Ty%C3%B6ehtosopimukset%20ja%20palkkasuositukset/Ty%C3%B6ehtosopimukset/Optikot/Optikoiden_tyoehtosopimus_1.4.2025%E2%80%9331.3.2028.pdf. Minimum monthly pay of a full-time optician from 1.7.2026: 3248 EUR (12 § 1); no pay table by experience or region. Divisor 160, weekly hours 37.5 on average. Supplements from 1.7.2026: evening 18-24 weekdays 5.00 EUR/h (12 § 5), Saturday after 13:00 6.54 EUR/h (12 § 7); eve-of-holiday evening supplement and conversion rules not modelled; Sunday and certain holidays double pay (11 § 2) -> sundayMultiplier 1.0. Overtime wording ambiguous in the extracted text (overtime over 40 h/week; 50 % premium over 10 h/day or 37.5 h/week): modelled as daily over 10 h +50 % and weekly over 40 h +50 %, treat as UNVERIFIED. Sick pay (13 § 4): 3 months-<3 y 4 weeks, 3-<5 y 5 weeks, 5-<10 y 6 weeks, >=10 y 8 weeks; waiting period paid from 1 month (10 days approximated). Lomaraha 50 % (18 §). Whether this agreement is currently generally binding was not checked (Finlex files found were 2022/2023 decisions).",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "optikko",
+      "label": {
+        "fi": "Optikko (vähimmäispalkka)",
+        "en": "Optician (minimum pay)"
+      },
+      "jobTitles": [
+        {
+          "id": "optikko-t",
+          "fi": "Optikko",
+          "en": "Optician"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3248
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 5.0
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "13:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 6.54
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 10,
+    "dailyFirstTierHours": 14,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 0.5,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 10
+      },
+      {
+        "minMonths": 3,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      },
+      {
+        "minMonths": 120,
+        "days": 56
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 1
+  },
+  "lomarahaRate": 0.5
+}

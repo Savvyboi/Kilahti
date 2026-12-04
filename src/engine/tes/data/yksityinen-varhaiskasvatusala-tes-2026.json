@@ -1,0 +1,432 @@
+{
+  "id": "yksityinen-varhaiskasvatusala-tes-2026",
+  "name": {
+    "fi": "Yksityisen varhaiskasvatusalan työehtosopimus 2026-2027",
+    "en": "Private early childhood education and care sector collective agreement 2026-2027"
+  },
+  "union": "Hyvinvointiala HALI / SuPer, JHL, Tehy",
+  "industry": "early-childhood-education",
+  "validFrom": "2026-08-01",
+  "validTo": "2027-04-30",
+  "sourceNote": "TES 1.1.2026-30.4.2027 (SuPer text https://www.superliitto.fi/wp-content/uploads/2026/01/SuPer_Yksityisen-varhaiskasvatusalan-tyoehtosopimus-1.1.2026–30.4.2027_FINAL_verkkoon.pdf; Finlex generally binding text https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/920875/collectiveAgreement/Yksityivarhaiskasvatusala2601.pdf). Monthly pay tables valid from 1.8.2026 (+2.5 % general increase), PK-seutu and Muu Suomi (Helsinki/Espoo/Vantaa/Kauniainen vs other class I-II municipalities); steps 0/5/8/11 experience years. Only the entry class of each group A-F (15A, 17B, 20C, 23D, 25E, 28F) is modelled, the intermediate classes (16, 18, 19, 21, 22, 24, 26, 27, 29-32) are NOT. Job-title placement from 4 luku 11 §. Hourly divisor 163 (2 luku 10 §). Supplements (2 luku 9 §): Saturday 06-20 +25 %, evening 18-21 +15 %, night 21-06 +30 % (+40 % in jaksotyö, not modelled), Sunday/public holiday +100 % and Saturday-eve (20-24) at Sunday rate; the Sunday uplift is not paid before Midsummer/Christmas eve, not modelled. Overtime: daily over 8 h first 2 h +50 % then +100 %; weekly over 38 h 20 min first 8 h +50 % then +100 % (only +50 % modelled); jaksotyö over 3-week period first 18 h +50 % then +100 % (period threshold 115 h = 3 x 38 h 20 min computed). Sick pay and lomaraha text not read from the source (not modelled; lomarahaRate 0.5 is an UNVERIFIED default). The 0.4 % arrangement item from 1.2.2027 is not included.",
+  "standardWeeklyHours": 38.3333,
+  "monthlyToHourlyDivisor": 163,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "VK-A",
+      "label": {
+        "fi": "Palkkaryhmä A: Avustavat tehtävät (min. 15A)",
+        "en": "Pay group A: Assistant duties (min. 15A)"
+      },
+      "jobTitles": [
+        {
+          "id": "paivakotiapulainen",
+          "fi": "Päiväkotiapulainen",
+          "en": "Daycare assistant"
+        },
+        {
+          "id": "keittioapulainen",
+          "fi": "Keittiöapulainen, laitosapulainen, siivooja",
+          "en": "Kitchen assistant, institution assistant, cleaner"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2154.02,
+            "MUU_SUOMI": 2136.75
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2225.38,
+            "MUU_SUOMI": 2207.48
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 2296.58,
+            "MUU_SUOMI": 2277.42
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 2369.61,
+            "MUU_SUOMI": 2349.79
+          }
+        }
+      ]
+    },
+    {
+      "id": "VK-B",
+      "label": {
+        "fi": "Palkkaryhmä B: Perustehtävät (min. 17B)",
+        "en": "Pay group B: Basic duties (min. 17B)"
+      },
+      "jobTitles": [
+        {
+          "id": "keittaja",
+          "fi": "Keittäjä, keittiö-/ruokahuoltotyöntekijä, laitoshuoltaja",
+          "en": "Cook, kitchen/food service worker, facility caretaker"
+        },
+        {
+          "id": "kiinteistohoitaja",
+          "fi": "Kiinteistöhoitaja, vahtimestari",
+          "en": "Property caretaker, caretaker-messenger"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2295.95,
+            "MUU_SUOMI": 2265.54
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2371.35,
+            "MUU_SUOMI": 2338.75
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 2448.66,
+            "MUU_SUOMI": 2414.99
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 2525.69,
+            "MUU_SUOMI": 2490.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "VK-C",
+      "label": {
+        "fi": "Palkkaryhmä C: Ammattitehtävät (min. 20C)",
+        "en": "Pay group C: Professional duties (min. 20C)"
+      },
+      "jobTitles": [
+        {
+          "id": "lastenhoitaja",
+          "fi": "Lastenhoitaja",
+          "en": "Child carer (nursery nurse)"
+        },
+        {
+          "id": "keittiovastaava",
+          "fi": "Keittiövastaava, kiinteistöhuoltaja, siivoustyönjohtaja",
+          "en": "Kitchen manager, property maintenance worker, cleaning supervisor"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2510.82,
+            "MUU_SUOMI": 2476.15
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2579.48,
+            "MUU_SUOMI": 2543.78
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 2648.32,
+            "MUU_SUOMI": 2610.86
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 2716.03,
+            "MUU_SUOMI": 2677.64
+          }
+        }
+      ]
+    },
+    {
+      "id": "VK-D",
+      "label": {
+        "fi": "Palkkaryhmä D: Vaativat ammattitehtävät (min. 23D)",
+        "en": "Pay group D: Demanding professional duties (min. 23D)"
+      },
+      "jobTitles": [
+        {
+          "id": "vaka-opettaja",
+          "fi": "Varhaiskasvatuksen opettaja",
+          "en": "Early childhood education teacher"
+        },
+        {
+          "id": "vaka-sosionomi",
+          "fi": "Varhaiskasvatuksen sosionomi, sosionomi (AMK)",
+          "en": "Early childhood social educator, social services bachelor (UAS)"
+        },
+        {
+          "id": "ravitsemuspaallikko",
+          "fi": "Ravitsemuspäällikkö",
+          "en": "Nutrition manager"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2831.64,
+            "MUU_SUOMI": 2792.02
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2916.18,
+            "MUU_SUOMI": 2875.36
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 3000.78,
+            "MUU_SUOMI": 2958.63
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 3086.53,
+            "MUU_SUOMI": 3043.23
+          }
+        }
+      ]
+    },
+    {
+      "id": "VK-E",
+      "label": {
+        "fi": "Palkkaryhmä E: Erikoistehtävät (min. 25E)",
+        "en": "Pay group E: Specialist duties (min. 25E)"
+      },
+      "jobTitles": [
+        {
+          "id": "paivakodin-johtaja-e",
+          "fi": "Päiväkodin johtaja (E)",
+          "en": "Daycare centre director (E)"
+        },
+        {
+          "id": "esihenkilo-asiantuntija",
+          "fi": "Esihenkilö- ja asiantuntijatehtävät",
+          "en": "Supervisor and expert duties"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3052.77,
+            "MUU_SUOMI": 3026.78
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3144.23,
+            "MUU_SUOMI": 3117.45
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 3236.82,
+            "MUU_SUOMI": 3209.24
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 3329.35,
+            "MUU_SUOMI": 3301.03
+          }
+        }
+      ]
+    },
+    {
+      "id": "VK-F",
+      "label": {
+        "fi": "Palkkaryhmä F: Vaativat erikoistehtävät (min. 28F)",
+        "en": "Pay group F: Demanding specialist duties (min. 28F)"
+      },
+      "jobTitles": [
+        {
+          "id": "paivakodin-johtaja-f",
+          "fi": "Päiväkodin johtaja (F)",
+          "en": "Daycare centre director (F)"
+        },
+        {
+          "id": "johto-asiantuntija",
+          "fi": "Vaativat johto- ja asiantuntijatehtävät",
+          "en": "Demanding management and expert duties"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3418.71,
+            "MUU_SUOMI": 3370.89
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3523.32,
+            "MUU_SUOMI": 3474.0
+          }
+        },
+        {
+          "minYears": 8,
+          "ratesByRegion": {
+            "PKS": 3626.98,
+            "MUU_SUOMI": 3576.2
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 3729.6,
+            "MUU_SUOMI": 3677.35
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.15,
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night-late",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "21:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-early",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "00:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "06:00",
+      "endTime": "20:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.25,
+        "MUU_SUOMI": 0.25
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "saturday-evening-sunday-rate",
+      "nameKey": "bonus.sunday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "20:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 1.0,
+        "MUU_SUOMI": 1.0
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 38.3333,
+    "weeklyMultiplier": 0.5,
+    "period3wThresholdHours": 115,
+    "periodFirstTierHours": 18,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "lomarahaRate": 0.5
+}

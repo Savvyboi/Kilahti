@@ -1,0 +1,220 @@
+{
+  "id": "leipomot-tes-2025",
+  "name": {
+    "fi": "Leipomoiden työntekijöitä koskeva työehtosopimus",
+    "en": "Bakery workers collective agreement"
+  },
+  "union": "Elintarviketyöläisten Liitto (SEL)",
+  "industry": "food manufacturing",
+  "validFrom": "2026-05-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Leipomoiden työntekijöitä koskeva TES, in force 14.4.2025-31.1.2028; monthly table (EUR/month, PKS / muu Suomi) from 1.5.2026 (+2.9 %), read from https://finlex.fi/api/media/collective-agreement-general-applicability-decision/682874/collectiveAgreement/Leipomot2504.pdf . Divisor 160 for percentage supplements/overtime (TES: 160 for 40 h week; 169 for part-day pay and shift supplements - engine uses one divisor). Supplements modelled as non-shift work rules: 16-21 +15 %, 21-06 +100 % (same percentages apply to evening/night shifts, but shift time windows not verified). Overtime 2 h +50 % then +100 %, weekly 8 h +50 % then +100 %. Sunday +100 % (Working Hours Act; 33 § Sunday compensation). NOT modelled: Saturday special supplement EUR 2.80 per started hour (applicability unclear), eve/holiday 100 %, fixed supplements (cold storage etc.), vocational qualification supplements, sick pay. Pay groups are tenure/skill based so no tiers. Next step 1.5.2027 not in force.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "PR1",
+      "label": {
+        "fi": "Palkkaryhmä 1: Leipomotyö alle 6 kk (alkutaso)",
+        "en": "Pay group 1: Bakery work under 6 months (entry)"
+      },
+      "jobTitles": [
+        {
+          "id": "pr1-tyontekija",
+          "fi": "Palkkaryhmä 1: Leipomotyö alle 6 kk (alkutaso)",
+          "en": "Pay group 1: Bakery work under 6 months (entry)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2134,
+            "MUU_SUOMI": 2032
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR2",
+      "label": {
+        "fi": "Palkkaryhmä 2: Leipomotyö 7-12 kk",
+        "en": "Pay group 2: Bakery work 7-12 months"
+      },
+      "jobTitles": [
+        {
+          "id": "pr2-tyontekija",
+          "fi": "Palkkaryhmä 2: Leipomotyö 7-12 kk",
+          "en": "Pay group 2: Bakery work 7-12 months"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2244,
+            "MUU_SUOMI": 2137
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR3",
+      "label": {
+        "fi": "Palkkaryhmä 3: Leipomotyö yli 1 vuosi",
+        "en": "Pay group 3: Bakery work over 1 year"
+      },
+      "jobTitles": [
+        {
+          "id": "pr3-tyontekija",
+          "fi": "Palkkaryhmä 3: Leipomotyö yli 1 vuosi",
+          "en": "Pay group 3: Bakery work over 1 year"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2354,
+            "MUU_SUOMI": 2242
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR4",
+      "label": {
+        "fi": "Palkkaryhmä 4: Leipomotyöntekijä, 5 alallaolovuotta",
+        "en": "Pay group 4: Bakery worker, 5 years in trade"
+      },
+      "jobTitles": [
+        {
+          "id": "pr4-tyontekija",
+          "fi": "Palkkaryhmä 4: Leipomotyöntekijä, 5 alallaolovuotta",
+          "en": "Pay group 4: Bakery worker, 5 years in trade"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2442,
+            "MUU_SUOMI": 2326
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR5",
+      "label": {
+        "fi": "Palkkaryhmä 5: Vanhempi leipuri (ylöslyönti) / vaativat koneet",
+        "en": "Pay group 5: Senior baker (ladder) / demanding machine work"
+      },
+      "jobTitles": [
+        {
+          "id": "pr5-tyontekija",
+          "fi": "Palkkaryhmä 5: Vanhempi leipuri (ylöslyönti) / vaativat koneet",
+          "en": "Pay group 5: Senior baker (ladder) / demanding machine work"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2510,
+            "MUU_SUOMI": 2390
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR6",
+      "label": {
+        "fi": "Palkkaryhmä 6: Vanhempi leipuri / vanhempi kondiittori",
+        "en": "Pay group 6: Senior baker (dough/baking) / senior confectioner"
+      },
+      "jobTitles": [
+        {
+          "id": "pr6-tyontekija",
+          "fi": "Palkkaryhmä 6: Vanhempi leipuri / vanhempi kondiittori",
+          "en": "Pay group 6: Senior baker (dough/baking) / senior confectioner"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2639,
+            "MUU_SUOMI": 2513
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "16:00",
+      "endTime": "21:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.15,
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "21:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 1.0,
+        "MUU_SUOMI": 1.0
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

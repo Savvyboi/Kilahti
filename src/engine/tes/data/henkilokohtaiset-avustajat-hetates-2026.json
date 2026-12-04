@@ -1,0 +1,223 @@
+{
+  "id": "henkilokohtaiset-avustajat-hetates-2026",
+  "name": {
+    "fi": "Henkilökohtaisia avustajia koskeva työehtosopimus (HetaTES) 2025-2028",
+    "en": "Collective agreement for personal assistants (HetaTES) 2025-2028"
+  },
+  "union": "Heta-liitto / JHL",
+  "industry": "social-care",
+  "validFrom": "2026-07-01",
+  "validTo": "2028-04-30",
+  "sourceNote": "HetaTES 1.5.2025-30.4.2028, Finlex https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/912584/collectiveAgreement/Henkilokohtaisiaavustajia2505.pdf. Minimum hourly pay (12 §) from 1.7.2026, Muu Suomi / pääkaupunkiseutu (Helsinki, Espoo, Vantaa, Kauniainen): A 13.23/13.39, B1 13.73/13.89, B2 14.23/14.39, C 14.73/14.89; the agreement also requires at least a 0.27 EUR raise to personal hourly pay on 1.7.2026. Experience steps (12/36/60/96/132/168 months, 1.25 %/1.7 %/2.0 % increments) are NOT modelled because the 1.7.2026 step tables could not be read; only the entry minimum (minYears 0) is given. Which tasks belong to groups A/B1/B2/C was not read (job titles are generic). Supplements (11 §): Saturday +25 % (hours not specified), Sunday and public holidays +100 % incl. 21-24 the day before, evening 18-21 +15 %, night 21-06 +30 % (+40 % in jaksotyö shifts from 1.1.2026, not modelled). Overtime (10 §): yleistyö daily limit 8 h and weekly 40 h, first 3 overtime hours +50 % then +100 % (daily tier modelled; weekly only +50 %); jaksotyö 3 weeks 120 h, first 18 h +50 % then +100 %. NOT READ: sick pay (17.2 §), lomaraha (15 §; 0.5 is an unverified default), monthly-pay rules. Standard weekly hours 40, divisor field is nominal because pay is hourly (173 = 40*52/12 approx, unused).",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 173,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "HETA-A",
+      "label": {
+        "fi": "Palkkaryhmä A",
+        "en": "Pay group A"
+      },
+      "jobTitles": [
+        {
+          "id": "avustaja-a",
+          "fi": "Henkilökohtainen avustaja, ryhmä A",
+          "en": "Personal assistant, group A"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 13.39,
+            "MUU_SUOMI": 13.23
+          }
+        }
+      ]
+    },
+    {
+      "id": "HETA-B1",
+      "label": {
+        "fi": "Palkkaryhmä B1",
+        "en": "Pay group B1"
+      },
+      "jobTitles": [
+        {
+          "id": "avustaja-b1",
+          "fi": "Henkilökohtainen avustaja, ryhmä B1",
+          "en": "Personal assistant, group B1"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 13.89,
+            "MUU_SUOMI": 13.73
+          }
+        }
+      ]
+    },
+    {
+      "id": "HETA-B2",
+      "label": {
+        "fi": "Palkkaryhmä B2",
+        "en": "Pay group B2"
+      },
+      "jobTitles": [
+        {
+          "id": "avustaja-b2",
+          "fi": "Henkilökohtainen avustaja, ryhmä B2",
+          "en": "Personal assistant, group B2"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 14.39,
+            "MUU_SUOMI": 14.23
+          }
+        }
+      ]
+    },
+    {
+      "id": "HETA-C",
+      "label": {
+        "fi": "Palkkaryhmä C",
+        "en": "Pay group C"
+      },
+      "jobTitles": [
+        {
+          "id": "avustaja-c",
+          "fi": "Henkilökohtainen avustaja, ryhmä C",
+          "en": "Personal assistant, group C"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 14.89,
+            "MUU_SUOMI": 14.73
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.15,
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night-late",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "21:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-early",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "00:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "00:00",
+      "endTime": "21:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.25,
+        "MUU_SUOMI": 0.25
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "saturday-evening-sunday-rate",
+      "nameKey": "bonus.sunday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "21:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 1.0,
+        "MUU_SUOMI": 1.0
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 3,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5,
+    "period3wThresholdHours": 120,
+    "periodFirstTierHours": 18,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "lomarahaRate": 0.5
+}

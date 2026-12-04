@@ -1,0 +1,191 @@
+{
+  "id": "bingo-tes-2026",
+  "name": {
+    "fi": "Bingotyöntekijöitä koskeva työehtosopimus",
+    "en": "Bingo workers collective agreement"
+  },
+  "union": "PAM",
+  "industry": "bingo",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Agreement 2025-06-02..2028-02-29. Pay table 2026-06-01 (next step 2027-06-01) and supplement amounts from 2026-06-01. Sources: PAM TES text https://www.pam.fi/tes/bingon-tyoehtosopimus/taysi/bingotyontekijoita-koskeva-tyoehtosopimus/ (supplements, overtime, hours, lomaltapaluuraha 50 %), PAM page https://www.pam.fi/tes/bingon-tyoehtosopimus/ (increases, validity). The euro pay table itself is an image on PAM's page; the amounts were read from WageIndicator https://wageindicator.org/fi-fi/ai/tyoskentele-suomessa/tyoehtosopimus/bingotyontekijoita-koskeva-tyoehtosopimus-2025-2028/ (secondary source; consistent with the +2.9 % step and PAM supplement figures) - UNVERIFIED against the PAM image. Columns HKI / I / II (municipal cost-of-living classes, list not read) mapped to PKS / KL_1 / KL_2 (HKI = Helsinki only in the TES, treated as PKS: approximation). Experience groups I-VI (under 1 / over 1 / 3 / 5 / 7 / 10 years) mapped to minYears 0/1/3/5/7/10. Hourly table; regular time 8 h/day and 38 h/week (para 6.2), no monthly divisor stated (164.67 = 38*52/12 inferred, unused for hourly pay). Supplements: evening after 18:00 0.67 EUR/h (Sunday/holiday evening 1.37), night 22-06 1.28 (holiday night 2.50 only if hall open), Saturday 06-18 0.59. Sunday work +1 simple hourly wage (sundayMultiplier 1.0). Night on Sunday modelled as the holiday rate (assumption: Sunday counts as holiday in para 8.8; UNVERIFIED). Not modelled: Easter Saturday/Midsummer Eve/Christmas Eve +50 %, trainee pay (3 % below lowest table), sick pay (days listed in TES, not modelled). Overtime: daily >8 h first 2 h +50 % then +100 %, weekly >40 h +50 % (para 8.2-8.3).",
+  "standardWeeklyHours": 38,
+  "monthlyToHourlyDivisor": 164.67,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "KL_1",
+    "KL_2"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "bingo",
+      "label": {
+        "fi": "Palvelusaikaryhmät I-VI",
+        "en": "Service-time groups I-VI"
+      },
+      "jobTitles": [
+        {
+          "id": "bingotyontekija",
+          "fi": "Bingotyöntekijä",
+          "en": "Bingo worker"
+        }
+      ],
+      "unit": "HOURLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 11.37,
+            "KL_1": 11.14,
+            "KL_2": 11.05
+          }
+        },
+        {
+          "minYears": 1,
+          "ratesByRegion": {
+            "PKS": 11.68,
+            "KL_1": 11.48,
+            "KL_2": 11.4
+          }
+        },
+        {
+          "minYears": 3,
+          "ratesByRegion": {
+            "PKS": 11.91,
+            "KL_1": 11.69,
+            "KL_2": 11.59
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 12.15,
+            "KL_1": 11.96,
+            "KL_2": 11.83
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 12.46,
+            "KL_1": 12.2,
+            "KL_2": 12.12
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 12.82,
+            "KL_1": 12.59,
+            "KL_2": 12.47
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "06:00",
+      "endTime": "18:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 0.59,
+        "KL_1": 0.59,
+        "KL_2": 0.59
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    },
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 0.67,
+        "KL_1": 0.67,
+        "KL_2": 0.67
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    },
+    {
+      "id": "evening-sunday",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 1.37,
+        "KL_1": 1.37,
+        "KL_2": 1.37
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 1.28,
+        "KL_1": 1.28,
+        "KL_2": 1.28
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    },
+    {
+      "id": "night-sunday",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "PKS": 2.5,
+        "KL_1": 2.5,
+        "KL_2": 2.5
+      },
+      "appliesOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

@@ -1,0 +1,354 @@
+{
+  "id": "hammaslaakarit-tehy-tes-2026",
+  "name": {
+    "fi": "Hammaslääkärien työnantajayhdistyksen ja Tehyn välinen työehtosopimus 2026-2028",
+    "en": "Dentists' employers' association and Tehy collective agreement 2026-2028"
+  },
+  "union": "Tehy",
+  "industry": "healthcare",
+  "validFrom": "2026-09-01",
+  "validTo": "2028-03-31",
+  "sourceNote": "TES 1.4.2026-31.3.2028, Tehy text https://www.tehy.fi/system/files/mfiles/dokumentti/hammaslaakarien_ja_tehyn_tes_1.4.2026_-_31.3.2028_id_22508.pdf. Liite 1 monthly table from 1.9.2026 (+0.5 % table increase on the 1.5.2026 table); steps 0/2/4/7/10/15 years. No regional differences. Hourly divisor: 152 for hourly pay from monthly (13.1 §) but 160 is the base for overtime, supplements and other hourly-based payments (13.5.2 §); 160 used here since the engine uses one divisor for supplements and overtime. Weekly hours 37 h 55 min (= 37.9167). Supplements: evening 18-22 +20 %, night 22-07 +35 %, Saturday 07-18 +20 %, Sunday and public holidays +100 % (Sunday counts from Saturday 18:00); Christmas/Midsummer eve and Easter Saturday +100 % 00-18 and call-out pay (hälytysraha) 20 EUR not modelled. Overtime: daily over 8 h first 2 h +50 % then +100 %; weekly over 37 h 55 min first 5 h +50 % then +100 % (only +50 % modelled). Sick pay (17.1 §): <30 days 7 days, 30-<90 days 14, 90 days-<3 y 28, 3-<5 y 35, >=5 y 42 (months approximated: 1 month = 30 days). Lomaraha 50 % (15.1 §). Only job groups hammashoitaja/suuhygienisti are in the table (dentists themselves are not). General-bindingness of this agreement was not checked on Finlex.",
+  "standardWeeklyHours": 37.9167,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "hammashoitaja",
+      "label": {
+        "fi": "Hammashoitaja",
+        "en": "Dental nurse"
+      },
+      "jobTitles": [
+        {
+          "id": "hammashoitaja-t",
+          "fi": "Hammashoitaja",
+          "en": "Dental nurse"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2386.71
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2553.79
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2681.48
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2815.55
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2956.33
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3104.14
+          }
+        }
+      ]
+    },
+    {
+      "id": "vast-hammashoitaja",
+      "label": {
+        "fi": "Vastaava hammashoitaja",
+        "en": "Head dental nurse"
+      },
+      "jobTitles": [
+        {
+          "id": "vast-hammashoitaja-t",
+          "fi": "Vastaava hammashoitaja",
+          "en": "Head dental nurse"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2448.67
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2620.08
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2751.09
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2888.63
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3033.07
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3184.71
+          }
+        }
+      ]
+    },
+    {
+      "id": "suuhygienisti",
+      "label": {
+        "fi": "Suuhygienisti",
+        "en": "Dental hygienist"
+      },
+      "jobTitles": [
+        {
+          "id": "suuhygienisti-t",
+          "fi": "Suuhygienisti",
+          "en": "Dental hygienist"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2621.63
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2805.15
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2945.4
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3092.67
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3247.32
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3409.67
+          }
+        }
+      ]
+    },
+    {
+      "id": "vast-suuhygienisti",
+      "label": {
+        "fi": "Vastaava suuhygienisti",
+        "en": "Head dental hygienist"
+      },
+      "jobTitles": [
+        {
+          "id": "vast-suuhygienisti-t",
+          "fi": "Vastaava suuhygienisti",
+          "en": "Head dental hygienist"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2765.2
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2958.75
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3106.7
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3262.03
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3425.13
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3596.39
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night-late",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.35
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-early",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "00:00",
+      "endTime": "07:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.35
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "07:00",
+      "endTime": "18:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "saturday-evening-sunday-rate",
+      "nameKey": "bonus.sunday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.0
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 37.9167,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 7
+      },
+      {
+        "minMonths": 1,
+        "days": 14
+      },
+      {
+        "minMonths": 3,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 0
+  },
+  "lomarahaRate": 0.5
+}
