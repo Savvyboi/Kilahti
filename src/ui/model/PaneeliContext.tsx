@@ -9,7 +9,7 @@ import { getTes } from '../../engine/tes/registry';
 import type { CalendarEntry, TesSchema, UserProfile } from '../../engine/types';
 import { useAppStore, todayInHelsinki } from '../../store/useAppStore';
 import { DEFAULT_PAY_PERIOD, isPayPeriodConfig, periodFor, type DateRange, type PayPeriodConfig } from '../lib/periods';
-import { isoWeekNumber, monthGrid } from '../lib/time';
+import { addDays, isoWeekNumber, monthGrid } from '../lib/time';
 import { useLiveQuery } from '../lib/useLiveQuery';
 import { ensureActiveProfile } from './actions';
 import { computeDays, computePeriod, computeWeekTotals, type DayResult, type PeriodResult, type WeekTotal } from './compute';
@@ -44,6 +44,8 @@ export function usePaneeli(): PaneeliData {
 }
 
 const EMPTY: CalendarEntry[] = [];
+/** A Monday; anchors 2- and 3-week jaksot when pay periods are not two-weekly. */
+const DEFAULT_JAKSO_ANCHOR = '2026-01-05';
 
 export function PaneeliProvider({ children }: { children: ReactNode }) {
   const selectedMonth = useAppStore((s) => s.selectedMonth);
@@ -83,12 +85,19 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
   const rangeStart = weeks[0][0] < period.start ? weeks[0][0] : period.start;
   const lastWeek = weeks[weeks.length - 1];
   const rangeEnd = lastWeek[6] > period.end ? lastWeek[6] : period.end;
+  // Weekly / jakso overtime for a week or jakso ending in this period also counts the
+  // shifts before the period start (up to a 3-week jakso), so load those too.
+  const contextStart = addDays(period.start, -21);
+  const loadStart = contextStart < rangeStart ? contextStart : rangeStart;
+  // Jaksot follow the two-week pay period anchor when there is one.
+  const jaksoAnchor = periodConfig.kind === 'TWO_WEEKS' ? periodConfig.anchor : DEFAULT_JAKSO_ANCHOR;
 
-  const entries = useLiveQuery(
-    () => getDb().entries.where('date').between(rangeStart, rangeEnd, true, true).toArray(),
-    [rangeStart, rangeEnd],
+  const loaded = useLiveQuery(
+    () => getDb().entries.where('date').between(loadStart, rangeEnd, true, true).toArray(),
+    [loadStart, rangeEnd],
     EMPTY,
   );
+  const entries = useMemo(() => loaded.filter((e) => e.date >= rangeStart), [loaded, rangeStart]);
   const payPeriodRecord = useLiveQuery(
     async () =>
       profile
@@ -107,13 +116,13 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
   );
   const weekTotals = useMemo(() => computeWeekTotals(weeks, days, isoWeekNumber), [weeks, days]);
   const periodEntries = useMemo(
-    () => entries.filter((e) => e.date >= period.start && e.date <= period.end),
-    [entries, period.start, period.end],
+    () => loaded.filter((e) => e.date >= contextStart && e.date <= period.end),
+    [loaded, contextStart, period.end],
   );
   const employerLines = payPeriodRecord?.employerPayslip;
   const result = useMemo(
-    () => computePeriod(profile, tes, periodEntries, period, employerLines ?? [], days),
-    [profile, tes, periodEntries, period, employerLines, days],
+    () => computePeriod(profile, tes, periodEntries, period, employerLines ?? [], days, 0, jaksoAnchor),
+    [profile, tes, periodEntries, period, employerLines, days, jaksoAnchor],
   );
 
   const value: PaneeliData = {

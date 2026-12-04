@@ -8,7 +8,7 @@ import type { CalendarEntry, CalendarEntryType } from '../../engine/types';
 import type { ShiftTemplate } from '../../db/database';
 import { useAppStore } from '../../store/useAppStore';
 import { fmtDate, fmtDayMonth, fmtHours, fmtMoney, parseDecimal } from '../lib/format';
-import { addDays, isoToHhmm, isoWeekday, normalizeHhmm } from '../lib/time';
+import { addDays, isoToHhmm, isoWeekday, normalizeHhmm, shiftIsoRange } from '../lib/time';
 import { saveDay, type DayDraft } from '../model/actions';
 import { usePaneeli } from '../model/PaneeliContext';
 import { DayTimeline } from './DayTimeline';
@@ -124,7 +124,18 @@ export function DayTab() {
     if (start !== null && end !== null && start === end && (field === 'start' || field === 'end')) {
       errors[field] = t('ui.panel.sameStartEnd');
     }
-    const valid = start !== null && end !== null && brk !== null && start !== end;
+    // The break must leave some paid time: the engine would silently clamp it to the shift.
+    const shiftMinutes =
+      start !== null && end !== null && start !== end
+        ? (() => {
+            const { startIso, endIso } = shiftIsoRange(date, start, end);
+            return Math.round((Date.parse(endIso) - Date.parse(startIso)) / 60000);
+          })()
+        : null;
+    const breakTooLong = brk !== null && shiftMinutes !== null && brk >= shiftMinutes;
+    if (breakTooLong) errors.brk = t('ui.panel.breakTooLong');
+    else if (field !== 'brk' && errors.brk === t('ui.panel.breakTooLong')) errors.brk = undefined;
+    const valid = start !== null && end !== null && brk !== null && start !== end && !breakTooLong;
     const nextFields = { ...fields };
     if (start !== null) nextFields.start = start;
     if (end !== null) nextFields.end = end;

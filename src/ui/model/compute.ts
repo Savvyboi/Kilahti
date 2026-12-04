@@ -136,6 +136,10 @@ export interface PeriodResult {
   flaggedDates: Set<string>;
 }
 
+/**
+ * `entries` may include shifts outside `period`: the engine uses them only to decide
+ * weekly / jakso overtime for weeks and jaksot that end inside the period.
+ */
 export function computePeriod(
   profile: UserProfile | null,
   tes: TesSchema | undefined,
@@ -144,6 +148,8 @@ export function computePeriod(
   employerLines: EmployerPayslipLine[],
   days: Map<string, DayResult>,
   incomeEarnedBeforePeriod = 0,
+  /** First day of any one jakso (jaksotyö period); defaults to the pay period start. */
+  jaksoAnchor: string = period.start,
 ): PeriodResult {
   if (!profile) {
     return { payslip: null, paidHours: 0, verification: null, flaggedKeys: new Set(), flaggedDates: new Set() };
@@ -156,7 +162,7 @@ export function computePeriod(
       entries,
       periodStart: period.start,
       periodEnd: period.end,
-      options: { includeDeductions: true, incomeEarnedBeforePeriod, periodAnchorDate: period.start },
+      options: { includeDeductions: true, incomeEarnedBeforePeriod, periodAnchorDate: jaksoAnchor },
     });
   } catch (err) {
     console.error('[kilahti] period calculation failed', err);

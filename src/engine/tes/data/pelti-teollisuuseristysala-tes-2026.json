@@ -8,10 +8,10 @@
   "industry": "sheet metal / insulation",
   "validFrom": "2026-03-01",
   "validTo": "2027-11-30",
-  "sourceNote": "Sources: https://teknologiateollisuus.fi/jasenille/wp-content/uploads/sites/1/2026/03/TES_pelti-ja-teollisuuseristysala-2025-2027.pdf and https://www.teollisuusliitto.fi/wp-content/uploads/2025/03/Pelti-ja-teollisuuseristysalan-sopimusratkaisu-2025–2027.pdf (agreement 7.3.2025-30.11.2027; either party could terminate effective 2026-11-30, status not checked). Work-specific hourly rates TVR 1-5 from 1.3.2026 (next 2027-03-01). Shift supplements from 1.3.2026: evening shift 1.39 EUR/h, night shift 2.57 EUR/h; clock hours modelled from the 'e.g. 14-22 / 22-06' examples in the settlement (UNVERIFIED as definitions). 40 h/week, 8 h/day regular; day/two-shift hours are averaged to 36.4 h/week in 2026 via leave days plus a 6.3% supplement (not modelled). UNVERIFIED (not in text read): overtime rules (statutory-style 50%/100% assumed), Sunday pay (sundayMultiplier 0 = not modelled), lomaraha (0.5 assumed), monthly divisor (173 placeholder). Under-18/apprentice rates not modelled.",
+  "sourceNote": "Sources: https://teknologiateollisuus.fi/jasenille/wp-content/uploads/sites/1/2026/03/TES_pelti-ja-teollisuuseristysala-2025-2027.pdf and https://www.teollisuusliitto.fi/wp-content/uploads/2025/03/Pelti-ja-teollisuuseristysalan-sopimusratkaisu-2025–2027.pdf (agreement 7.3.2025-30.11.2027; either party could terminate effective 2026-11-30, status not checked). Work-specific hourly rates TVR 1-5 from 1.3.2026 (next 2027-03-01). Shift supplements from 1.3.2026: evening shift 1.39 EUR/h, night shift 2.57 EUR/h; clock hours modelled from the 'e.g. 14-22 / 22-06' examples in the settlement (UNVERIFIED as definitions). 40 h/week, 8 h/day regular; day/two-shift hours are averaged to 36.4 h/week in 2026 via leave days plus a 6.3% supplement (not modelled). UNVERIFIED (not in text read): overtime rules (statutory-style 50%/100% assumed), Sunday pay (sundayMultiplier 0 = not modelled), lomaraha (0.5 assumed), monthly divisor (173 placeholder). Under-18/apprentice rates not modelled. sundayMultiplier 1.0 is the statutory minimum (Työaikalaki 872/2019 § 34: Sunday and church holiday work is paid at +100 %); the TES may pay more – UNVERIFIED.",
   "standardWeeklyHours": 40,
   "monthlyToHourlyDivisor": 173,
-  "sundayMultiplier": 0,
+  "sundayMultiplier": 1.0,
   "regions": [
     "MUU_SUOMI"
   ],

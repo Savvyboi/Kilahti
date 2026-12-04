@@ -7,6 +7,11 @@
  *   Bonus and Sunday windows still use the real local date of every minute, so a
  *   Saturday→Sunday night shift gets Sunday pay after midnight.
  * - Daily overtime is counted per shift start date (a night shift is one workday).
+ * - Weekly overtime belongs to the pay period that contains the week's Sunday, and
+ *   jaksotyö overtime to the pay period that contains the jakso's last day. Shifts in
+ *   `entries` outside the pay period count towards those weeks/jaksot (pass them in
+ *   to get correct totals when a week or jakso straddles the pay period boundary);
+ *   they are never paid in this period.
  * - HOURLY: every worked minute is paid at base rate; overtime lines add only the premium.
  *   MONTHLY: the monthly salary covers regular hours and paid absences; overtime lines pay
  *   base + premium, and unpaid leave is deducted at the hourly rate.
@@ -24,6 +29,7 @@ import { resolveBaseRate } from './payTableResolver';
 import { allocateBonuses, splitShift } from './shiftSplitter';
 import type {
   CalendarEntry,
+  OvertimeResult,
   OvertimeRules,
   Payslip,
   PayslipLine,
@@ -48,7 +54,7 @@ export interface CalculatePayslipInput {
     estimateLomaraha?: boolean;
     /** Keskituntiansio (KTA) for holiday/sick pay; defaults to the base hourly rate. */
     averageHourlyEarnings?: number;
-    /** First day of the jaksotyö period; defaults to periodStart. */
+    /** First day of any one jaksotyö period (jakso); defaults to periodStart. */
     periodAnchorDate?: string;
   };
 }
@@ -142,11 +148,41 @@ function overlaps(a: CalendarEntry, b: CalendarEntry): boolean {
   return Date.parse(a.startIso!) < Date.parse(b.endIso!) && Date.parse(b.startIso!) < Date.parse(a.endIso!);
 }
 
+/** Sunday (YYYY-MM-DD) ending the ISO week 'YYYY-Www'. */
+function sundayOfIsoWeek(key: string): string {
+  const [y, w] = key.split('-W').map(Number);
+  const jan4 = new Date(Date.UTC(y, 0, 4));
+  const monday = new Date(jan4.getTime() - ((jan4.getUTCDay() || 7) - 1) * 86_400_000);
+  return addDays(monday.toISOString().slice(0, 10), (w - 1) * 7 + 6);
+}
+
+/**
+ * Keeps the overtime that belongs to this pay period: daily OT of shifts dated in the
+ * period, weekly OT of weeks whose Sunday is in the period, and jakso OT of jaksot whose
+ * last day is in the period.
+ */
+function overtimeForPeriod(ot: OvertimeResult, periodStart: string, periodEnd: string, jaksoDays: number): OvertimeResult {
+  const inPeriod = (d: string) => d >= periodStart && d <= periodEnd;
+  const details = ot.details.filter((d) =>
+    d.kind === 'DAILY'
+      ? inPeriod(d.key)
+      : d.kind === 'WEEKLY'
+        ? inPeriod(sundayOfIsoWeek(d.key))
+        : inPeriod(addDays(d.key, jaksoDays - 1)),
+  );
+  return {
+    tier50Minutes: details.reduce((a, d) => a + d.tier50Minutes, 0),
+    tier100Minutes: details.reduce((a, d) => a + d.tier100Minutes, 0),
+    details,
+  };
+}
+
 export function calculatePayslip(input: CalculatePayslipInput): Payslip {
   const { profile, tes, periodStart, periodEnd, options = {} } = input;
   if (periodEnd < periodStart) throw new Error(`periodEnd ${periodEnd} is before periodStart ${periodStart}`);
 
   const warnings: Warning[] = [];
+  if (tes && (periodStart < tes.validFrom || periodEnd > tes.validTo)) warnings.push(warn('tesNotValid'));
   const baseRate = resolveBaseRate(profile, tes);
   const isMonthly = baseRate.unit === 'MONTHLY';
   const hourly = dec(baseRate.hourlyRate);
@@ -190,6 +226,19 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
   }
   const workedMinutes = segments.reduce((s, x) => s + x.minutes, 0);
 
+  // Shifts outside the pay period only feed weekly / jakso overtime thresholds.
+  const contextMinutesByDate: Record<string, number> = { ...minutesByShiftDate };
+  for (const entry of input.entries) {
+    if (entry.type !== 'WORK_SHIFT' || (entry.date >= periodStart && entry.date <= periodEnd)) continue;
+    if (!entry.startIso || !entry.endIso) continue;
+    try {
+      const total = splitShift(entry).reduce((s, x) => s + x.minutes, 0);
+      contextMinutesByDate[entry.date] = (contextMinutesByDate[entry.date] ?? 0) + total;
+    } catch {
+      // Invalid shifts outside the period are reported in their own period.
+    }
+  }
+
   // ---- Base pay -----------------------------------------------------------
   if (isMonthly) {
     lines.push({ key: 'base', labelKey: 'payslip.base', category: 'BASE', quantity: 1, unit: 'month', rate: toEur(baseOnly), amount: toEur(baseOnly) });
@@ -232,15 +281,20 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
   }
 
   // ---- Overtime -------------------------------------------------------------
-  if (Object.keys(minutesByShiftDate).length > 0) {
+  if (Object.keys(contextMinutesByDate).length > 0) {
     const rules = tes?.overtime ?? DEFAULT_OVERTIME;
-    const ot = calculateOvertime({
-      workedMinutesByDate: minutesByShiftDate,
-      rules,
-      model: profile.workingTimeModel,
-      periodAnchorDate: options.periodAnchorDate ?? periodStart,
-    });
     const isPeriod = profile.workingTimeModel !== 'GENERAL';
+    const ot = overtimeForPeriod(
+      calculateOvertime({
+        workedMinutesByDate: contextMinutesByDate,
+        rules,
+        model: profile.workingTimeModel,
+        periodAnchorDate: options.periodAnchorDate ?? periodStart,
+      }),
+      periodStart,
+      periodEnd,
+      profile.workingTimeModel === 'PERIOD_3W' ? 21 : 14,
+    );
     const m50 = isPeriod ? (rules.periodFirstTierMultiplier ?? 0.5) : rules.dailyFirstTierMultiplier;
     const m100 = isPeriod ? (rules.periodSecondTierMultiplier ?? 1) : rules.dailySecondTierMultiplier;
     const extra = isMonthly ? 1 : 0; // monthly salary does not cover overtime hours

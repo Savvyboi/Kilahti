@@ -31,6 +31,7 @@
   "sameStartEnd": "Start and end cannot be the same",
   "invalidHours": "Enter hours between 0 and 24",
   "invalidBreak": "Enter the break in minutes",
+  "breakTooLong": "The break cannot be as long as the shift",
   "types": {
     "WORK_SHIFT": "Shift",
     "SICK_LEAVE": "Sick",
