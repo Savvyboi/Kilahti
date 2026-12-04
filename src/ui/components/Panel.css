@@ -1,0 +1,88 @@
+/* Data panel (Päivä / Jakso / Tarkistus). Shared classes live in theme.css. */
+.pn-figs{display:flex;border-bottom:1px solid #DDD5C6;background:#FFFDF8}
+.pn-tabdate{font-size:12px;font-weight:500;color:#5F5A52}
+.pn-badge{padding:0 6px;font-size:11px}
+.pn .pbody[hidden]{display:none}
+.pn .pbody:focus-visible{outline:2px solid #C2580A;outline-offset:-2px}
+.pn-stack{display:flex;flex-direction:column;gap:14px}
+.pn-h2{margin:0;font-size:17px;font-weight:600}
+.pn-h3{margin:0;font-size:15px;font-weight:600}
+.pn-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pn-row-wrap{flex-wrap:wrap;align-items:baseline}
+.pn-btns{display:flex;gap:6px}
+.pn-group{display:flex;flex-direction:column;gap:6px}
+.pn-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.pn-tpls{display:flex;gap:6px;flex-wrap:wrap}
+.pn-tpltxt{display:flex;flex-direction:column;line-height:1.15;text-align:left;min-width:0}
+.pn-tplname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn-tpltime{font-size:11px;color:#3A352E}
+.pn-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pn-hours{max-width:160px}
+.pn .inp[aria-invalid="true"],.pn .einp[aria-invalid="true"]{border:1.5px solid #C2580A}
+.pn-err{margin:0;font-size:11px;font-weight:600;color:#7A3304}
+.pn-muted{margin:0;font-size:13px;color:#3A352E;line-height:1.45}
+.pn-hint{margin:0;font-size:12px;color:#3A352E;line-height:1.45}
+.pn-sub{font-size:13px;color:#3A352E}
+.pn-basis{color:#3A352E}
+.pn-nowrap{white-space:nowrap}
+.pn-basis-inline{display:none}
+.pn-net{font-size:16px}
+.pn-self-start{align-self:flex-start}
+.pn-warn{margin:0;padding:8px 12px 8px 28px;border:1px solid #CFC6B5;border-radius:4px;background:#FFFDF8;font-size:12px;line-height:1.45;color:#3A352E}
+.pn-flagbox{border:1px solid #C2580A;background:#FBE3C6;color:#5A2603;border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.45}
+.pn-flagbtn{align-self:flex-start;border-color:#7A3304}
+/* timeline */
+.pn-tl{display:flex;flex-direction:column;gap:4px}
+.pn-legend{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:#3A352E}
+/* check */
+.pn-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #1C1A17;border-radius:4px;background:#FFFDF8}
+.pn-sum>div{padding:8px 10px;border-right:1px solid #DDD5C6;min-width:0}
+.pn-sum>div:last-child{border-right:0}
+.pn-sumv{font-size:15px;font-weight:600;white-space:nowrap}
+.pn-sumd{font-weight:700}
+.pn-sum-flag{background:#FBE3C6}
+.pn-sum-flag .eyebrow,.pn-sum-flag .pn-sumd{color:#7A3304}
+.pn-chk-scroll{overflow-x:auto}
+.pn-chk{min-width:400px}
+.pn-chk-label{line-height:1.25}
+.pn-flagnote{display:block;font-size:11px;color:#7A3304;font-weight:600}
+.pn-chk tr.pn-sub-tot td{border-top:1.5px solid #1C1A17;font-weight:700}
+.pn-empcell{display:inline-flex;align-items:center;gap:4px}
+.pn-xbtn{width:32px;height:36px;border:1px solid #CFC6B5;border-radius:3px;background:#FFFDF8;cursor:pointer;display:inline-grid;place-items:center;padding:0}
+.pn-xbtn:hover{background:#EBE4D6}
+.pn-xbtn:focus-visible{outline:2px solid #C2580A;outline-offset:2px}
+.pn-custom{margin:0;border:1px solid #CFC6B5;border-radius:4px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.pn-custom legend{padding:0 4px}
+.pn-custom-label{flex:2 1 160px}
+.pn-custom-amount{flex:1 1 100px}
+.pn-custom-err{flex-basis:100%}
+.pn-sans{font-family:'IBM Plex Sans',system-ui,sans-serif}
+.pn-composer{display:flex;flex-direction:column;gap:8px;border-top:1px solid #1C1A17;padding-top:12px}
+
+@media (max-width: 720px){
+  .panel.pn{height:auto;overflow:visible}
+  .pn .pbody{overflow:visible;padding:12px}
+  .pn .fig{padding:8px 10px}
+  .pn .fig b{font-size:15px}
+  .pn .pn-fig-h{flex:0 0 auto}
+  .pn .ptabs{padding:0 4px}
+  .pn .ptab{padding:0 8px;font-size:13px}
+  .pn-tabdate{font-size:11px}
+  .pn-badge{padding:0 5px}
+  .pn-stack{gap:12px}
+  .pn-h2{font-size:16px}
+  .pn-btns{gap:4px}
+  .pn-grid3{gap:8px}
+  .pn-hours{max-width:140px}
+  .pn-tplname{font-size:12px}
+  .pn-basis{display:none}
+  .pn-basis-inline{display:block;font-size:11px;color:#3A352E}
+  .pn-net{font-size:15px}
+  .pn-flagbox{padding:10px}
+  .pn-sum>div{padding:6px 8px}
+  .pn-sumv{font-size:13px}
+  .pn-chk-scroll{margin:0 -12px;padding:0 12px}
+  .pn-chk{min-width:380px}
+  .pn-chk td{font-size:12px}
+  .pn .einp{width:76px;height:40px}
+}

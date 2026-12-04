@@ -12,6 +12,7 @@ import type {
   TesSchema,
   UserProfile,
   VerificationResult,
+  VerificationRow,
 } from '../../engine/types';
 import type { DateRange } from '../lib/periods';
 import { addDays } from '../lib/time';
@@ -111,14 +112,24 @@ export function computeWeekTotals(weeks: string[][], days: Map<string, DayResult
   });
 }
 
+/**
+ * Whether a verification row should be shown as a problem. A line the user has
+ * not filled in yet (MISSING_ON_PAYSLIP with no employer amount) only counts once
+ * they have entered the payslip's gross or net total, i.e. finished typing it in.
+ * Otherwise every untouched row would light up while the payslip is half typed.
+ */
+export function isFlaggedRow(row: VerificationRow, employerLines: EmployerPayslipLine[]): boolean {
+  if (!isDiscrepancy(row)) return false;
+  if (row.employer !== null) return true;
+  return employerLines.some((l) => l.key === 'gross' || l.key === 'net');
+}
+
 export interface PeriodResult {
   payslip: Payslip | null;
   paidHours: number;
   verification: VerificationResult | null;
   /**
-   * Payslip line keys where the employer's entered amount differs from ours.
-   * Lines the user has not filled in yet (MISSING_ON_PAYSLIP) are not flagged here,
-   * so the calendar does not light up while the payslip is half typed.
+   * Payslip line keys flagged as discrepancies (see `isFlaggedRow`).
    */
   flaggedKeys: Set<string>;
   /** Dates in the period whose own lines include a flagged key. */
@@ -152,7 +163,7 @@ export function computePeriod(
   }
   const paidHours = payslip ? paidHoursOf(payslip.lines, payslip.workedMinutes) : 0;
   const verification = payslip && employerLines.length > 0 ? verifyPayslip(payslip, employerLines) : null;
-  const flaggedKeys = new Set((verification?.rows ?? []).filter((r) => r.employer !== null && isDiscrepancy(r)).map((r) => r.key));
+  const flaggedKeys = new Set((verification?.rows ?? []).filter((r) => isFlaggedRow(r, employerLines)).map((r) => r.key));
   const flaggedDates = new Set<string>();
   if (flaggedKeys.size > 0) {
     for (let d = period.start; d <= period.end; d = addDays(d, 1)) {

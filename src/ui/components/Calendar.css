@@ -1,0 +1,67 @@
+/* Calendar (month nav + grid). Base cell/pill/row classes live in theme.css. */
+.cal-wrap{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cal-nav-month{display:flex;align-items:center;gap:8px}
+.cal-title{margin:0 6px;font-size:22px;font-weight:600;letter-spacing:-.01em;min-width:9ch}
+.cal-todaybtn{margin-left:4px}
+.cal-period{font-size:13px;color:#3A352E}
+.cal-period-dates{font-weight:600;color:#1C1A17}
+.cal-scroll{overflow-x:auto}
+.cal-inner{min-width:680px;padding-top:0}
+.whead .cal-whead-week{border-left:1px solid #DDD5C6}
+.cal-narrow{display:none}
+.cell .gmini{display:none}
+.cal-flag-mini{display:none}
+.cal-holname{font-size:11px;color:#1C1A17;line-height:1.25;overflow-wrap:anywhere}
+.cal-amt{margin-top:auto}
+.cell.cal-today .dnum{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.cell .pill + .pill{margin-top:-2px}
+.cal-wtot-h{font-size:14px;font-weight:600}
+.cal-wtot-e{font-size:12px;color:#3A352E}
+
+@media (max-width: 720px){
+  .cal-wrap{gap:10px}
+  .cal-nav{flex-wrap:nowrap}
+  .cal-nav-month{flex:1 1 auto;justify-content:space-between;gap:4px}
+  .cal-navbtn{border-color:transparent;background:transparent}
+  .cal-title{margin:0;font-size:17px;text-align:center;flex:1 1 auto;min-width:0}
+  .cal-todaybtn{order:3;margin-left:0;padding:0 10px;font-size:13px}
+  .cal-period{display:none}
+  .cal-inner{min-width:0}
+  .cal-wide{display:none}
+  .cal-narrow{display:inline}
+  .whead{grid-template-columns:repeat(7,minmax(0,1fr)) 50px}
+  .whead span{padding:6px 0;text-align:center;letter-spacing:.03em}
+  .whead .cal-whead-week .cal-narrow{padding:0}
+  .wrow{grid-template-columns:repeat(7,minmax(0,1fr)) 50px}
+  .ptag{display:none}
+  .cell{min-height:54px;padding:4px 2px;align-items:center;gap:3px}
+  .dnum{font-size:13px;height:20px;min-width:22px}
+  .cell .pill{height:18px;padding:0;gap:0;border-radius:2px}
+  .cell .pill .lt{width:16px;height:16px;font-size:10.5px}
+  .cell .pill + .pill{margin-top:0}
+  .cal-ptxt,.cal-holname,.cal-amt,.cell .ghost,.cal-flag-icon{display:none}
+  .cell .gmini{display:block;width:70%;border-top:1.5px dashed #4A453D;margin-top:2px}
+  .cal-flag-mini{display:inline}
+  .cflag{top:2px;right:2px;width:15px;height:15px;font-size:11px;font-weight:700}
+  .htag{font-size:11px;padding:0 3px;align-self:center}
+  .wtot{padding:4px 5px;align-items:flex-end;gap:2px}
+  .cal-wtot-h{font-size:11px;font-weight:600;color:#1C1A17}
+  .cal-wtot-e{font-size:11px}
+}
+
+/* Legend */
+.cal-legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12px;color:#3A352E}
+.cal-legend .cal-legend-pill{height:22px}
+.cal-legend-text,.cal-legend-per{display:none}
+.cal-legend-flag{display:inline-flex;align-items:center;gap:6px}
+.cal-legend-flag .flag{padding:0 5px;height:20px}
+.cal-legend-box{display:inline-block;width:16px;height:12px;border:2px solid #1C1A17}
+@media (max-width: 720px){
+  .cal-legend{gap:4px 10px;font-size:11px}
+  .cal-legend .cal-legend-pill{display:none}
+  .cal-legend-text{display:inline}
+  .cal-legend-per{display:inline-flex;align-items:center;gap:6px}
+  .cal-legend-flag{gap:4px}
+  .cal-legend-flag .flag{padding:0 4px;font-size:10px;height:16px}
+}

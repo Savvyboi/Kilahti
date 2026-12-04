@@ -1,1 +1,30 @@
-{}
+{
+  "prevMonth": "Previous month",
+  "nextMonth": "Next month",
+  "today": "Today",
+  "period": "Pay period",
+  "week": "Week",
+  "wk": "wk",
+  "holTag": "Holiday",
+  "gridLabel": "Calendar, {{month}}",
+  "shift": { "A": "Morning shift", "I": "Evening shift", "Y": "Night shift" },
+  "abs": {
+    "SICK_LEAVE": "Sick",
+    "ANNUAL_LEAVE": "Holiday",
+    "PAID_ABSENCE": "Absence",
+    "UNPAID_LEAVE": "Unpaid"
+  },
+  "ghost": "night shift continues",
+  "flagAria": "payslip difference",
+  "weekAria": "Week {{week}}: {{hours}} h, {{amount}} €",
+  "weekEmptyAria": "Week {{week}}: no entries",
+  "legend": {
+    "label": "Legend",
+    "A": "Morning",
+    "I": "Evening",
+    "Y": "Night",
+    "S": "Sick",
+    "V": "Holiday",
+    "flag": "Payslip difference"
+  }
+}

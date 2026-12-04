@@ -1,1 +1,30 @@
-{}
+{
+  "prevMonth": "Edellinen kuukausi",
+  "nextMonth": "Seuraava kuukausi",
+  "today": "Tänään",
+  "period": "Palkkajakso",
+  "week": "Viikko",
+  "wk": "vk",
+  "holTag": "Pyhä",
+  "gridLabel": "Kalenteri, {{month}}",
+  "shift": { "A": "Aamuvuoro", "I": "Iltavuoro", "Y": "Yövuoro" },
+  "abs": {
+    "SICK_LEAVE": "Sairaus",
+    "ANNUAL_LEAVE": "Vuosiloma",
+    "PAID_ABSENCE": "Poissaolo",
+    "UNPAID_LEAVE": "Palkaton"
+  },
+  "ghost": "yövuoro jatkuu",
+  "flagAria": "ero palkkalaskelmassa",
+  "weekAria": "Viikko {{week}}: {{hours}} h, {{amount}} €",
+  "weekEmptyAria": "Viikko {{week}}: ei merkintöjä",
+  "legend": {
+    "label": "Merkkien selitykset",
+    "A": "Aamu",
+    "I": "Ilta",
+    "Y": "Yö",
+    "S": "Sairaus",
+    "V": "Loma",
+    "flag": "Ero palkkalaskelmassa"
+  }
+}

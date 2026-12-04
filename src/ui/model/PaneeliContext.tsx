@@ -36,6 +36,7 @@ export interface PaneeliData {
 
 const Ctx = createContext<PaneeliData | null>(null);
 
+// oxlint-disable-next-line react/only-export-components -- the hook belongs with its provider
 export function usePaneeli(): PaneeliData {
   const v = useContext(Ctx);
   if (!v) throw new Error('usePaneeli must be used inside <PaneeliProvider>');

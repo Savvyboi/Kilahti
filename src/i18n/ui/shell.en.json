@@ -1,1 +1,22 @@
-{}
+{
+  "tagline": "shift-work pay calculator and payslip checker",
+  "local": "Your data stays on this device",
+  "localLong": "Shifts and profile are kept in this browser only. Nothing is sent to a server. Keep a backup as a JSON file.",
+  "backup": "Backup",
+  "backupDialog": "Backup and data transfer",
+  "exportJson": "Export JSON",
+  "importJson": "Import JSON",
+  "importFile": "Choose a backup file",
+  "exportDone": "Backup downloaded as {{file}}.",
+  "exportError": "Could not create the backup.",
+  "importConfirm": "Import the backup ({{date}})? It replaces all data on this device: {{profiles}} profiles and {{entries}} entries.",
+  "importReplace": "Replace data",
+  "cancel": "Cancel",
+  "importBusy": "Importing…",
+  "importDone": "Backup imported: {{profiles}} profiles and {{entries}} entries.",
+  "importError": "The file could not be imported. Nothing was changed.",
+  "language": "Kieli / Language",
+  "periodShort": "Pay period",
+  "oss": "open source · TES data as JSON",
+  "disclaimerShort": "estimates, not legally binding"
+}

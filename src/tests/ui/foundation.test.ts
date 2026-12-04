@@ -126,3 +126,14 @@ describe('compute', () => {
     expect(computePeriod(null, undefined, entries, period, [], new Map()).payslip).toBeNull();
   });
 });
+
+describe('isFlaggedRow', () => {
+  it('flags blank rows only after the payslip total is entered', async () => {
+    const { isFlaggedRow } = await import('../../ui/model/compute');
+    const missing = { key: 'sick', calculated: 10, employer: null, difference: -10, status: 'MISSING_ON_PAYSLIP' as const };
+    expect(isFlaggedRow(missing, [{ key: 'base', amount: 1 }])).toBe(false);
+    expect(isFlaggedRow(missing, [{ key: 'gross', amount: 1 }])).toBe(true);
+    const ok = { ...missing, employer: 10, difference: 0, status: 'OK' as const };
+    expect(isFlaggedRow(ok, [{ key: 'gross', amount: 1 }])).toBe(false);
+  });
+});
