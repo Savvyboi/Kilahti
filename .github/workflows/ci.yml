@@ -3,9 +3,18 @@ on:
   push:
     branches: [main]
   pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -13,7 +22,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npx oxlint src
-      - run: npm run coverage
-      - run: npm run build
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint -- --deny-warnings
+      # Includes tesSchema.test.ts, which validates every TES JSON file in
+      # src/engine/tes/data against the Zod schema.
+      - name: Test (with coverage)
+        run: npm run coverage
+      - name: Build
+        run: npm run build
