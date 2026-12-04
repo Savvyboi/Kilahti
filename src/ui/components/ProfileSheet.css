@@ -1,0 +1,53 @@
+/* Profile side sheet; bottom sheet on phones (phone reference .pscrim/.psheet). */
+.profile-sheet{outline:none}
+.profile-sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #1C1A17;flex:none}
+.profile-sheet-titles{display:flex;flex-direction:column}
+.profile-sheet-title{font-size:18px;font-weight:700}
+.profile-sheet-body{flex:1 1 auto;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:22px;overscroll-behavior:contain}
+.profile-sheet-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;padding:14px 18px;border-top:1px solid #1C1A17;flex:none}
+.profile-sheet-foot .btn:disabled{opacity:.6;cursor:default}
+.profile-intro{margin:0;padding:10px 12px;border:1px solid #1C1A17;border-radius:4px;background:#FFFDF8;font-size:14px;line-height:1.45}
+.profile-sec{display:flex;flex-direction:column;gap:12px;margin:0}
+.profile-step{margin:0;color:#1C1A17}
+.profile-row{display:flex;flex-wrap:wrap;gap:16px}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.profile-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.profile-sans{font-family:'IBM Plex Sans',system-ui,sans-serif}
+.profile-sheet select.inp{cursor:pointer}
+.profile-sheet .inp:disabled{opacity:.5;cursor:not-allowed}
+.profile-optlist{border:1px solid #CFC6B5;border-radius:4px;overflow:auto;max-height:220px;margin-top:-6px;background:#FFFDF8}
+.profile-optlist .opt{gap:12px;color:inherit}
+.profile-optlist .opt:last-child{border-bottom:0}
+.profile-optlist .opt:hover:not([aria-pressed="true"]){background:#EBE4D6}
+.profile-optlist .opt:focus-visible{outline:2px solid #C2580A;outline-offset:-3px}
+.profile-opt-aside{font-size:12px;opacity:.8;text-align:right;flex:none;max-width:45%}
+.profile-empty{padding:10px 12px}
+.profile-small{margin:0;font-size:12px;color:#3A352E;line-height:1.45}
+.profile-details{margin-top:4px}
+.profile-details summary{cursor:pointer;min-height:32px;display:inline-flex;align-items:center;font-weight:600}
+.profile-details summary:focus-visible{outline:2px solid #C2580A;outline-offset:2px}
+.profile-details span{display:block;color:#5F5A52;white-space:pre-wrap;overflow-wrap:anywhere}
+.profile-ratebox{border:1px solid #1C1A17;border-radius:4px;background:#FFFDF8;padding:12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.profile-ratebox-l{font-size:13px}
+.profile-ratebox-path{display:block;font-size:12px;color:#5F5A52;margin-top:2px}
+.profile-ratebox-v{font-size:20px;font-weight:600;white-space:nowrap}
+.profile-badge{display:inline-block;padding:0 6px;border:1px solid #1C1A17;border-radius:3px;font-size:11px;font-weight:600;letter-spacing:.04em;vertical-align:1px}
+.profile-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;cursor:pointer}
+.profile-check input{width:20px;height:20px;accent-color:#1C1A17;margin:0;flex:none}
+.profile-check input:focus-visible{outline:2px solid #C2580A;outline-offset:2px}
+.profile-fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.profile-fieldset legend{padding:0;margin-bottom:4px}
+.profile-radios{display:flex;flex-direction:column}
+.profile-err-wide{max-width:none}
+.profile-segc{flex-wrap:wrap}
+
+@media (max-width: 720px){
+  .profile-scrim{align-items:flex-end;justify-content:stretch}
+  .profile-sheet{width:100%;height:88%;border-left:0;border-top:1.5px solid #1C1A17;border-radius:4px 4px 0 0}
+  .profile-sheet-head{padding:8px 8px 8px 16px}
+  .profile-sheet-title{font-size:17px}
+  .profile-sheet-body{padding:14px 16px;gap:18px}
+  .profile-sheet-foot{padding:10px 16px}
+  .profile-sheet-foot .btn{flex:1 1 0}
+  .profile-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

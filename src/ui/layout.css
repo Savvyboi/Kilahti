@@ -1,0 +1,11 @@
+/* Page layout for the Paneeli UI: calendar column left, data panel right; stacks on phones. */
+.app-wrap{max-width:1360px;margin:0 auto;padding:20px 32px 32px;display:flex;flex-direction:column;gap:20px;min-height:100vh}
+.app-main{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.app-left{flex:58 1 640px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.app-right{flex:42 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px;position:sticky;top:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width: 720px){
+  .app-wrap{padding:0 0 16px;gap:10px}
+  .app-main{flex-direction:column;gap:10px;padding:0 12px}
+  .app-left,.app-right{flex:none;width:100%;position:static}
+}

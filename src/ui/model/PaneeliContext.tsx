@@ -1,0 +1,135 @@
+/**
+ * Shared data for the Paneeli UI: loads the active profile, entries and pay
+ * period from IndexedDB (live), runs the engine and exposes the results.
+ * Components read it with `usePaneeli()`.
+ */
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { getDb, getSetting, listShiftTemplates, type PayPeriod, type ShiftTemplate } from '../../db/database';
+import { getTes } from '../../engine/tes/registry';
+import type { CalendarEntry, TesSchema, UserProfile } from '../../engine/types';
+import { useAppStore, todayInHelsinki } from '../../store/useAppStore';
+import { DEFAULT_PAY_PERIOD, isPayPeriodConfig, periodFor, type DateRange, type PayPeriodConfig } from '../lib/periods';
+import { isoWeekNumber, monthGrid } from '../lib/time';
+import { useLiveQuery } from '../lib/useLiveQuery';
+import { ensureActiveProfile } from './actions';
+import { computeDays, computePeriod, computeWeekTotals, type DayResult, type PeriodResult, type WeekTotal } from './compute';
+
+export interface PaneeliData {
+  ready: boolean;
+  profile: UserProfile | null;
+  tes: TesSchema | undefined;
+  templates: ShiftTemplate[];
+  periodConfig: PayPeriodConfig;
+  /** The date the panel is about: selectedDate, else today if in the shown month, else the 1st. */
+  focusDate: string;
+  /** Pay period containing focusDate. */
+  period: DateRange;
+  /** Calendar grid for the shown month (weeks of 7 YYYY-MM-DD dates). */
+  weeks: string[][];
+  weekTotals: WeekTotal[];
+  /** Entries in the grid range ∪ period range. */
+  entries: CalendarEntry[];
+  days: Map<string, DayResult>;
+  payPeriodRecord: PayPeriod | undefined;
+  result: PeriodResult;
+}
+
+const Ctx = createContext<PaneeliData | null>(null);
+
+// oxlint-disable-next-line react/only-export-components -- the hook belongs with its provider
+export function usePaneeli(): PaneeliData {
+  const v = useContext(Ctx);
+  if (!v) throw new Error('usePaneeli must be used inside <PaneeliProvider>');
+  return v;
+}
+
+const EMPTY: CalendarEntry[] = [];
+
+export function PaneeliProvider({ children }: { children: ReactNode }) {
+  const selectedMonth = useAppStore((s) => s.selectedMonth);
+  const selectedDate = useAppStore((s) => s.selectedDate);
+  const setActiveProfileId = useAppStore((s) => s.setActiveProfileId);
+  const openProfileSheet = useAppStore((s) => s.openProfileSheet);
+  const [bootstrapped, setBootstrapped] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void ensureActiveProfile().then(({ id, created }) => {
+      if (cancelled) return;
+      setActiveProfileId(id);
+      if (created) openProfileSheet();
+      setBootstrapped(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [setActiveProfileId, openProfileSheet]);
+
+  const activeProfileId = useAppStore((s) => s.activeProfileId);
+  const profile = useLiveQuery(
+    async () => (activeProfileId ? ((await getDb().profiles.get(activeProfileId)) ?? null) : null),
+    [activeProfileId],
+    null as UserProfile | null,
+  );
+  const periodConfigRaw = useLiveQuery(() => getSetting('payPeriod'), [], undefined as unknown);
+  const periodConfig = isPayPeriodConfig(periodConfigRaw) ? periodConfigRaw : DEFAULT_PAY_PERIOD;
+  const templates = useLiveQuery(() => listShiftTemplates(), [], [] as ShiftTemplate[]);
+
+  const today = todayInHelsinki();
+  const focusDate =
+    selectedDate ?? (today.slice(0, 7) === selectedMonth ? today : `${selectedMonth}-01`);
+  const period = useMemo(() => periodFor(focusDate, periodConfig), [focusDate, periodConfig]);
+  const weeks = useMemo(() => monthGrid(selectedMonth), [selectedMonth]);
+  const rangeStart = weeks[0][0] < period.start ? weeks[0][0] : period.start;
+  const lastWeek = weeks[weeks.length - 1];
+  const rangeEnd = lastWeek[6] > period.end ? lastWeek[6] : period.end;
+
+  const entries = useLiveQuery(
+    () => getDb().entries.where('date').between(rangeStart, rangeEnd, true, true).toArray(),
+    [rangeStart, rangeEnd],
+    EMPTY,
+  );
+  const payPeriodRecord = useLiveQuery(
+    async () =>
+      profile
+        ? (await getDb().payPeriods.where('profileId').equals(profile.id).toArray()).find(
+            (p) => p.start === period.start && p.end === period.end,
+          )
+        : undefined,
+    [profile?.id, period.start, period.end],
+    undefined as PayPeriod | undefined,
+  );
+
+  const tes = profile ? getTes(profile.tesId) : undefined;
+  const days = useMemo(
+    () => computeDays(profile, tes, entries, { start: rangeStart, end: rangeEnd }),
+    [profile, tes, entries, rangeStart, rangeEnd],
+  );
+  const weekTotals = useMemo(() => computeWeekTotals(weeks, days, isoWeekNumber), [weeks, days]);
+  const periodEntries = useMemo(
+    () => entries.filter((e) => e.date >= period.start && e.date <= period.end),
+    [entries, period.start, period.end],
+  );
+  const employerLines = payPeriodRecord?.employerPayslip;
+  const result = useMemo(
+    () => computePeriod(profile, tes, periodEntries, period, employerLines ?? [], days),
+    [profile, tes, periodEntries, period, employerLines, days],
+  );
+
+  const value: PaneeliData = {
+    ready: bootstrapped && profile !== null,
+    profile,
+    tes,
+    templates,
+    periodConfig,
+    focusDate,
+    period,
+    weeks,
+    weekTotals,
+    entries,
+    days,
+    payPeriodRecord,
+    result,
+  };
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}

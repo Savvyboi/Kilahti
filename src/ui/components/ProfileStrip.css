@@ -1,0 +1,28 @@
+/* Profile strip ("Lisätiedot ja vero") and its phone settings row. */
+.profile-chipitem{flex:1 1 240px;min-width:0}
+.profile-chip{max-width:100%}
+.profile-chip-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.profile-chip-title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-chip-sub{font-size:12px;color:#3A352E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-pct{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.profile-commit{display:inline-flex;flex-direction:column;gap:3px}
+.profile-commit .pinp[aria-invalid="true"],.profile-sheet .inp[aria-invalid="true"]{border:1.5px solid #C2580A}
+.pinp:focus-visible{outline:2px solid #C2580A;outline-offset:2px}
+.profile-err{font-size:12px;font-weight:500;color:#7A3304;max-width:22ch}
+.profile-more{margin-left:auto}
+.step button:disabled{opacity:.4;cursor:default}
+.step button:disabled:hover{background:transparent}
+.step button:focus-visible{outline:2px solid #C2580A;outline-offset:-3px}
+
+.profile-setrow{display:none}
+.setrow{flex:none;min-height:60px;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border:0;border-top:1.5px solid #1C1A17;background:#FBF9F4;cursor:pointer;color:inherit;font:inherit}
+.setrow:focus-visible{outline:2px solid #C2580A;outline-offset:-3px}
+.profile-setrow-text{display:flex;flex-direction:column;min-width:0;line-height:1.25;text-align:left}
+.profile-setrow-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-setrow-sub{font-size:11px;color:#3A352E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-setrow-cta{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;flex:none}
+
+@media (max-width: 720px){
+  .profile-strip{display:none}
+  .profile-setrow{display:flex;position:sticky;bottom:0;z-index:5;margin:0 -12px;width:calc(100% + 24px)}
+}

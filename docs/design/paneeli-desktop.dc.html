@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Kilahti – Paneeli (työpöytä)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F4F0E6}
+a{color:#7A3304}a:hover{color:#1C1A17}
+.k,.k *{box-sizing:border-box}
+.k{font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1C1A17}
+.k button,.k input,.k select,.k textarea{font:inherit;color:inherit}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5F5A52}
+.btn{min-height:44px;padding:0 14px;border:1px solid #1C1A17;background:#FBF9F4;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500;white-space:nowrap}
+.btn:hover{background:#EBE4D6}
+.btn-ink{background:#1C1A17;color:#FBF9F4}.btn-ink:hover{background:#3A352E}
+.btn-quiet{border-color:#CFC6B5}
+.ibtn{width:44px;height:44px;border:1px solid #CFC6B5;background:#FBF9F4;border-radius:4px;cursor:pointer;display:inline-grid;place-items:center;padding:0}
+.ibtn:hover{background:#EBE4D6}
+.segc{display:inline-flex;border:1px solid #1C1A17;border-radius:4px;overflow:hidden;background:#FBF9F4}
+.segc button{min-height:42px;min-width:44px;padding:0 12px;border:0;border-left:1px solid #CFC6B5;background:transparent;cursor:pointer;font-size:13px;font-weight:600}
+.segc button:first-child{border-left:0}
+.segc button[aria-pressed="true"]{background:#1C1A17;color:#FBF9F4}
+.flag{display:inline-flex;align-items:center;gap:6px;background:#FBE3C6;color:#7A3304;border:1px solid #C2580A;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600}
+/* calendar */
+.cal{border:1px solid #1C1A17;border-radius:4px;background:#FBF9F4}
+.whead{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 96px;border-left:2px solid transparent;border-right:2px solid transparent;border-bottom:1px solid #1C1A17}
+.whead span{padding:8px 10px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5F5A52}
+.wrow{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 96px;border-left:2px solid transparent;border-right:2px solid transparent}
+.wrow.per{border-left-color:#1C1A17;border-right-color:#1C1A17}
+.wrow.per-first{border-top:2px solid #1C1A17}
+.wrow.per-last{border-bottom:2px solid #1C1A17}
+.ptag{position:absolute;left:10px;top:-12px;z-index:2;background:#1C1A17;color:#FBF9F4;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 8px;border-radius:3px}
+.cell{position:relative;min-height:108px;padding:8px 8px 8px 10px;border:0;border-right:1px solid #DDD5C6;border-bottom:1px solid #DDD5C6;background:#EEE8DC;text-align:left;display:flex;flex-direction:column;gap:6px;cursor:pointer;color:#5F5A52}
+.cell:disabled{cursor:default;color:#6B655B}
+.cell.nov{color:#1C1A17;background:#F6F2E9}
+.cell.inp{background:#FFFDF8}
+.cell.nov:hover{background:#EBE4D6}
+.cell.sel{box-shadow:inset 0 0 0 2px #1C1A17;background:#FFFDF8}
+.cell:focus-visible,.btn:focus-visible,.ibtn:focus-visible,.segc button:focus-visible,.ptab:focus-visible,.typeb:focus-visible,.tplb:focus-visible,.inp:focus,.chip:focus-visible{outline:2px solid #C2580A;outline-offset:2px}
+.dnum{font-size:14px;font-weight:600;line-height:22px;min-width:24px;height:22px;display:inline-grid;place-items:center;border-radius:3px}
+.cell.sel .dnum{background:#1C1A17;color:#FBF9F4}
+.wtot{border-bottom:1px solid #DDD5C6;padding:8px 10px;display:flex;flex-direction:column;gap:2px;justify-content:center;background:#F1ECE1}
+.wrow.per .wtot{background:#EBE4D6}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 6px 0 3px;border-radius:3px;font-size:12px;font-weight:600;white-space:nowrap;max-width:100%;overflow:hidden}
+.pill .lt{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:2px;font-size:11px;font-weight:700;flex:none}
+.p-work{background:#FFFDF8;border:1.5px solid #1C1A17}.p-work .lt{background:#1C1A17;color:#FBF9F4}
+.p-sick{background:#2A2620;color:#FBF9F4}.p-sick .lt{background:#FBF9F4;color:#1C1A17}
+.p-hol{background:#D3C9B5;color:#1C1A17}.p-hol .lt{background:#1C1A17;color:#FBF9F4}
+.p-paid{background:#FFFDF8;border:1.5px solid #1C1A17}.p-paid .lt{border:1px solid #1C1A17}
+.p-unpaid{background:transparent;border:1.5px dashed #4A453D;color:#3A352E}.p-unpaid .lt{border:1px solid #3A352E}
+.camt{font-size:12px;color:#3A352E}
+.cflag{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:3px;background:#FBE3C6;border:1px solid #C2580A;color:#7A3304;display:grid;place-items:center}
+.htag{font-size:11px;font-weight:600;color:#1C1A17;border:1px solid #1C1A17;border-radius:3px;padding:1px 5px;align-self:flex-start}
+.ghost{font-size:11px;color:#4A453D;border-top:1.5px dashed #4A453D;padding-top:3px}
+/* pattern swatches for bonus windows (lightness + pattern, not hue) */
+.s-ilta{background:repeating-linear-gradient(45deg,#1C1A17 0 1.5px,#F4F0E6 1.5px 4.5px)}
+.s-ilta2{background:repeating-linear-gradient(45deg,#1C1A17 0 3px,#F4F0E6 3px 5px)}
+.s-yo{background:#1C1A17}
+.s-la{background:radial-gradient(circle,#1C1A17 1.1px,transparent 1.5px) 0 0/4px 4px,#F4F0E6}
+.s-su{background:repeating-linear-gradient(90deg,#1C1A17 0 1px,transparent 1px 3px),#BDB29D}
+.sw{display:inline-block;width:22px;height:10px;border:1px solid #1C1A17;border-radius:1px;vertical-align:middle}
+/* panel */
+.panel{border:1px solid #1C1A17;border-radius:4px;background:#FBF9F4;display:flex;flex-direction:column;height:560px;overflow:hidden}
+.ptabs{display:flex;gap:0;border-bottom:1px solid #1C1A17;padding:0 12px}
+.ptab{min-height:44px;padding:0 12px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;font-size:14px;font-weight:600;color:#3A352E;display:inline-flex;align-items:center;gap:6px;margin-bottom:-1px}
+.ptab[aria-selected="true"]{border-bottom-color:#1C1A17;color:#1C1A17}
+.pbody{flex:1 1 auto;overflow:auto;padding:16px}
+.typeb{min-height:40px;padding:0 10px;border:1px solid #CFC6B5;border-radius:4px;background:#FFFDF8;cursor:pointer;font-size:13px;font-weight:500}
+.typeb[aria-pressed="true"]{border-color:#1C1A17;background:#1C1A17;color:#FBF9F4}
+.tplb{min-height:44px;padding:0 10px;border:1px solid #CFC6B5;border-radius:4px;background:#FFFDF8;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;flex:1 1 0;min-width:0}
+.tplb .lt{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:2px;background:#1C1A17;color:#FBF9F4;font-size:11px;font-weight:700;flex:none}
+.tplb[aria-pressed="true"]{border:1.5px solid #1C1A17;box-shadow:inset 0 0 0 1px #1C1A17}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:#3A352E}
+.inp{height:44px;border:1px solid #1C1A17;border-radius:4px;background:#FFFDF8;padding:0 10px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;width:100%}
+.track{position:relative;height:30px;border:1px solid #1C1A17;border-radius:2px;background-color:#FFFDF8;background-image:repeating-linear-gradient(to right,#DDD5C6 0 1px,transparent 1px 4.1667%)}
+.sbar{position:absolute;top:3px;bottom:3px;background:#1C1A17;color:#FBF9F4;border-radius:2px;font-size:11px;font-weight:600;display:flex;align-items:center;padding:0 6px;white-space:nowrap;overflow:hidden}
+.sbar.spill{background:#FFFDF8;color:#1C1A17;border:1.5px dashed #1C1A17}
+.lane{position:relative;height:12px;margin-top:4px}
+.seg{position:absolute;top:0;height:12px;border:1px solid #1C1A17;border-radius:1px}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:#5F5A52;margin-top:4px}
+.ltab{width:100%;border-collapse:collapse;font-size:13px}
+.ltab th{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5F5A52;text-align:left;padding:6px 6px;border-bottom:1px solid #1C1A17}
+.ltab td{padding:7px 6px;border-bottom:1px solid #DDD5C6;vertical-align:middle}
+.ltab .r{text-align:right}
+.ltab tr.fl td{background:#FBE3C6}
+.ltab tr.tot td{border-top:1.5px solid #1C1A17;border-bottom:0;font-weight:700}
+.einp{height:36px;width:92px;border:1px solid #8C8475;border-radius:3px;background:#FFFDF8;padding:0 6px;text-align:right;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px}
+.ltab tr.fl .einp{border:1.5px solid #C2580A}
+.fig{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-right:1px solid #DDD5C6;flex:1 1 0;min-width:0}
+.fig:last-child{border-right:0}
+.fig b{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:20px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.msg{width:100%;min-height:220px;border:1px solid #1C1A17;border-radius:4px;background:#FFFDF8;padding:10px 12px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.5;resize:vertical}
+/* strip */
+.strip{border:1px solid #1C1A17;border-radius:4px;background:#FBF9F4;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;padding:12px 14px}
+.sitem{display:flex;flex-direction:column;gap:4px}
+.chip{min-height:44px;padding:0 12px;border:1px solid #1C1A17;border-radius:4px;background:#FFFDF8;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;text-align:left}
+.chip:hover{background:#EBE4D6}
+.pinp{height:44px;width:76px;border:1px solid #1C1A17;border-radius:4px;background:#FFFDF8;padding:0 8px;text-align:right;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px}
+.step{display:inline-flex;align-items:center;border:1px solid #1C1A17;border-radius:4px;background:#FFFDF8;overflow:hidden}
+.step button{width:44px;height:42px;border:0;background:transparent;cursor:pointer;font-size:18px;display:grid;place-items:center}
+.step button:hover{background:#EBE4D6}
+.step output{min-width:40px;text-align:center;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;font-weight:600;border-left:1px solid #CFC6B5;border-right:1px solid #CFC6B5;line-height:42px}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(28,26,23,.45);z-index:20;display:flex;justify-content:flex-end}
+.sheet{width:min(480px,100%);height:100%;background:#F8F5EE;border-left:1.5px solid #1C1A17;display:flex;flex-direction:column}
+.opt{min-height:44px;width:100%;display:flex;justify-content:space-between;align-items:center;padding:0 12px;border:0;border-bottom:1px solid #DDD5C6;background:#FFFDF8;cursor:pointer;font-size:14px;text-align:left}
+.opt[aria-pressed="true"]{background:#1C1A17;color:#FBF9F4}
+.pop{position:absolute;right:0;top:52px;z-index:10;width:300px;background:#FFFDF8;border:1px solid #1C1A17;border-radius:4px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.45}
+</style>
+</helmet>
+<div class="k" style="min-height: 100%; background: #F4F0E6">
+<div style="max-width: 1360px; margin: 0 auto; padding: 20px 32px 32px; display: flex; flex-direction: column; gap: 20px">
+
+  <!-- header -->
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 14px; border-bottom: 1px solid #1C1A17">
+    <div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap">
+      <span style="font-size: 24px; font-weight: 700; letter-spacing: -.02em">Kilahti</span>
+      <span style="font-size: 14px; color: #5F5A52">{{t.tagline}}</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; position: relative">
+      <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3A352E">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+        {{t.local}}
+      </span>
+      <button class="btn btn-quiet" aria-expanded="{{backup}}" onClick="{{toggleBackup}}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 19h16"></path></svg>
+        {{t.backup}}
+      </button>
+      <div class="segc" role="group" aria-label="Kieli / Language">
+        <button aria-pressed="{{langFi}}" onClick="{{setFi}}">FI</button>
+        <button aria-pressed="{{langEn}}" onClick="{{setEn}}">EN</button>
+      </div>
+      <sc-if value="{{backup}}" hint-placeholder-val="{{ false }}">
+        <div class="pop">
+          <span>{{t.localLong}}</span>
+          <div style="display: flex; gap: 8px">
+            <button class="btn" style="flex: 1">{{t.exportJson}}</button>
+            <button class="btn btn-quiet" style="flex: 1">{{t.importJson}}</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </header>
+
+  <!-- main: calendar left, data panel right -->
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+    <!-- LEFT column -->
+    <div style="flex: 58 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <button class="ibtn" aria-label="{{t.prevM}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+          <h1 style="margin: 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -.01em">{{t.month}}</h1>
+          <button class="ibtn" aria-label="{{t.nextM}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+        </div>
+        <span style="font-size: 13px; color: #3A352E">{{t.period}} <span class="mono" style="font-weight: 600; color: #1C1A17">{{t.periodDates}}</span></span>
+      </div>
+
+      <div class="cal" style="overflow-x: auto">
+        <div style="min-width: 680px; padding-top: 0">
+          <div class="whead">
+            <sc-for list="{{wdHeads}}" as="h" hint-placeholder-count="7"><span>{{h.v}}</span></sc-for>
+            <span style="border-left: 1px solid #DDD5C6">{{t.week}}</span>
+          </div>
+          <sc-for list="{{weeks}}" as="w" hint-placeholder-count="6">
+            <div class="{{w.cls}}">
+              <sc-if value="{{w.isFirstPer}}" hint-placeholder-val="{{ false }}"><span class="ptag">{{t.period}} {{t.periodShort}}</span></sc-if>
+              <sc-for list="{{w.cells}}" as="c" hint-placeholder-count="7">
+                <button class="{{c.cls}}" disabled="{{c.disabled}}" aria-label="{{c.aria}}" aria-pressed="{{c.isSel}}" onClick="{{c.pick}}">
+                  <span class="dnum mono">{{c.num}}</span>
+                  <sc-if value="{{c.hasFlag}}" hint-placeholder-val="{{ false }}">
+                    <span class="cflag" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9"></path><path d="M12 19h.01"></path></svg></span>
+                  </sc-if>
+                  <sc-if value="{{c.isHol}}" hint-placeholder-val="{{ false }}">
+                    <span class="htag">{{t.holTag}}</span>
+                    <span style="font-size: 11px; color: #1C1A17; line-height: 1.25; overflow-wrap: anywhere">{{c.holName}}</span>
+                  </sc-if>
+                  <sc-if value="{{c.hasPill}}" hint-placeholder-val="{{ false }}">
+                    <span class="{{c.pillCls}}"><span class="lt">{{c.l}}</span>{{c.ptxt}}</span>
+                  </sc-if>
+                  <sc-if value="{{c.hasGhost}}" hint-placeholder-val="{{ false }}">
+                    <span class="ghost">{{c.ghostTxt}}</span>
+                  </sc-if>
+                  <sc-if value="{{c.hasAmt}}" hint-placeholder-val="{{ false }}">
+                    <span class="camt mono" style="margin-top: auto">{{c.amt}}</span>
+                  </sc-if>
+                </button>
+              </sc-for>
+              <div class="wtot">
+                <span class="eyebrow">{{t.wk}} {{w.wk}}</span>
+                <span class="mono" style="font-size: 14px; font-weight: 600">{{w.totH}}</span>
+                <span class="mono" style="font-size: 12px; color: #3A352E">{{w.totE}}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- legend -->
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 12px; color: #3A352E">
+        <span class="pill p-work" style="height: 22px"><span class="lt">A</span>{{t.lgA}}</span>
+        <span class="pill p-work" style="height: 22px"><span class="lt">I</span>{{t.lgI}}</span>
+        <span class="pill p-work" style="height: 22px"><span class="lt">Y</span>{{t.lgY}}</span>
+        <span class="pill p-sick" style="height: 22px"><span class="lt">S</span>{{t.lgS}}</span>
+        <span class="pill p-hol" style="height: 22px"><span class="lt">V</span>{{t.lgV}}</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px"><span class="flag" style="padding: 0 5px; height: 20px">!</span>{{t.lgFlag}}</span>
+      </div>
+
+      <!-- additional info / tax strip -->
+      <section class="strip" aria-label="{{t.stripLabel}}">
+        <div class="sitem" style="flex: 1 1 240px; min-width: 0">
+          <span class="eyebrow">{{t.profile}}</span>
+          <button class="chip" onClick="{{openSheet}}" aria-label="{{t.editProfile}}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"></path><path d="M8 9h8M8 13h5"></path></svg>
+            <span style="display: flex; flex-direction: column; line-height: 1.2; min-width: 0">
+              <span style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{profTes}}</span>
+              <span class="mono" style="font-size: 12px; color: #3A352E">{{profSub}}</span>
+            </span>
+          </button>
+        </div>
+        <div class="sitem">
+          <label class="eyebrow" for="s2-tax">{{t.taxRate}}</label>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><input id="s2-tax" class="pinp" inputmode="decimal" value="{{tax}}" onChange="{{onTax}}"><span style="font-size: 14px">%</span></span>
+        </div>
+        <div class="sitem">
+          <label class="eyebrow" for="s2-ay">{{t.union}}</label>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><input id="s2-ay" class="pinp" inputmode="decimal" value="{{unionFee}}" onChange="{{onUnion}}"><span style="font-size: 14px">%</span></span>
+        </div>
+        <div class="sitem">
+          <span class="eyebrow" id="s2-years">{{t.years}}</span>
+          <span class="step" role="group" aria-labelledby="s2-years">
+            <button aria-label="{{t.less}}" onClick="{{yearsDown}}">−</button>
+            <output aria-live="polite">{{years}}</output>
+            <button aria-label="{{t.more1}}" onClick="{{yearsUp}}">+</button>
+          </span>
+        </div>
+        <div class="sitem">
+          <span class="eyebrow">{{t.region}}</span>
+          <span class="segc" role="group" aria-label="{{t.region}}">
+            <button aria-pressed="{{regPks}}" onClick="{{setPks}}">PKS</button>
+            <button aria-pressed="{{regMuu}}" onClick="{{setMuu}}">{{t.otherFi}}</button>
+          </span>
+        </div>
+        <button class="btn" onClick="{{openSheet}}" style="margin-left: auto">
+          {{t.moreSettings}}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+      </section>
+    </div>
+
+    <!-- RIGHT column: data panel -->
+    <div style="flex: 42 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <section class="panel" aria-label="{{t.panelLabel}}">
+        <div style="display: flex; border-bottom: 1px solid #DDD5C6; background: #FFFDF8">
+          <div class="fig"><span class="eyebrow">{{t.gross}}</span><b>{{grossTxt}} €</b></div>
+          <div class="fig"><span class="eyebrow">{{t.net}}</span><b>{{netTop}}</b></div>
+          <div class="fig"><span class="eyebrow">{{t.hoursFig}}</span><b>{{paidH}} h</b></div>
+        </div>
+        <div class="ptabs" role="tablist" aria-label="{{t.panelLabel}}">
+          <button class="ptab" role="tab" aria-selected="{{isDay}}" onClick="{{goDay}}">{{t.tabDay}} <span class="mono" style="font-size: 12px; font-weight: 500; color: #5F5A52">{{selShort}}</span></button>
+          <button class="ptab" role="tab" aria-selected="{{isPer}}" onClick="{{goPer}}">{{t.tabPer}}</button>
+          <button class="ptab" role="tab" aria-selected="{{isChk}}" onClick="{{goChk}}">{{t.tabChk}}<sc-if value="{{hasDiffs}}" hint-placeholder-val="{{ true }}"><span class="flag" style="padding: 0 6px; font-size: 11px">{{nFlag}}</span></sc-if></button>
+        </div>
+
+        <div class="pbody" role="tabpanel">
+          <!-- PÄIVÄ -->
+          <sc-if value="{{isDay}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+                <h2 style="margin: 0; font-size: 17px; font-weight: 600">{{day.title}}</h2>
+                <div style="display: flex; gap: 6px">
+                  <button class="ibtn" aria-label="{{t.prevDay}}" onClick="{{day.prev}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+                  <button class="ibtn" aria-label="{{t.nextDay}}" onClick="{{day.next}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span class="eyebrow">{{t.type}}</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                  <sc-for list="{{day.types}}" as="ty" hint-placeholder-count="6"><button class="typeb" aria-pressed="{{ty.pressed}}" onClick="{{ty.pick}}">{{ty.label}}</button></sc-for>
+                </div>
+              </div>
+              <sc-if value="{{day.isWork}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-direction: column; gap: 6px">
+                  <span class="eyebrow">{{t.templates}}</span>
+                  <div style="display: flex; gap: 6px">
+                    <sc-for list="{{day.tpls}}" as="tp" hint-placeholder-count="3"><button class="tplb" aria-pressed="{{tp.pressed}}" onClick="{{tp.pick}}"><span class="lt">{{tp.l}}</span><span style="display: flex; flex-direction: column; line-height: 1.15; text-align: left"><span>{{tp.label}}</span><span class="mono" style="font-size: 11px; color: #3A352E">{{tp.time}}</span></span></button></sc-for>
+                  </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+                  <label class="fld">{{t.start}}<input class="inp" value="{{day.s}}" onChange="{{day.onS}}"></label>
+                  <label class="fld">{{t.end}}<input class="inp" value="{{day.e}}" onChange="{{day.onE}}"></label>
+                  <label class="fld">{{t.brk}}<input class="inp" inputmode="numeric" value="{{day.brk}}" onChange="{{day.onBrk}}"></label>
+                </div>
+              </sc-if>
+              <sc-if value="{{day.isAbs}}" hint-placeholder-val="{{ false }}">
+                <label class="fld" style="max-width: 160px">{{t.absHours}}<input class="inp" inputmode="decimal" value="{{day.h}}" onChange="{{day.onH}}"></label>
+              </sc-if>
+
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <span class="eyebrow">{{t.bar}}</span>
+                <div class="track">
+                  <sc-for list="{{day.bars}}" as="b" hint-placeholder-count="1"><span class="{{b.cls}}" style="left: {{b.left}}%; width: {{b.width}}%">{{b.label}}</span></sc-for>
+                </div>
+                <div class="lane" aria-hidden="true">
+                  <sc-for list="{{day.segs}}" as="g" hint-placeholder-count="2"><span class="{{g.cls}}" style="left: {{g.left}}%; width: {{g.width}}%"></span></sc-for>
+                </div>
+                <div class="ticks mono"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+                <div style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: #3A352E; margin-top: 2px">
+                  <span><span class="sw s-ilta"></span> {{t.lIlta}}</span>
+                  <span><span class="sw s-yo"></span> {{t.lYo}}</span>
+                  <span><span class="sw s-la"></span> {{t.lLa}}</span>
+                  <span><span class="sw s-su"></span> {{t.lSu}}</span>
+                </div>
+              </div>
+
+              <sc-if value="{{day.hasRows}}" hint-placeholder-val="{{ true }}">
+                <table class="ltab">
+                  <thead><tr><th>{{t.item}}</th><th>{{t.basis}}</th><th class="r">€</th></tr></thead>
+                  <tbody>
+                    <sc-for list="{{day.rows}}" as="r" hint-placeholder-count="3"><tr><td>{{r.label}}</td><td class="mono" style="color: #3A352E">{{r.basis}}</td><td class="r mono">{{r.val}}</td></tr></sc-for>
+                    <tr class="tot"><td>{{t.dayTotal}}</td><td class="mono">{{day.hTxt}}</td><td class="r mono">{{day.total}}</td></tr>
+                  </tbody>
+                </table>
+              </sc-if>
+              <sc-if value="{{day.noRows}}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; font-size: 13px; color: #3A352E">{{day.emptyTxt}}</p>
+              </sc-if>
+
+              <sc-if value="{{day.flag}}" hint-placeholder-val="{{ false }}">
+                <div style="border: 1px solid #C2580A; background: #FBE3C6; color: #5A2603; border-radius: 4px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45">
+                  <span><b>{{t.flagTitle}}</b> {{day.flagTxt}}</span>
+                  <button class="btn" style="align-self: flex-start; border-color: #7A3304" onClick="{{goChk}}">{{t.openCheck}}</button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <!-- JAKSO -->
+          <sc-if value="{{isPer}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap">
+                <h2 style="margin: 0; font-size: 17px; font-weight: 600">{{t.period}} {{t.periodDates}}</h2>
+                <span class="mono" style="font-size: 13px; color: #3A352E">{{t.worked}} {{workedH}} h · {{t.paidHrs}} {{paidH}} h</span>
+              </div>
+              <table class="ltab">
+                <thead><tr><th>{{t.item}}</th><th>{{t.basis}}</th><th class="r">€</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{lines}}" as="ln" hint-placeholder-count="8"><tr><td>{{ln.label}}</td><td class="mono" style="color: #3A352E; white-space: nowrap">{{ln.basis}}</td><td class="r mono">{{ln.calc}}</td></tr></sc-for>
+                  <tr class="tot"><td colspan="2">{{t.grossCaps}}</td><td class="r mono">{{grossTxt}}</td></tr>
+                </tbody>
+              </table>
+              <sc-if value="{{taxOn}}" hint-placeholder-val="{{ true }}">
+                <table class="ltab">
+                  <tbody>
+                    <sc-for list="{{deds}}" as="dd" hint-placeholder-count="4"><tr><td>{{dd.label}}</td><td class="mono" style="color: #3A352E">{{dd.basis}}</td><td class="r mono">{{dd.val}}</td></tr></sc-for>
+                    <tr class="tot"><td colspan="2">{{t.netCaps}}</td><td class="r mono" style="font-size: 16px">{{netTxt}}</td></tr>
+                  </tbody>
+                </table>
+              </sc-if>
+              <sc-if value="{{taxOff}}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; font-size: 13px; color: #3A352E">{{t.noTax}}</p>
+              </sc-if>
+              <button class="btn" style="align-self: flex-start" onClick="{{goChk}}">{{t.compareBtn}}</button>
+            </div>
+          </sc-if>
+
+          <!-- TARKISTUS -->
+          <sc-if value="{{isChk}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 14px">
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid #1C1A17; border-radius: 4px; background: #FFFDF8">
+                <div style="padding: 8px 10px; border-right: 1px solid #DDD5C6"><span class="eyebrow">{{t.calc}}</span><div class="mono" style="font-size: 15px; font-weight: 600">{{grossTxt}}</div></div>
+                <div style="padding: 8px 10px; border-right: 1px solid #DDD5C6"><span class="eyebrow">{{t.emp}}</span><div class="mono" style="font-size: 15px; font-weight: 600">{{grossEmp}}</div></div>
+                <div style="padding: 8px 10px; background: {{diffBg}}"><span class="eyebrow" style="color: {{diffCol}}">{{t.diff}}</span><div class="mono" style="font-size: 15px; font-weight: 700; color: {{diffCol}}">{{grossDiff}}</div></div>
+              </div>
+              <p style="margin: 0; font-size: 12px; color: #3A352E; line-height: 1.45">{{t.chkHint}}</p>
+              <div style="overflow-x: auto">
+                <table class="ltab" style="min-width: 400px">
+                  <thead><tr><th>{{t.item}}</th><th class="r">{{t.calc}}</th><th class="r">{{t.emp}}</th><th class="r">{{t.diff}}</th></tr></thead>
+                  <tbody>
+                    <sc-for list="{{lines}}" as="ln" hint-placeholder-count="8">
+                      <tr class="{{ln.rowCls}}">
+                        <td style="line-height: 1.25">{{ln.label}}<sc-if value="{{ln.flagged}}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 11px; color: #7A3304; font-weight: 600">{{ln.flagNote}}</span></sc-if></td>
+                        <td class="r mono">{{ln.calc}}</td>
+                        <td class="r"><input class="einp" inputmode="decimal" aria-label="{{ln.empAria}}" value="{{ln.emp}}" onChange="{{ln.onEmp}}"></td>
+                        <td class="r mono" style="font-weight: {{ln.diffW}}; color: {{ln.diffColor}}">{{ln.diff}}</td>
+                      </tr>
+                    </sc-for>
+                  </tbody>
+                </table>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #1C1A17; padding-top: 12px">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+                  <h2 style="margin: 0; font-size: 15px; font-weight: 600">{{t.composer}}</h2>
+                  <span class="segc" role="group" aria-label="{{t.msgLang}}">
+                    <button aria-pressed="{{msgFi}}" onClick="{{msgSetFi}}">FI</button>
+                    <button aria-pressed="{{msgEn}}" onClick="{{msgSetEn}}">EN</button>
+                  </span>
+                </div>
+                <label for="s2-msg" style="font-size: 12px; color: #3A352E">{{t.composerHint}}</label>
+                <textarea id="s2-msg" class="msg" value="{{msgText}}" onChange="{{onMsg}}"></textarea>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                  <button class="btn btn-ink" onClick="{{copy}}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>
+                    {{copyLabel}}
+                  </button>
+                  <sc-if value="{{msgEdited}}" hint-placeholder-val="{{ false }}"><button class="btn btn-quiet" onClick="{{resetMsg}}">{{t.resetMsg}}</button></sc-if>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </section>
+      <p style="margin: 0; font-size: 12px; color: #5F5A52; line-height: 1.5; max-width: 52ch">{{t.disclaimer}}</p>
+    </div>
+  </div>
+
+  <footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid #CFC6B5; font-size: 12px; color: #5F5A52">
+    <span>Kilahti · {{t.oss}}</span>
+    <span>{{t.local}} · {{t.disclaimerShort}}</span>
+  </footer>
+</div>
+
+<!-- profile side sheet -->
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+  <div class="scrim">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="s2-sheet-title">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid #1C1A17">
+        <div style="display: flex; flex-direction: column"><span class="eyebrow">{{t.profile}}</span><span id="s2-sheet-title" style="font-size: 18px; font-weight: 700">{{t.sheetTitle}}</span></div>
+        <button class="ibtn" aria-label="{{t.close}}" onClick="{{closeSheet}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <div style="flex: 1 1 auto; overflow: auto; padding: 18px; display: flex; flex-direction: column; gap: 18px">
+        <span class="eyebrow" style="color: #1C1A17">1 · {{t.stepJob}}</span>
+        <label class="fld">{{t.tes}}<input class="inp" style="font-family: 'IBM Plex Sans', sans-serif" value="{{tesQ}}" onChange="{{onTesQ}}"></label>
+        <div style="border: 1px solid #CFC6B5; border-radius: 4px; overflow: hidden; margin-top: -10px">
+          <sc-for list="{{tesOpts}}" as="o" hint-placeholder-count="4"><button class="opt" aria-pressed="{{o.sel}}" onClick="{{o.pick}}"><span>{{o.name}}</span><span style="font-size: 12px; opacity: .8">{{o.union}}</span></button></sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <label class="fld">{{t.job}}<input class="inp" style="font-family: 'IBM Plex Sans', sans-serif" value="{{job}}" onChange="{{onJob}}"></label>
+          <label class="fld">{{t.level}}<input class="inp" value="{{level}}" onChange="{{onLevel}}"></label>
+        </div>
+        <span class="eyebrow" style="color: #1C1A17">2 · {{t.stepWage}}</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px">
+          <div class="sitem"><span class="eyebrow">{{t.years}}</span><span class="step" role="group" aria-label="{{t.years}}"><button aria-label="{{t.less}}" onClick="{{yearsDown}}">−</button><output>{{years}}</output><button aria-label="{{t.more1}}" onClick="{{yearsUp}}">+</button></span></div>
+          <div class="sitem"><span class="eyebrow">{{t.region}}</span><span class="segc" role="group" aria-label="{{t.region}}"><button aria-pressed="{{regPks}}" onClick="{{setPks}}">PKS</button><button aria-pressed="{{regMuu}}" onClick="{{setMuu}}">{{t.otherFi}}</button></span></div>
+        </div>
+        <div style="border: 1px solid #1C1A17; border-radius: 4px; background: #FFFDF8; padding: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+          <span style="font-size: 13px">{{t.resolved}}<span style="display: block; font-size: 12px; color: #5F5A52">{{resolvedPath}}</span></span>
+          <span class="mono" style="font-size: 20px; font-weight: 600">13,45 €/h</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <label class="fld">{{t.personal}}<input class="inp" inputmode="decimal" placeholder="0,00" value="{{bonus}}" onChange="{{onBonus}}"></label>
+          <label class="fld">{{t.override}}<input class="inp" inputmode="decimal" placeholder="—" value="{{override}}" onChange="{{onOverride}}"></label>
+        </div>
+        <span class="eyebrow" style="color: #1C1A17">3 · {{t.stepTax}}</span>
+        <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px"><input type="checkbox" checked="{{taxOnRaw}}" onChange="{{onTaxOn}}" style="width: 20px; height: 20px; accent-color: #1C1A17">{{t.taxToggle}}</label>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <label class="fld">{{t.taxRate}} %<input class="inp" inputmode="decimal" value="{{tax}}" onChange="{{onTax}}"></label>
+          <label class="fld">{{t.union}} %<input class="inp" inputmode="decimal" value="{{unionFee}}" onChange="{{onUnion}}"></label>
+        </div>
+        <p style="margin: 0; font-size: 12px; color: #3A352E">{{t.statutory}}</p>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 14px 18px; border-top: 1px solid #1C1A17">
+        <button class="btn btn-quiet" onClick="{{closeSheet}}">{{t.cancel}}</button>
+        <button class="btn btn-ink" onClick="{{closeSheet}}">{{t.save}}</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1160}}'>
+var RATE = 13.45, ILTA = 4.18, YO = 6.28, LA = 5.46;
+var WDFI = ['ma', 'ti', 'ke', 'to', 'pe', 'la', 'su'], WDEN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+var WLFI = ['Maanantai', 'Tiistai', 'Keskiviikko', 'Torstai', 'Perjantai', 'Lauantai', 'Sunnuntai'];
+var WLEN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+var TPL = [
+  { fi: 'Aamuvuoro', en: 'Morning', s: '07:00', e: '15:00', l: 'A' },
+  { fi: 'Iltavuoro', en: 'Evening', s: '14:00', e: '22:00', l: 'I' },
+  { fi: 'Yövuoro', en: 'Night', s: '22:00', e: '06:00', l: 'Y' }
+];
+var TYPES = [
+  { id: 'work', fi: 'Työvuoro', en: 'Shift' }, { id: 'sick', fi: 'Sairaus', en: 'Sick' }, { id: 'hol', fi: 'Vuosiloma', en: 'Holiday' },
+  { id: 'paid', fi: 'Palk. poissaolo', en: 'Paid absence' }, { id: 'unpaid', fi: 'Palkaton', en: 'Unpaid' }, { id: 'off', fi: 'Vapaa', en: 'Off' }
+];
+var ABS = {
+  sick: { cls: 'pill p-sick', l: 'S', fi: 'Sairaus', en: 'Sick', pay: 'sick' },
+  hol: { cls: 'pill p-hol', l: 'V', fi: 'Vuosiloma', en: 'Holiday', pay: 'hol' },
+  paid: { cls: 'pill p-paid', l: 'P', fi: 'Poissaolo', en: 'Absence', pay: 'paid' },
+  unpaid: { cls: 'pill p-unpaid', l: '0', fi: 'Palkaton', en: 'Unpaid', pay: null }
+};
+function W(s, e) { return { type: 'work', s: s, e: e, brk: '30' }; }
+var INIT = { 16: W('07:00', '15:00'), 17: W('14:00', '22:00'), 19: { type: 'sick', h: '7,5' }, 20: W('14:00', '22:00'), 21: W('10:00', '18:00'), 23: { type: 'hol', h: '7,5' }, 24: W('07:00', '15:00'), 25: W('22:00', '06:00'), 27: W('14:00', '22:00'), 29: W('12:00', '20:00') };
+var EMP = { base: '807,00', sick: '100,88', hol: '100,88', ilta: '58,52', iltaSu: '16,72', yo: '25,12', la: '27,30', su: '100,88' };
+var EMPH = { yo: 4 };
+var LDEF = [
+  { id: 'base', fi: 'Peruspalkka', en: 'Base pay', a: 'work', r: RATE },
+  { id: 'sick', fi: 'Sairausajan palkka', en: 'Sick pay', a: 'sick', r: RATE, nr: 1 },
+  { id: 'hol', fi: 'Lomapalkka', en: 'Holiday pay', a: 'hol', r: RATE, nr: 1 },
+  { id: 'paid', fi: 'Palkallinen poissaolo', en: 'Paid absence', a: 'paid', r: RATE, nr: 1 },
+  { id: 'ilta', fi: 'Iltalisä', en: 'Evening bonus', a: 'ilta', r: ILTA },
+  { id: 'iltaSu', fi: 'Iltalisä, marraskuun su 2×', en: 'Evening bonus, Nov Sunday 2×', a: 'iltaSu', r: ILTA * 2 },
+  { id: 'yo', fi: 'Yölisä', en: 'Night bonus', a: 'yo', r: YO },
+  { id: 'la', fi: 'Lauantailisä', en: 'Saturday bonus', a: 'la', r: LA },
+  { id: 'su', fi: 'Sunnuntaikorvaus 100 %', en: 'Sunday pay 100 %', a: 'su', r: RATE }
+];
+var TES = [
+  { name: 'Kaupan alan TES 2026', union: 'PAM' }, { name: 'Matkailu-, ravintola- ja vapaa-ajan palveluiden TES 2026', union: 'PAM' },
+  { name: 'Kiinteistöpalvelualan TES 2026', union: 'PAM' }, { name: 'Vartiointialan TES 2026', union: 'PAM' }
+];
+var T = {
+  fi: { tagline: 'vuorotyön palkkalaskuri ja palkkalaskelman tarkistin', local: 'Tiedot pysyvät tällä laitteella', localLong: 'Vuorot ja profiili tallentuvat vain tämän selaimen muistiin. Mitään ei lähetetä palvelimelle. Ota varmuuskopio JSON-tiedostona.', backup: 'Varmuuskopio', exportJson: 'Vie JSON', importJson: 'Tuo JSON',
+    month: 'Marraskuu 2026', prevM: 'Edellinen kuukausi', nextM: 'Seuraava kuukausi', period: 'Palkkajakso', periodDates: '16.–29.11.2026', periodShort: '16.–29.11.', week: 'Viikko', wk: 'vk', holTag: 'Pyhä',
+    lgA: 'Aamu', lgI: 'Ilta', lgY: 'Yö', lgS: 'Sairaus', lgV: 'Loma', lgFlag: 'Ero palkkalaskelmassa',
+    stripLabel: 'Lisätiedot ja vero', profile: 'Profiili', editProfile: 'Muokkaa profiilia', taxRate: 'Veroprosentti', union: 'AY-maksu', years: 'Palvelusvuodet', less: 'Vähennä', more1: 'Lisää', region: 'Alue', otherFi: 'Muu Suomi', moreSettings: 'Lisää asetuksia',
+    panelLabel: 'Tunnit ja palkka', gross: 'Brutto', net: 'Netto (arvio)', hoursFig: 'Palkalliset', tabDay: 'Päivä', tabPer: 'Jakso', tabChk: 'Tarkistus', prevDay: 'Edellinen päivä', nextDay: 'Seuraava päivä',
+    type: 'Merkinnän tyyppi', templates: 'Vuoropohjat', start: 'Alku', end: 'Loppu', brk: 'Tauko (min)', absHours: 'Tunnit', bar: 'Vuorokausi ja lisät',
+    lIlta: 'Iltalisä 18–24', lYo: 'Yölisä 00–06', lLa: 'La-lisä 13–24', lSu: 'Sunnuntai', item: 'Erä', basis: 'Peruste', dayTotal: 'Päivä yhteensä', flagTitle: 'Tarkista yölisä.', openCheck: 'Avaa tarkistus',
+    worked: 'Tehty', paidHrs: 'palkallinen', grossCaps: 'BRUTTOPALKKA', netCaps: 'NETTOPALKKA (arvio)', noTax: 'Veroprosenttia ei ole annettu, joten näytetään vain bruttopalkka.', compareBtn: 'Vertaa työnantajan laskelmaan',
+    calc: 'Kilahti', emp: 'Työnantaja', diff: 'Ero', chkHint: 'Kirjoita työnantajan palkkalaskelman summat Työnantaja-sarakkeeseen. Yli ±0,05 €:n erot merkitään.', composer: 'Selvityspyyntö', msgLang: 'Viestin kieli', composerHint: 'Viesti päivittyy erojen mukaan. Voit muokata sitä ennen kopiointia.', resetMsg: 'Palauta luotu viesti', copy: 'Kopioi viesti', copied: 'Kopioitu',
+    disclaimer: 'Laskelmat ovat arvioita omaan tarkistukseen, eivät oikeudellisesti sitovia. Esimerkkituntipalkka 13,45 €/h.', disclaimerShort: 'arvioita, ei oikeudellisesti sitova', oss: 'avoin lähdekoodi · TES-tiedot JSON',
+    sheetTitle: 'TES ja palkkaperuste', close: 'Sulje', stepJob: 'Tehtävä', stepWage: 'Palkka', stepTax: 'Vero', tes: 'Työehtosopimus (hae)', job: 'Ammattinimike', level: 'Palkkaryhmä', resolved: 'TES-vähimmäispalkka', personal: 'Henkilökoht. lisä €/h', override: 'Oma tuntipalkka €/h', taxToggle: 'Laske vero ja nettopalkka', statutory: 'TyEL 7,30 % ja työttömyysvakuutus 0,89 % vähennetään automaattisesti.', cancel: 'Peruuta', save: 'Tallenna', settings: 'Asetukset', noEntry: 'Ei merkintää. Valitse vuoropohja tai merkinnän tyyppi.', ghostTxt: 'yövuoro jatkuu' },
+  en: { tagline: 'shift-work pay calculator and payslip checker', local: 'Your data stays on this device', localLong: 'Shifts and profile are kept in this browser only. Nothing is sent to a server. Keep a backup as a JSON file.', backup: 'Backup', exportJson: 'Export JSON', importJson: 'Import JSON',
+    month: 'November 2026', prevM: 'Previous month', nextM: 'Next month', period: 'Pay period', periodDates: '16–29 Nov 2026', periodShort: '16–29 Nov', week: 'Week', wk: 'wk', holTag: 'Holiday',
+    lgA: 'Morning', lgI: 'Evening', lgY: 'Night', lgS: 'Sick', lgV: 'Holiday', lgFlag: 'Payslip difference',
+    stripLabel: 'Additional info and tax', profile: 'Profile', editProfile: 'Edit profile', taxRate: 'Tax rate', union: 'Union fee', years: 'Years of service', less: 'Decrease', more1: 'Increase', region: 'Region', otherFi: 'Rest of Finland', moreSettings: 'More settings',
+    panelLabel: 'Hours and pay', gross: 'Gross', net: 'Net (est.)', hoursFig: 'Paid hours', tabDay: 'Day', tabPer: 'Period', tabChk: 'Check', prevDay: 'Previous day', nextDay: 'Next day',
+    type: 'Entry type', templates: 'Shift templates', start: 'Start', end: 'End', brk: 'Break (min)', absHours: 'Hours', bar: '24 hours and bonuses',
+    lIlta: 'Evening 18–24', lYo: 'Night 00–06', lLa: 'Sat 13–24', lSu: 'Sunday', item: 'Item', basis: 'Basis', dayTotal: 'Day total', flagTitle: 'Check the night bonus.', openCheck: 'Open check',
+    worked: 'Worked', paidHrs: 'paid', grossCaps: 'GROSS PAY', netCaps: 'NET PAY (estimate)', noTax: 'No tax rate given, so only gross pay is shown.', compareBtn: 'Compare with employer payslip',
+    calc: 'Kilahti', emp: 'Employer', diff: 'Diff.', chkHint: 'Type the amounts from your employer payslip into the Employer column. Differences over ±0.05 € are flagged.', composer: 'Request for correction', msgLang: 'Message language', composerHint: 'The message follows the differences. You can edit it before copying.', resetMsg: 'Restore generated message', copy: 'Copy message', copied: 'Copied',
+    disclaimer: 'Estimates for your own checking, not legally binding. Sample hourly wage 13.45 €/h.', disclaimerShort: 'estimates, not legally binding', oss: 'open source · TES data as JSON',
+    sheetTitle: 'Agreement and pay basis', close: 'Close', stepJob: 'Role', stepWage: 'Wage', stepTax: 'Tax', tes: 'Collective agreement (search)', job: 'Job title', level: 'Pay group', resolved: 'TES minimum wage', personal: 'Personal bonus €/h', override: 'Own hourly rate €/h', taxToggle: 'Calculate tax and net pay', statutory: 'Pension (TyEL) 7.30 % and unemployment insurance 0.89 % are deducted automatically.', cancel: 'Cancel', save: 'Save', settings: 'Settings', noEntry: 'No entry. Pick a shift template or an entry type.', ghostTxt: 'night shift continues' }
+};
+function r2(n) { return Math.round(n * 100 + (n >= 0 ? 1e-6 : -1e-6)) / 100; }
+function fmt(n) { var neg = n < -0.004; var s = Math.abs(n).toFixed(2).split('.'); return (neg ? '−' : '') + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + s[1]; }
+function fmtS(n) { return (n > 0.004 ? '+' : '') + fmt(n); }
+function fh(n) { return (Math.round(n * 10) / 10).toFixed(1).replace('.', ','); }
+function p2(n) { return (n < 10 ? '0' : '') + n; }
+function hs(h) { h = ((h % 24) + 24) % 24; var H = Math.floor(h), M = Math.round((h - H) * 60); return p2(H) + (M ? '.' + p2(M) : ''); }
+function pt(s) { var m = /^(\d{1,2})[:.](\d{2})$/.exec(String(s || '').trim()); if (!m || +m[1] > 24 || +m[2] > 59) return null; return (+m[1]) + (+m[2]) / 60; }
+function pn(s) { var v = parseFloat(String(s == null ? '' : s).replace(/[\s ]/g, '').replace('−', '-').replace(',', '.')); return isNaN(v) ? 0 : v; }
+function dowOf(d) { return (d + 5) % 7; }
+function tplOf(en) { for (var i = 0; i < TPL.length; i++) { if (en && en.type === 'work' && TPL[i].s === en.s && TPL[i].e === en.e) return TPL[i]; } return null; }
+function compute(E) {
+  var D = {}, d, k;
+  for (d = 1; d <= 31; d++) D[d] = { h: 0, eur: 0, b: null, pieces: [], ghost: null, type: null };
+  var A = { work: 0, sick: 0, hol: 0, paid: 0, unpaid: 0, ilta: 0, iltaSu: 0, yo: 0, la: 0, su: 0 };
+  for (d = 1; d <= 30; d++) {
+    var en = E[d]; if (!en) continue;
+    var x = D[d], inP = d >= 16 && d <= 29; x.type = en.type;
+    if (en.type === 'work') {
+      var s = pt(en.s), e0 = pt(en.e); if (s == null || e0 == null) { x.bad = true; continue; }
+      var e = e0 <= s ? e0 + 24 : e0, brk = pn(en.brk) / 60;
+      var b = { ilta: 0, iltaSu: 0, yo: 0, la: 0, su: 0 };
+      var pcs = [{ di: d, a: s, z: Math.min(e, 24), spill: false }];
+      if (e > 24) pcs.push({ di: d + 1, a: 0, z: e - 24, spill: true });
+      for (k = 0; k < pcs.length; k++) {
+        var p = pcs[k], dow = dowOf(p.di), o; p.segs = [];
+        o = Math.max(0, Math.min(p.z, 24) - Math.max(p.a, 0));
+        if (dow === 6) { b.su += o; p.segs.push({ k: 's-su', a: p.a, z: p.z }); }
+        o = Math.max(0, Math.min(p.z, 24) - Math.max(p.a, 13));
+        if (dow === 5 && o > 0) { b.la += o; p.segs.push({ k: 's-la', a: Math.max(p.a, 13), z: p.z }); }
+        o = Math.max(0, Math.min(p.z, 24) - Math.max(p.a, 18));
+        if (dow !== 5 && o > 0) { if (dow === 6) b.iltaSu += o; else b.ilta += o; p.segs.push({ k: dow === 6 ? 's-ilta2' : 's-ilta', a: Math.max(p.a, 18), z: p.z }); }
+        o = Math.max(0, Math.min(p.z, 6) - Math.max(p.a, 0));
+        if (dow <= 5 && o > 0) { b.yo += o; p.segs.push({ k: 's-yo', a: p.a, z: Math.min(p.z, 6) }); }
+      }
+      if (b.yo > 0) b.yo = Math.max(0, b.yo - brk);
+      if (b.su > 0) b.su = Math.max(0, b.su - brk);
+      var h = (e - s) - brk;
+      x.h = h; x.b = b; x.s = s; x.e = e; x.brkMin = pn(en.brk); x.pieces = pcs;
+      x.eur = h * RATE + b.ilta * ILTA + b.iltaSu * ILTA * 2 + b.yo * YO + b.la * LA + b.su * RATE;
+      if (e > 24) D[d + 1].ghost = { from: d, z: e - 24 };
+      if (inP) { A.work += h; for (k in b) A[k] += b[k]; }
+    } else {
+      var hh = pn(en.h); x.h = en.type === 'unpaid' ? 0 : hh; x.eur = en.type === 'unpaid' ? 0 : hh * RATE;
+      if (inP) A[en.type] += hh;
+    }
+  }
+  return { D: D, A: A };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'fi', sel: 25, ptab: 'day', entries: Object.assign({}, INIT), emp: Object.assign({}, EMP), backup: false, sheet: false, msgLang: 'fi', msgEdit: null, copied: false,
+      tax: '18,5', unionFee: '1,2', years: 3, region: 'PKS', taxOn: true, tesQ: 'Kaupan alan TES 2026', tes: 'Kaupan alan TES 2026', job: 'Myyjä', level: 'B1', bonus: '', override: '' };
+  }
+  renderVals() {
+    var self = this, st = this.state, L = st.lang, t = T[L], WD = L === 'fi' ? WDFI : WDEN, WL = L === 'fi' ? WLFI : WLEN;
+    var set = function (o) { return function () { self.setState(o); }; };
+    var E = st.entries, C = compute(E), D = C.D, A = C.A;
+    var setEntry = function (d, en) { var es = Object.assign({}, self.state.entries); es[d] = en; self.setState({ entries: es, msgEdit: null }); };
+
+    /* ledger */
+    var lines = [], grossC = 0, grossE = 0, flagged = [];
+    LDEF.forEach(function (def) {
+      var h = A[def.a] || 0, calc = r2(h * def.r), has = st.emp[def.id] != null;
+      if (!(calc > 0) && !has) return;
+      var empV = has ? pn(st.emp[def.id]) : 0, diff = r2(empV - calc), fl = Math.abs(diff) > 0.05;
+      grossC += calc; grossE += empV;
+      var ln = { id: def.id, label: def[L], calc: fmt(calc), emp: has ? st.emp[def.id] : '', flagged: fl, h: h, diffN: diff, r: def.r,
+        basis: fh(h) + ' h' + (def.nr ? '' : ' × ' + fmt(def.r)),
+        diff: Math.abs(diff) < 0.005 ? '0,00' : fmtS(diff), diffColor: fl ? '#7A3304' : '#3A352E', diffW: fl ? 700 : 400, rowCls: fl ? 'fl' : '',
+        empAria: (L === 'fi' ? 'Työnantajan summa: ' : 'Employer amount: ') + def[L],
+        onEmp: function (ev) { var em = Object.assign({}, self.state.emp); em[def.id] = ev.target.value; self.setState({ emp: em, msgEdit: null }); }, flagNote: '' };
+      if (fl) {
+        var empH = EMPH[def.id], dh = empH != null ? r2(h - empH) : 0;
+        ln.flagNote = L === 'fi'
+          ? (diff < 0 ? 'Puuttuu ' + fmt(-diff) + ' €' : 'Ylimaksu ' + fmt(diff) + ' €') + (dh > 0 ? ' · ' + fh(dh) + ' h · ke 25.11.' : '')
+          : (diff < 0 ? fmt(-diff) + ' € missing' : fmt(diff) + ' € over') + (dh > 0 ? ' · ' + fh(dh) + ' h · Wed 25 Nov' : '');
+        flagged.push(ln);
+      }
+      lines.push(ln);
+    });
+    grossC = r2(grossC); grossE = r2(grossE);
+    var gDiff = r2(grossE - grossC), nFlag = flagged.length;
+    var taxOn = st.taxOn && String(st.tax).trim() !== '', deds = [], net = grossC;
+    if (taxOn) {
+      var tr = pn(st.tax) / 100, ur = pn(st.unionFee) / 100;
+      [
+        { label: L === 'fi' ? 'Ennakonpidätys' : 'Withholding tax', basis: String(st.tax).replace('.', ',') + ' %', v: r2(grossC * tr) },
+        { label: 'TyEL', basis: '7,30 %', v: r2(grossC * 0.073) },
+        { label: L === 'fi' ? 'Työttömyysvakuutus' : 'Unemployment ins.', basis: '0,89 %', v: r2(grossC * 0.0089) },
+        { label: L === 'fi' ? 'AY-jäsenmaksu' : 'Union fee', basis: String(st.unionFee).replace('.', ',') + ' %', v: r2(grossC * ur) }
+      ].forEach(function (x) { net -= x.v; deds.push({ label: x.label, basis: x.basis, val: fmt(-x.v) }); });
+      net = r2(net);
+    }
+    var yoFlag = flagged.filter(function (f) { return f.id === 'yo'; })[0];
+
+    /* month grid */
+    var weeks = [], HOL = { 36: L === 'fi' ? 'Itsenäisyyspäivä' : 'Independence Day' };
+    for (var r = 0; r < 6; r++) {
+      var cells = [], totH = 0, totE = 0, any = false;
+      for (var c = 0; c < 7; c++) {
+        var n = -5 + r * 7 + c, nov = n >= 1 && n <= 30, num = n < 1 ? n + 31 : (n > 30 ? n - 30 : n);
+        var cell = { num: String(num), disabled: !nov, isSel: nov && st.sel === n, pick: null, hasPill: false, hasAmt: false, hasFlag: false, isHol: !!HOL[n], holName: HOL[n] || '', hasGhost: false, ghostTxt: '', aria: '' };
+        cell.cls = 'cell' + (nov ? ' nov' : '') + (n >= 16 && n <= 29 ? ' inp' : '') + (cell.isSel ? ' sel' : '');
+        if (nov) {
+          var en = E[n], x = D[n];
+          cell.pick = (function (dd) { return function () { self.setState({ sel: dd, ptab: 'day' }); }; })(n);
+          var desc = '';
+          if (en && en.type === 'work' && !x.bad) {
+            var tp = tplOf(en); cell.hasPill = true; cell.pillCls = 'pill p-work'; cell.l = tp ? tp.l : 'T'; cell.ptxt = hs(x.s) + '–' + hs(x.e);
+            desc = (tp ? tp[L] : TYPES[0][L]) + ' ' + cell.ptxt;
+          } else if (en && ABS[en.type]) {
+            cell.hasPill = true; cell.pillCls = ABS[en.type].cls; cell.l = ABS[en.type].l; cell.ptxt = ABS[en.type][L]; desc = ABS[en.type][L];
+          }
+          if (en && !x.bad) { cell.hasAmt = true; cell.amt = fh(x.h) + ' h · ' + fmt(x.eur); totH += x.h; totE += x.eur; any = true; }
+          if (x.ghost) { cell.hasGhost = true; cell.ghostTxt = t.ghostTxt + ' 00–' + hs(x.ghost.z); }
+          cell.hasFlag = !!(yoFlag && x.b && x.b.yo > 0);
+          cell.aria = WL[c] + ' ' + n + '.11.' + (desc ? ', ' + desc : '') + (cell.hasAmt ? ', ' + cell.amt + ' €' : '') + (cell.hasFlag ? (L === 'fi' ? ', ero palkkalaskelmassa' : ', payslip difference') : '');
+        } else {
+          cell.aria = num + (n < 1 ? '.10.' : '.12.') + (HOL[n] ? ' ' + HOL[n] : '');
+        }
+        cells.push(cell);
+      }
+      weeks.push({ wk: 44 + r, cells: cells, isFirstPer: r === 3, cls: 'wrow' + (r === 3 || r === 4 ? ' per' : '') + (r === 3 ? ' per-first' : '') + (r === 4 ? ' per-last' : ''),
+        totH: any ? fh(totH) + ' h' : '—', totE: any ? fmt(totE) + ' €' : '', totE0: any ? Math.round(totE) + ' €' : '', rawE: totE });
+    }
+    /* last period week absorbs per-line rounding so the two weeks add up to the gross */
+    var lastE = r2(grossC - r2(weeks[3].rawE));
+    weeks[4].totE = fmt(lastE) + ' €'; weeks[4].totE0 = Math.round(lastE) + ' €';
+
+    /* day panel */
+    var sd = st.sel, sx = D[sd], sen = E[sd], sdow = dowOf(sd), curType = sen ? sen.type : 'off';
+    var upd = function (key) { return function (ev) { var cur = Object.assign({}, self.state.entries[sd]); cur[key] = ev.target.value; setEntry(sd, cur); }; };
+    var bars = [], segs = [];
+    var pct = function (v) { return (v / 24 * 100).toFixed(3); };
+    if (sx.ghost) bars.push({ cls: 'sbar spill', left: pct(0), width: pct(sx.ghost.z), label: '← ' + WD[dowOf(sx.ghost.from)] + ' ' + sx.ghost.from + '.11.' });
+    sx.pieces.forEach(function (pc) {
+      bars.push({ cls: pc.spill ? 'sbar spill' : 'sbar', left: pct(pc.a), width: pct(pc.z - pc.a), label: pc.spill ? ('→ ' + WD[dowOf(sd + 1)] + ' ' + (sd + 1) + '.11. ' + hs(pc.z)) : (hs(sx.s) + '–' + hs(sx.e)) });
+      pc.segs.forEach(function (g) { segs.push({ cls: 'seg ' + g.k, left: pct(g.a), width: pct(g.z - g.a) }); });
+    });
+    var rows = [];
+    if (sen && sen.type === 'work' && !sx.bad) {
+      rows.push({ label: L === 'fi' ? 'Perustuntipalkka' : 'Base pay', basis: fh(sx.h) + ' h × ' + fmt(RATE), val: fmt(sx.h * RATE) });
+      LDEF.forEach(function (def) { if (def.nr || def.id === 'base') return; var v = sx.b[def.a] || 0; if (v > 0) rows.push({ label: def[L], basis: fh(v) + ' h × ' + fmt(def.r), val: fmt(v * def.r) }); });
+    } else if (sen && ABS[sen.type]) {
+      var pd = LDEF.filter(function (x2) { return x2.id === ABS[sen.type].pay; })[0];
+      rows.push({ label: pd ? pd[L] : ABS[sen.type][L], basis: fh(pn(sen.h)) + ' h' + (pd ? ' × ' + fmt(RATE) : ''), val: fmt(sx.eur) });
+    }
+    var day = {
+      title: WL[sdow] + ' ' + sd + '.11.2026',
+      prev: function () { self.setState({ sel: Math.max(1, self.state.sel - 1) }); }, next: function () { self.setState({ sel: Math.min(30, self.state.sel + 1) }); },
+      types: TYPES.map(function (ty) { return { label: ty[L], pressed: curType === ty.id, pick: function () {
+        if (ty.id === 'off') setEntry(sd, null); else if (ty.id === 'work') setEntry(sd, curType === 'work' ? sen : W('07:00', '15:00')); else setEntry(sd, { type: ty.id, h: '7,5' }); } }; }),
+      isWork: curType === 'work', isAbs: !!ABS[curType],
+      tpls: TPL.map(function (tp) { return { l: tp.l, label: tp[L], time: tp.s.slice(0, 2) + '–' + tp.e.slice(0, 2), pressed: !!(sen && sen.type === 'work' && sen.s === tp.s && sen.e === tp.e), pick: function () { setEntry(sd, W(tp.s, tp.e)); } }; }),
+      s: sen && sen.s || '', e: sen && sen.e || '', brk: sen && sen.brk || '', h: sen && sen.h || '',
+      onS: upd('s'), onE: upd('e'), onBrk: upd('brk'), onH: upd('h'),
+      bars: bars, segs: segs, rows: rows, hasRows: rows.length > 0, noRows: rows.length === 0,
+      emptyTxt: sx.ghost ? (L === 'fi' ? 'Vapaa. Edellisen päivän yövuoro päättyy klo ' + hs(sx.ghost.z) + '; sen tunnit lasketaan ' + sx.ghost.from + '.11. riville.' : 'Day off. The previous night shift ends at ' + hs(sx.ghost.z) + '; its hours count on ' + sx.ghost.from + ' Nov.') : t.noEntry,
+      hTxt: fh(sx.h) + ' h', total: fmt(sx.eur),
+      flag: !!(yoFlag && sx.b && sx.b.yo > 0),
+      flagTxt: yoFlag ? (L === 'fi' ? 'Työnantajan laskelmassa yölisää on ' + fh(EMPH.yo) + ' h, tästä vuorosta kertyy ' + fh(sx.b ? sx.b.yo : 0) + ' h. Ero ' + fmt(yoFlag.diffN) + ' €.' : 'The employer payslip has ' + fh(EMPH.yo).replace(',', '.') + ' h of night bonus; this shift earns ' + fh(sx.b ? sx.b.yo : 0).replace(',', '.') + ' h. Difference ' + fmt(yoFlag.diffN) + ' €.') : ''
+    };
+
+    /* message */
+    var ML = st.msgLang, gen;
+    var sumMissing = r2(flagged.reduce(function (a, f) { return a + f.diffN; }, 0));
+    var dot = function (s) { return ML === 'en' ? String(s).replace(',', '.') : s; };
+    if (nFlag) {
+      var bl = flagged.map(function (f) {
+        var def = LDEF.filter(function (x2) { return x2.id === f.id; })[0], lab = def[ML];
+        if (f.id === 'yo') {
+          var eh = EMPH.yo, dh2 = r2(f.h - eh);
+          return ML === 'fi'
+            ? '- ' + lab + ': palkkalaskelmassa ' + fh(eh) + ' h = ' + fmt(pn(st.emp.yo)) + ' €. Kirjausteni mukaan yölisää kertyi ' + fh(f.h) + ' h × ' + fmt(def.r) + ' € = ' + f.calc + ' € (yövuoro ke 25.11. klo 22.00 – to 26.11. klo 06.00, tauko 30 min). Erotus ' + fmt(Math.abs(f.diffN)) + ' € (' + fh(dh2) + ' h).'
+            : '- ' + lab + ': the payslip shows ' + dot(fh(eh)) + ' h = ' + dot(fmt(pn(st.emp.yo))) + ' €. By my records I earned ' + dot(fh(f.h)) + ' h × ' + dot(fmt(def.r)) + ' € = ' + dot(f.calc) + ' € (night shift Wed 25 Nov 22:00 – Thu 26 Nov 06:00, 30 min break). Difference ' + dot(fmt(Math.abs(f.diffN))) + ' € (' + dot(fh(dh2)) + ' h).';
+        }
+        return ML === 'fi'
+          ? '- ' + lab + ': palkkalaskelmassa ' + fmt(pn(st.emp[f.id])) + ' €, laskelmani mukaan ' + f.calc + ' €. Erotus ' + fmt(Math.abs(f.diffN)) + ' €.'
+          : '- ' + lab + ': the payslip shows ' + dot(fmt(pn(st.emp[f.id]))) + ' €, my calculation gives ' + dot(f.calc) + ' €. Difference ' + dot(fmt(Math.abs(f.diffN))) + ' €.';
+      }).join('\n');
+      gen = ML === 'fi'
+        ? 'Hei,\n\ntarkistin palkkalaskelmani palkkajaksolta 16.–29.11.2026 ja huomasin siinä eron, jonka pyytäisin tarkistamaan:\n\n' + bl + '\n\n' + (sumMissing < 0 ? 'Palkasta puuttuu yhteensä ' + fmt(-sumMissing) + ' €.' : 'Ero yhteensä ' + fmt(sumMissing) + ' €.') + '\n\nVoisitteko tarkistaa asian ja korjata erotuksen seuraavan palkanmaksun yhteydessä? Toimitan vuorolistan tarvittaessa.\n\nYstävällisin terveisin\n[Nimi]'
+        : 'Hello,\n\nI checked my payslip for the pay period 16–29 Nov 2026 and found a difference I would like you to review:\n\n' + bl + '\n\n' + (sumMissing < 0 ? 'In total ' + dot(fmt(-sumMissing)) + ' € is missing from my pay.' : 'Total difference ' + dot(fmt(sumMissing)) + ' €.') + '\n\nCould you please check this and correct the difference in the next pay run? I can send my shift list if needed.\n\nKind regards\n[Name]';
+    } else {
+      gen = ML === 'fi' ? 'Ei eroja yli ±0,05 €. Selvityspyyntöä ei tarvita.' : 'No differences over ±0.05 €. No request needed.';
+    }
+    var msgText = st.msgEdit != null ? st.msgEdit : gen;
+
+    var onP = function (key) { return function (ev) { var o = {}; o[key] = ev.target.value; self.setState(o); }; };
+    var tq = String(st.tesQ || '').toLowerCase();
+    var tesOpts = TES.filter(function (x2) { return !tq || st.tes === st.tesQ || x2.name.toLowerCase().indexOf(tq) >= 0; }).map(function (x2) {
+      return { name: x2.name, union: x2.union, sel: st.tes === x2.name, pick: function () { self.setState({ tes: x2.name, tesQ: x2.name }); } };
+    });
+    var regName = st.region === 'PKS' ? 'PKS' : t.otherFi;
+
+    return {
+      t: t, langFi: L === 'fi', langEn: L === 'en', setFi: set({ lang: 'fi', msgLang: 'fi', msgEdit: null }), setEn: set({ lang: 'en', msgLang: 'en', msgEdit: null }),
+      backup: st.backup, toggleBackup: set({ backup: !st.backup }),
+      wdHeads: WD.map(function (v) { return { v: v }; }), weeks: weeks,
+      isDay: st.ptab === 'day', isPer: st.ptab === 'per', isChk: st.ptab === 'chk', goDay: set({ ptab: 'day' }), goPer: set({ ptab: 'per' }), goChk: set({ ptab: 'chk' }),
+      selShort: WD[sdow] + ' ' + sd + '.11.', day: day,
+      grossTxt: fmt(grossC), grossEmp: fmt(grossE), grossDiff: Math.abs(gDiff) < 0.005 ? '0,00' : fmtS(gDiff),
+      diffCol: Math.abs(gDiff) > 0.05 ? '#7A3304' : '#1C1A17', diffBg: Math.abs(gDiff) > 0.05 ? '#FBE3C6' : 'transparent',
+      netTop: taxOn ? fmt(net) + ' €' : '—', netTxt: fmt(net), taxOn: taxOn, taxOff: !taxOn, deds: deds,
+      workedH: fh(A.work), paidH: fh(A.work + A.sick + A.hol + A.paid),
+      lines: lines, hasDiffs: nFlag > 0, nFlag: String(nFlag),
+      msgText: msgText, msgEdited: st.msgEdit != null, onMsg: function (ev) { self.setState({ msgEdit: ev.target.value }); }, resetMsg: set({ msgEdit: null }),
+      msgFi: ML === 'fi', msgEn: ML === 'en', msgSetFi: set({ msgLang: 'fi', msgEdit: null }), msgSetEn: set({ msgLang: 'en', msgEdit: null }),
+      copyLabel: st.copied ? t.copied : t.copy,
+      copy: function () { try { if (navigator.clipboard) navigator.clipboard.writeText(msgText).catch(function () {}); } catch (err) {} self.setState({ copied: true }); setTimeout(function () { self.setState({ copied: false }); }, 1800); },
+      tax: st.tax, unionFee: st.unionFee, onTax: onP('tax'), onUnion: onP('unionFee'),
+      years: String(st.years), yearsDown: function () { self.setState({ years: Math.max(0, self.state.years - 1) }); }, yearsUp: function () { self.setState({ years: Math.min(50, self.state.years + 1) }); },
+      regPks: st.region === 'PKS', regMuu: st.region !== 'PKS', setPks: set({ region: 'PKS' }), setMuu: set({ region: 'MUU' }),
+      profTes: st.tes, profSub: st.job + ' · ' + st.level + ' · 13,45 €/h',
+      sheet: st.sheet, openSheet: set({ sheet: true, backup: false }), closeSheet: set({ sheet: false }),
+      tesQ: st.tesQ, onTesQ: onP('tesQ'), tesOpts: tesOpts, job: st.job, onJob: onP('job'), level: st.level, onLevel: onP('level'),
+      bonus: st.bonus, onBonus: onP('bonus'), override: st.override, onOverride: onP('override'),
+      taxOnRaw: !!st.taxOn, onTaxOn: function (ev) { self.setState({ taxOn: ev.target.checked }); },
+      settingsSum: (L === 'fi' ? 'Vero ' : 'Tax ') + (String(st.tax).trim() || '—') + ' % · AY ' + (String(st.unionFee).trim() || '—') + ' % · ' + st.years + (L === 'fi' ? ' v · ' : ' y · ') + regName,
+      resolvedPath: st.level + ' · ' + st.years + (L === 'fi' ? ' palvelusvuotta · ' : ' years · ') + regName
+    };
+  }
+}
+</script>
+</body>
+</html>

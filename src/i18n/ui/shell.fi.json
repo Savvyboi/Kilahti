@@ -1,0 +1,22 @@
+{
+  "tagline": "vuorotyön palkkalaskuri ja palkkalaskelman tarkistin",
+  "local": "Tiedot pysyvät tällä laitteella",
+  "localLong": "Vuorot ja profiili tallentuvat vain tämän selaimen muistiin. Mitään ei lähetetä palvelimelle. Ota varmuuskopio JSON-tiedostona.",
+  "backup": "Varmuuskopio",
+  "backupDialog": "Varmuuskopio ja tietojen siirto",
+  "exportJson": "Vie JSON",
+  "importJson": "Tuo JSON",
+  "importFile": "Valitse varmuuskopiotiedosto",
+  "exportDone": "Varmuuskopio ladattu tiedostoon {{file}}.",
+  "exportError": "Varmuuskopion luominen epäonnistui.",
+  "importConfirm": "Tuodaanko varmuuskopio ({{date}})? Se korvaa kaikki tämän laitteen tiedot: {{profiles}} profiilia ja {{entries}} merkintää.",
+  "importReplace": "Korvaa tiedot",
+  "cancel": "Peruuta",
+  "importBusy": "Tuodaan…",
+  "importDone": "Varmuuskopio tuotu: {{profiles}} profiilia ja {{entries}} merkintää.",
+  "importError": "Tiedostoa ei voitu tuoda. Tietoja ei muutettu.",
+  "language": "Kieli / Language",
+  "periodShort": "Palkkajakso",
+  "oss": "avoin lähdekoodi · TES-tiedot JSON",
+  "disclaimerShort": "arvioita, ei oikeudellisesti sitova"
+}

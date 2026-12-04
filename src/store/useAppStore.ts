@@ -14,6 +14,9 @@ export type AppTab = 'calendar' | 'payslip' | 'verify' | 'profile';
 
 export const UI_LOCALES: readonly UiLocale[] = ['fi', 'en'];
 export const APP_TABS: readonly AppTab[] = ['calendar', 'payslip', 'verify', 'profile'];
+/** Tabs of the Paneeli data panel: Päivä / Jakso / Tarkistus. */
+export type PanelTab = 'day' | 'period' | 'check';
+export const PANEL_TABS: readonly PanelTab[] = ['day', 'period', 'check'];
 export const APP_STORE_PERSIST_KEY = 'kilahti-ui';
 const APP_TIME_ZONE = 'Europe/Helsinki';
 
@@ -28,6 +31,10 @@ export interface AppStateData {
   isEntryModalOpen: boolean;
   /** Entry being edited in the modal; null means "create new". */
   editingEntryId: string | null;
+  /** Active tab of the data panel. */
+  panelTab: PanelTab;
+  /** Profile / TES side sheet. */
+  isProfileSheetOpen: boolean;
 }
 
 export interface AppActions {
@@ -43,6 +50,9 @@ export interface AppActions {
   /** Open the entry modal, optionally for a date and/or an existing entry. */
   openEntryModal: (opts?: { date?: string; entryId?: string }) => void;
   closeEntryModal: () => void;
+  setPanelTab: (tab: PanelTab) => void;
+  openProfileSheet: () => void;
+  closeProfileSheet: () => void;
   /** Reset session state (keeps locale). */
   resetSession: () => void;
 }
@@ -132,6 +142,8 @@ export function getInitialAppState(now: Date = new Date()): AppStateData {
     activeTab: 'calendar',
     isEntryModalOpen: false,
     editingEntryId: null,
+    panelTab: 'day',
+    isProfileSheetOpen: false,
   };
 }
 
@@ -169,6 +181,11 @@ function buildStore(storage: StateStorage) {
         });
       },
       closeEntryModal: () => set({ isEntryModalOpen: false, editingEntryId: null }),
+      setPanelTab: (tab) => {
+        if (PANEL_TABS.includes(tab)) set({ panelTab: tab });
+      },
+      openProfileSheet: () => set({ isProfileSheetOpen: true }),
+      closeProfileSheet: () => set({ isProfileSheetOpen: false }),
       resetSession: () => {
         const { locale } = get();
         set({ ...getInitialAppState(), locale });

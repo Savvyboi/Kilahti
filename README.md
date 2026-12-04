@@ -9,8 +9,9 @@ expected pay with your employer's payslip line by line. All data stays in your b
 
 ## Status
 
-Phase 1 (calculation engine) is in place. The UI is a placeholder until the layout
-design is chosen.
+The calculation engine and the Paneeli UI are in place: a month calendar with weekly
+totals on the left and a data panel (Päivä / Jakso / Tarkistus) on the right, stacking
+on phones. The design reference lives in `docs/design/`.
 
 ## Development
 
@@ -38,6 +39,7 @@ npm run dev
 | `src/engine/taxRates/` | Yearly statutory rates |
 | `src/db/` | Dexie (IndexedDB) storage and JSON backup/restore |
 | `src/store/` | Zustand UI state |
+| `src/ui/` | Paneeli UI: `model/` (live data + engine wiring), `lib/` (dates, periods, formatting), `components/` |
 | `src/i18n/` | Finnish and English translations |
 
 Money math uses `decimal.js`; amounts are rounded to cents at line level.
