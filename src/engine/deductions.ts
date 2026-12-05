@@ -11,6 +11,8 @@
  *   (tuloraja). Income up to the limit is withheld at `baseRate`, income above
  *   it at `additionalRate`. `incomeEarnedBeforePeriod` is the income already
  *   earned in the year before this pay period.
+ * - TyEL is not withheld when a whole-month period earns less than the TyEL
+ *   lower limit (`tyelMonthlyThreshold`, 71.72 EUR in 2026).
  * - Union fee: `unionFeeRate` (fraction of gross) takes precedence over
  *   `unionFeeFixedEur` if both are set.
  * - Each line is rounded to cents; `total` is the sum of the rounded lines and
@@ -26,6 +28,12 @@ export interface CalculateDeductionsInput {
   year: number;
   /** Income already earned this year before the pay period (EUR). Default 0. */
   incomeEarnedBeforePeriod?: number;
+  /**
+   * The pay period is one whole calendar month. Only then is the TyEL lower
+   * earnings limit (per month) applied; shorter periods cannot know the month's
+   * total. Default false.
+   */
+  fullMonthPeriod?: boolean;
   include?: {
     /** Include TyEL & unemployment insurance lines. Default true. */
     statutory?: boolean;
@@ -95,8 +103,9 @@ export function calculateDeductions(input: CalculateDeductionsInput): CalculateD
   }
 
   if (includeStatutory) {
-    const tyelRate = rates.tyelEmployee[profile.ageGroup];
-    if (tyelRate > 0) {
+    const tyelRate = rates.tyelEmployee[profile.ageGroup] ?? 0;
+    const belowTyelLimit = input.fullMonthPeriod === true && gross.lessThan(rates.tyelMonthlyThreshold);
+    if (tyelRate > 0 && !belowTyelLimit) {
       lines.push({
         key: 'tyel',
         labelKey: DEDUCTION_LABEL_KEYS.tyel,
@@ -104,7 +113,7 @@ export function calculateDeductions(input: CalculateDeductionsInput): CalculateD
         amount: toEur(gross.times(tyelRate)),
       });
     }
-    const unemploymentRate = rates.unemploymentEmployee[profile.ageGroup];
+    const unemploymentRate = rates.unemploymentEmployee[profile.ageGroup] ?? 0;
     if (unemploymentRate > 0) {
       lines.push({
         key: 'unemployment',

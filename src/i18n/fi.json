@@ -146,7 +146,10 @@
     "sickPayLimitExceeded": "Sairausajan palkallinen jakso on ylittynyt. Loppuosalta maksetaan yleensä Kelan sairauspäivärahaa.",
     "holidayPayEstimated": "Lomapalkka on arvioitu peruspalkan perusteella.",
     "noTaxCard": "Verokorttia ei ole syötetty, joten nettopalkkaa ei laskettu.",
-    "unionFeeConflict": "Jäsenmaksulle on annettu sekä prosentti että kiinteä summa. Käytetään prosenttia."
+    "unionFeeConflict": "Jäsenmaksulle on annettu sekä prosentti että kiinteä summa. Käytetään prosenttia.",
+    "invalidShiftTimes": "Vuoron ajat ovat virheelliset: lopun pitää olla alun jälkeen.",
+    "monthlySalaryProrated": "Palkkajakso ei ole kokonainen kalenterikuukausi, joten kuukausipalkka on jaettu kalenteripäivien mukaan.",
+    "taxRatesFallback": "Tämän vuoden maksuprosentteja ei vielä ole Kilahdissa; lähimmän tunnetun vuoden prosentteja käytetään."
   },
   "profile": {
     "title": "Profiili",
@@ -177,9 +180,11 @@
     },
     "ageGroup": {
       "label": "Ikäryhmä",
-      "UNDER_18": "Alle 18-vuotias",
+      "UNDER_17": "Alle 17-vuotias",
+      "UNDER_18": "17-vuotias",
       "18_TO_64": "18–64-vuotias",
-      "65_PLUS": "65 vuotta täyttänyt"
+      "65_PLUS": "65 vuotta täyttänyt, alle TyEL-yläikärajan",
+      "OVER_TYEL_AGE": "TyEL-yläikärajan ylittänyt (68–70 v syntymävuoden mukaan)"
     },
     "employmentStartDate": "Työsuhteen alkamispäivä",
     "tesMinimum": "TES:n mukainen vähimmäispalkka",

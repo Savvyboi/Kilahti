@@ -9,7 +9,7 @@
   "industry": "hospitality",
   "validFrom": "2026-06-01",
   "validTo": "2027-06-30",
-  "sourceNote": "Hourly pay tables for employees (groups 1–5) and supervisors (groups 1–6) valid from 2026-06-01; experience steps 0–2 / over 2 / over 5 / over 10 years mapped to minYears 0 / 2 / 5 / 10. Nationwide pay (no regional difference): PKS and MUU_SUOMI carry identical values. Supplements (2026-06-01): evening 18–24 1.40 €/h, night 00–06 2.37 €/h, doubled on Sundays and public holidays (2.80 / 4.74). Grocery-store supplements not modelled. Working time 112.5 h / 3 weeks (37.5 h/week); overtime over 120 h / 3 weeks: first 18 h +50 %, then +100 %. Monthly divisor 159 inferred from the published monthly/hourly pairs. Sick pay: 1–4 months waiting period (1+9 days), then 28/35/42/56 days. Sources: PAM Taskutes MaRaVa ENG https://www.pam.fi/wp-content/uploads/2026/06/Taskutes_MaRaVa_ENG.pdf. Job title placement follows the TES examples (indicative). Verify against the official TES.",
+  "sourceNote": "Hourly pay tables for employees (groups 1–5) and supervisors (groups 1–6) valid from 2026-06-01; experience steps 0–2 / over 2 / over 5 / over 10 years mapped to minYears 0 / 2 / 5 / 10. Nationwide pay (no regional difference): PKS and MUU_SUOMI carry identical values. Supplements (2026-06-01): evening 18–24 1.40 €/h, night 00–06 2.37 €/h, doubled on Sundays and public holidays (2.80 / 4.74). Grocery-store supplements not modelled. Working time 112.5 h / 3 weeks (37.5 h/week); overtime over 120 h / 3 weeks: first 18 h +50 %, then +100 % (2-week jakso: over 80 h, first 12 h, Työaikalaki 872/2019 § 20). Monthly divisor 159 inferred from the published monthly/hourly pairs. Sick pay: 1–4 months waiting period (1+9 days), then 28/35/42/56 days. Sources: PAM Taskutes MaRaVa ENG https://www.pam.fi/wp-content/uploads/2026/06/Taskutes_MaRaVa_ENG.pdf. Job title placement follows the TES examples (indicative). Verify against the official TES.",
   "standardWeeklyHours": 37.5,
   "monthlyToHourlyDivisor": 159,
   "sundayMultiplier": 1.0,
@@ -715,7 +715,8 @@
     "weeklyMultiplier": 0.5,
     "period2wThresholdHours": 80,
     "period3wThresholdHours": 120,
-    "periodFirstTierHours": 18,
+    "period2wFirstTierHours": 12,
+    "period3wFirstTierHours": 18,
     "periodFirstTierMultiplier": 0.5,
     "periodSecondTierMultiplier": 1.0
   },

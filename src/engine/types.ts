@@ -13,7 +13,12 @@ export type LocalizedText = { fi: string; en: string; sv?: string };
 export type Region = 'PKS' | 'MUU_SUOMI' | 'KL_1' | 'KL_2';
 export type EmploymentType = 'HOURLY' | 'MONTHLY';
 export type WorkingTimeModel = 'GENERAL' | 'PERIOD_2W' | 'PERIOD_3W';
-export type AgeGroup = 'UNDER_18' | '18_TO_64' | '65_PLUS';
+/**
+ * Age band for statutory contributions. UNDER_17: no TyEL (TyEL starts the month
+ * after the 17th birthday). UNDER_18: aged 17. OVER_TYEL_AGE: past the TyEL upper
+ * age (68, 69 or 70 by year of birth), no TyEL.
+ */
+export type AgeGroup = 'UNDER_17' | 'UNDER_18' | '18_TO_64' | '65_PLUS' | 'OVER_TYEL_AGE';
 
 export interface TaxCard {
   baseRate: number; // 0.185 = 18.5 %
@@ -115,7 +120,12 @@ export interface OvertimeRules {
   /** Period-based (jaksotyö) thresholds; used when workingTimeModel is PERIOD_*. */
   period2wThresholdHours?: number; // e.g. 80
   period3wThresholdHours?: number; // e.g. 120
-  periodFirstTierHours?: number; // hours at first-tier multiplier, e.g. 12
+  /** Hours at the first-tier multiplier for both period lengths (legacy; prefer the two below). */
+  periodFirstTierHours?: number;
+  /** First-tier hours in a 2-week jakso; statutory default 12 (Työaikalaki § 20). */
+  period2wFirstTierHours?: number;
+  /** First-tier hours in a 3-week jakso; statutory default 18 (Työaikalaki § 20). */
+  period3wFirstTierHours?: number;
   periodFirstTierMultiplier?: number; // 0.5
   periodSecondTierMultiplier?: number; // 1.0
 }

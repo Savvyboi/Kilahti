@@ -8,7 +8,7 @@
   "industry": "golf",
   "validFrom": "2026-05-01",
   "validTo": "2028-01-31",
-  "sourceNote": "Hourly rates valid from 2026-05-01 (+2.9 %; next step +2.4 % 2027-05-01); agreement 2025-05-16..2028-01-31 (may be terminated effective 2027-01-31). Source: PAM https://www.pam.fi/wp-content/uploads/2025/10/TES_Taitto_golf_2025.pdf. PKS = Helsinki, Espoo, Vantaa, Siuntio. Single tier (no experience steps). Monthly divisor 161 (37.5 h/week) per TES. Sunday/church holiday/May Day/Independence Day +100 %. NOT modelled: Vappu eve/Midsummer eve +50 %, designated-day-off work +50 %, night supplement (23-05; amount agreed locally, no figure), 5 % greenkeeper-qualification addition, trainee/student % rates, personal supplements 2-30 %. No evening/Saturday supplement exists. Overtime: period-based 1/2/3-week thresholds 40/80/120 h, first 8/12/18 h +50 % then +100 %; model uses 18 h first tier for all period lengths (2-week would be 12 h). Daily 8 h / weekly 40 h non-period thresholds are statutory assumptions, UNVERIFIED in the TES. Sick pay not modelled. Holiday bonus 50 % verified.",
+  "sourceNote": "Hourly rates valid from 2026-05-01 (+2.9 %; next step +2.4 % 2027-05-01); agreement 2025-05-16..2028-01-31 (may be terminated effective 2027-01-31). Source: PAM https://www.pam.fi/wp-content/uploads/2025/10/TES_Taitto_golf_2025.pdf. PKS = Helsinki, Espoo, Vantaa, Siuntio. Single tier (no experience steps). Monthly divisor 161 (37.5 h/week) per TES. Sunday/church holiday/May Day/Independence Day +100 %. NOT modelled: Vappu eve/Midsummer eve +50 %, designated-day-off work +50 %, night supplement (23-05; amount agreed locally, no figure), 5 % greenkeeper-qualification addition, trainee/student % rates, personal supplements 2-30 %. No evening/Saturday supplement exists. Overtime: period-based 1/2/3-week thresholds 40/80/120 h, first 8/12/18 h +50 % then +100 %; first tier 12 h for 2-week and 18 h for 3-week jaksot (1-week 8 h not modelled). Daily 8 h / weekly 40 h non-period thresholds are statutory assumptions, UNVERIFIED in the TES. Sick pay not modelled. Holiday bonus 50 % verified.",
   "standardWeeklyHours": 37.5,
   "monthlyToHourlyDivisor": 161,
   "sundayMultiplier": 1.0,
@@ -100,7 +100,8 @@
     "weeklyMultiplier": 0.5,
     "period2wThresholdHours": 80,
     "period3wThresholdHours": 120,
-    "periodFirstTierHours": 18,
+    "period2wFirstTierHours": 12,
+    "period3wFirstTierHours": 18,
     "periodFirstTierMultiplier": 0.5,
     "periodSecondTierMultiplier": 1.0
   },

@@ -82,6 +82,8 @@ export const OvertimeRulesZ = z.strictObject({
   period2wThresholdHours: PositiveNum.optional(),
   period3wThresholdHours: PositiveNum.optional(),
   periodFirstTierHours: NonNegNum.optional(),
+  period2wFirstTierHours: NonNegNum.optional(),
+  period3wFirstTierHours: NonNegNum.optional(),
   periodFirstTierMultiplier: NonNegNum.optional(),
   periodSecondTierMultiplier: NonNegNum.optional(),
 });
@@ -200,11 +202,8 @@ function refineTes(tes: TesObject, ctx: Ctx): void {
     if (b.appliesOnPublicHoliday && b.excludeOnPublicHoliday) {
       issue(ctx, [...base, 'excludeOnPublicHoliday'], 'appliesOnPublicHoliday and excludeOnPublicHoliday are mutually exclusive');
     }
-    if (b.type === 'FIXED_EUR') {
-      checkRegionCoverage(ctx, tes.regions, b.valueByRegion, [...base, 'valueByRegion']);
-    } else if (Object.keys(b.valueByRegion).length === 0) {
-      issue(ctx, [...base, 'valueByRegion'], 'PERCENTAGE rule needs at least one value');
-    }
+    // Both FIXED_EUR and PERCENTAGE rules need a value for every TES region.
+    checkRegionCoverage(ctx, tes.regions, b.valueByRegion, [...base, 'valueByRegion']);
   });
 
   const sick = tes.sickLeave?.fullPayDaysByEmploymentMonths;

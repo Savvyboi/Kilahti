@@ -82,7 +82,7 @@ export function computeDays(
           entries: dayEntries,
           periodStart: date,
           periodEnd: date,
-          options: { includeDeductions: false, periodAnchorDate: date },
+          options: { includeDeductions: false, periodAnchorDate: date, monthlySalaryLines: false },
         });
       } catch (err) {
         console.error('[kilahti] day calculation failed', date, err);

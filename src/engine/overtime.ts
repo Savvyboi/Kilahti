@@ -7,7 +7,8 @@
  * multiplier (counted as tier50).
  *
  * PERIOD_2W / PERIOD_3W (jaksotyö): no daily OT; minutes over the period
- * threshold, first tier at +50 %, rest at +100 %.
+ * threshold, first tier at +50 % (12 h per 2-week / 18 h per 3-week jakso unless
+ * the TES says otherwise, Työaikalaki 872/2019 § 20), rest at +100 %.
  *
  * Minutes are integers throughout. Pure TypeScript.
  */
@@ -101,6 +102,17 @@ function calculateGeneral(entries: Array<[string, number]>, rules: OvertimeRules
   return { tier50Minutes: tier50, tier100Minutes: tier100, details: [...daily, ...weekly] };
 }
 
+/**
+ * Hours at the first-tier (+50 %) rate per jakso. Työaikalaki 872/2019 § 20: the
+ * first 12 overtime hours of a 2-week jakso and the first 18 hours of a 3-week
+ * jakso. A TES may set its own value per period length; the legacy
+ * `periodFirstTierHours` is used for both lengths when no specific value is set.
+ */
+export function periodFirstTierHours(rules: OvertimeRules, model: 'PERIOD_2W' | 'PERIOD_3W'): number {
+  const specific = model === 'PERIOD_2W' ? rules.period2wFirstTierHours : rules.period3wFirstTierHours;
+  return specific ?? rules.periodFirstTierHours ?? (model === 'PERIOD_2W' ? 12 : 18);
+}
+
 function calculatePeriod(
   entries: Array<[string, number]>,
   rules: OvertimeRules,
@@ -111,7 +123,7 @@ function calculatePeriod(
   const thresholdHours =
     model === 'PERIOD_2W' ? (rules.period2wThresholdHours ?? 80) : (rules.period3wThresholdHours ?? 120);
   const threshold = hoursToMinutes(thresholdHours);
-  const firstTier = hoursToMinutes(rules.periodFirstTierHours ?? 12);
+  const firstTier = hoursToMinutes(periodFirstTierHours(rules, model));
 
   const result: OvertimeResult = { tier50Minutes: 0, tier100Minutes: 0, details: [] };
   if (entries.length === 0) return result;

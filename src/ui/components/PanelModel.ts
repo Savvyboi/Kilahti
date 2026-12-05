@@ -2,6 +2,7 @@
  * Pure helpers for the data panel (Päivä / Jakso / Tarkistus). No React.
  */
 import { isFinnishPublicHoliday } from '../../engine/holidays';
+import { resolveRegionValue } from '../../engine/regions';
 import { isFlaggedRow } from '../model/compute';
 import type {
   BonusRule,
@@ -109,7 +110,7 @@ function ruleApplies(rule: BonusRule, weekday: number, holiday: boolean): boolea
  */
 export function bonusWindowsForDate(
   date: string,
-  tes: Pick<TesSchema, 'bonusRules' | 'sundayMultiplier'> | undefined,
+  tes: Pick<TesSchema, 'bonusRules' | 'sundayMultiplier'> & Partial<Pick<TesSchema, 'regions'>> | undefined,
   opts: { region?: string; isHoliday?: (date: string) => boolean } = {},
 ): BonusWindow[] {
   if (!tes) return [];
@@ -120,7 +121,7 @@ export function bonusWindowsForDate(
     out.push({ cls: 's-su', labelKey: 'bonus.sunday', start: 0, end: DAY_MIN });
   }
   for (const rule of tes.bonusRules) {
-    if (opts.region !== undefined && rule.valueByRegion[opts.region] === undefined) continue;
+    if (opts.region !== undefined && resolveRegionValue(rule.valueByRegion, opts.region, tes.regions) === undefined) continue;
     if (!ruleApplies(rule, wd, holiday)) continue;
     const cls = swatchFor(rule);
     const s = hhmmToMin(rule.startTime);
@@ -213,7 +214,7 @@ const isTimedShift = (e: CalendarEntry) => e.type === 'WORK_SHIFT' && !!e.startI
 export function dayTimeline(
   date: string,
   entries: CalendarEntry[],
-  tes: Pick<TesSchema, 'bonusRules' | 'sundayMultiplier'> | undefined,
+  tes: Pick<TesSchema, 'bonusRules' | 'sundayMultiplier'> & Partial<Pick<TesSchema, 'regions'>> | undefined,
   opts: { region?: string; isHoliday?: (date: string) => boolean } = {},
 ): DayTimelineModel {
   const prev = addDays(date, -1);

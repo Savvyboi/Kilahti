@@ -417,7 +417,8 @@
     "weeklyMultiplier": 0.5,
     "period2wThresholdHours": 80,
     "period3wThresholdHours": 120,
-    "periodFirstTierHours": 18,
+    "period2wFirstTierHours": 12,
+    "period3wFirstTierHours": 18,
     "periodFirstTierMultiplier": 0.5,
     "periodSecondTierMultiplier": 1.0
   },

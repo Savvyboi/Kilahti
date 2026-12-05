@@ -103,8 +103,9 @@ describe('resolveBaseRate – TES lookup', () => {
 
   it('falls back PKS <-> KL_1 and MUU_SUOMI <-> KL_2', () => {
     const tes = customTes();
-    expect(resolveBaseRate(profile({ jobTitleId: 'job', region: 'PKS' }), tes).tesMinimum).toBe(3000);
-    expect(resolveBaseRate(profile({ jobTitleId: 'job', region: 'MUU_SUOMI' }), tes).tesMinimum).toBe(2900);
+    const monthly = { employmentType: 'MONTHLY' } as const;
+    expect(resolveBaseRate(profile({ ...monthly, jobTitleId: 'job', region: 'PKS' }), tes).tesMinimum).toBe(3000);
+    expect(resolveBaseRate(profile({ ...monthly, jobTitleId: 'job', region: 'MUU_SUOMI' }), tes).tesMinimum).toBe(2900);
     expect(resolveBaseRate(profile({ jobTitleId: 'myyja', region: 'KL_1' }), kaupan).tesMinimum).toBe(13.66);
     expect(resolveBaseRate(profile({ jobTitleId: 'myyja', region: 'KL_2' }), kaupan).tesMinimum).toBe(13.13);
   });
@@ -112,18 +113,40 @@ describe('resolveBaseRate – TES lookup', () => {
   it('falls back to the only region of a single-region TES', () => {
     const tes = customTes({ regions: ['KL_1'] });
     tes.vaativuustasot[0].tiers[0].ratesByRegion = { KL_1: 3000 };
-    expect(resolveBaseRate(profile({ jobTitleId: 'job', region: 'KL_2' }), tes).tesMinimum).toBe(3000);
+    expect(resolveBaseRate(profile({ employmentType: 'MONTHLY', jobTitleId: 'job', region: 'KL_2' }), tes).tesMinimum).toBe(3000);
   });
 });
 
 describe('resolveBaseRate – monthly pay', () => {
-  it('SOTE sairaanhoitaja: unit from vaativuustaso, hourly = monthly / 163', () => {
-    // profile says HOURLY but the TES group is MONTHLY
-    const r = resolveBaseRate(profile({ tesId: 'sote-tes-2026', jobTitleId: 'sairaanhoitaja' }), sote);
+  it('SOTE sairaanhoitaja, monthly: hourly = monthly / 163', () => {
+    const r = resolveBaseRate(profile({ tesId: 'sote-tes-2026', jobTitleId: 'sairaanhoitaja', employmentType: 'MONTHLY' }), sote);
     expect(r.unit).toBe('MONTHLY');
     expect(r.tesMinimum).toBe(2830.32);
     expect(r.effectiveRate).toBe(2830.32);
     expect(r.hourlyRate).toBe(17.36); // 2830.32 / 163 = 17.3639...
+  });
+
+  it('follows the profile employment type: a monthly table read as hourly is divided by the divisor', () => {
+    const r = resolveBaseRate(profile({ tesId: 'sote-tes-2026', jobTitleId: 'sairaanhoitaja', employmentType: 'HOURLY' }), sote);
+    expect(r.unit).toBe('HOURLY');
+    expect(r.tesMinimum).toBe(17.36);
+    expect(r.hourlyRate).toBe(17.36);
+  });
+
+  it('an hourly table read as monthly is multiplied by the divisor', () => {
+    const r = resolveBaseRate(profile({ jobTitleId: 'myyja', employmentType: 'MONTHLY' }), kaupan);
+    expect(r.unit).toBe('MONTHLY');
+    expect(r.tesMinimum).toBe(2185.6); // 13.66 * 160
+    expect(r.hourlyRate).toBe(13.66);
+  });
+
+  it('reads an override in the profile unit, whatever the TES table unit', () => {
+    // A monthly salary typed on an hourly TES is not taken as EUR/h.
+    const monthly = resolveBaseRate(profile({ jobTitleId: 'myyja', employmentType: 'MONTHLY', manualBaseRateOverride: 2400 }), kaupan);
+    expect(monthly).toMatchObject({ unit: 'MONTHLY', effectiveRate: 2400, hourlyRate: 15 });
+    // An hourly rate typed on a monthly TES is not taken as EUR/month.
+    const hourly = resolveBaseRate(profile({ jobTitleId: 'sairaanhoitaja', employmentType: 'HOURLY', manualBaseRateOverride: 15 }), sote);
+    expect(hourly).toMatchObject({ unit: 'HOURLY', effectiveRate: 15, hourlyRate: 15 });
   });
 
   it('SOTE experience step 5 years', () => {
@@ -136,7 +159,7 @@ describe('resolveBaseRate – monthly pay', () => {
   });
 
   it('uses the TES divisor for monthly overrides', () => {
-    const r = resolveBaseRate(profile({ jobTitleId: 'job', manualBaseRateOverride: 3000 }), customTes());
+    const r = resolveBaseRate(profile({ jobTitleId: 'job', employmentType: 'MONTHLY', manualBaseRateOverride: 3000 }), customTes());
     expect(r.hourlyRate).toBe(20);
   });
 
@@ -179,7 +202,7 @@ describe('resolveBaseRate – overrides and personal modifiers', () => {
 
   it('adds bonuses on top of an override, monthly', () => {
     const r = resolveBaseRate(
-      profile({ jobTitleId: 'sairaanhoitaja', manualBaseRateOverride: 3000, personalBonusEur: 150, responsibilityBonusEur: 110 }),
+      profile({ jobTitleId: 'sairaanhoitaja', employmentType: 'MONTHLY', manualBaseRateOverride: 3000, personalBonusEur: 150, responsibilityBonusEur: 110 }),
       sote,
     );
     expect(r.effectiveRate).toBe(3260);
