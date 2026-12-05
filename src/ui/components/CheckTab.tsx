@@ -5,7 +5,13 @@
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { EmployerPayslipLine } from '../../engine/types';
-import { DEFAULT_TOLERANCE_EUR, generateDisputeMessage, type DisputeLocale } from '../../engine/verification';
+import {
+  computeTotalDifference,
+  DEFAULT_TOLERANCE_EUR,
+  generateDisputeMessage,
+  isDeductionKey,
+  type DisputeLocale,
+} from '../../engine/verification';
 import { useAppStore } from '../../store/useAppStore';
 import { fmtMoney, fmtMoneySigned, parseDecimal } from '../lib/format';
 import { saveEmployerLines } from '../model/actions';
@@ -17,7 +23,19 @@ import { checkRows, employerAmounts, employerGross, nextCustomKey, upsertEmploye
 const EMPTY_LINES: EmployerPayslipLine[] = [];
 const DISCREPANCY = '#7A3304';
 
+/**
+ * Keyed by the pay period, so drafts, errors and an edited message never carry
+ * over from one period to the next.
+ */
 export function CheckTab() {
+  const { period } = usePaneeli();
+  return <CheckTabBody key={`${period.start}:${period.end}`} />;
+}
+
+/** Deductions read as negative numbers, as on a payslip; they are stored positive. */
+const shown = (key: string, amount: number) => (isDeductionKey(key) && amount !== 0 ? -amount : amount);
+
+function CheckTabBody() {
   const { t, i18n } = useTranslation();
   const locale = useAppStore((s) => s.locale);
   const { profile, period, payPeriodRecord, result } = usePaneeli();
@@ -30,7 +48,7 @@ export function CheckTab() {
   const savedSig = `${period.start}|${JSON.stringify(employerLines)}`;
   const savedText = (lines: EmployerPayslipLine[]) => {
     const out: Record<string, string> = {};
-    for (const [k, v] of employerAmounts(lines)) out[k] = fmtMoney(v, locale).replace(/\s/g, '');
+    for (const [k, v] of employerAmounts(lines)) out[k] = fmtMoney(shown(k, v), locale).replace(/\s/g, '');
     return out;
   };
   const [drafts, setDrafts] = useState<{ sig: string; text: Record<string, string>; dirty: Set<string>; errors: Set<string> }>(
@@ -54,7 +72,9 @@ export function CheckTab() {
 
   const commit = (key: string) => {
     const raw = drafts.text[key] ?? '';
-    const amount = parseDecimal(raw);
+    const parsed = parseDecimal(raw);
+    // A deduction copied with its minus sign ("-146,00") is the same as "146,00".
+    const amount = parsed !== null && isDeductionKey(key) ? Math.abs(parsed) : parsed;
     const dirty = new Set(drafts.dirty);
     dirty.delete(key);
     const errors = new Set(drafts.errors);
@@ -91,7 +111,9 @@ export function CheckTab() {
   };
 
   // ---- message composer -----------------------------------------------------
-  const [msgLang, setMsgLang] = useState<DisputeLocale>(locale === 'en' ? 'en' : 'fi');
+  // Follows the app language until the user picks a message language.
+  const [msgLangPick, setMsgLang] = useState<DisputeLocale | null>(null);
+  const msgLang: DisputeLocale = msgLangPick ?? (locale === 'en' ? 'en' : 'fi');
   const [edited, setEdited] = useState<string | null>(null);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   useEffect(() => {
@@ -107,6 +129,8 @@ export function CheckTab() {
   const empGross = employerGross(rows);
   const grossDiff = empGross !== null ? Math.round((empGross - payslip.grossPay) * 100) / 100 : null;
   const grossFlag = grossDiff !== null && Math.abs(grossDiff) > DEFAULT_TOLERANCE_EUR;
+  const netRow = rows.find((r) => r.kind === 'net');
+  const netDiff = netRow && netRow.calculated !== null && netRow.employer !== null ? netRow.difference : null;
 
   let generated = '';
   if (verification) {
@@ -115,7 +139,8 @@ export function CheckTab() {
     const labels: Record<string, string> = {};
     for (const r of rows) labels[r.key] = rowLabel(r, msgLabel);
     // Only rows the UI flags go into the message (see isFlaggedRow).
-    const flaggedOnly = { ...verification, rows: verification.rows.filter((r) => r.status === 'OK' || isFlaggedRow(r, employerLines)) };
+    const shownRows = verification.rows.filter((r) => r.status === 'OK' || isFlaggedRow(r, employerLines));
+    const flaggedOnly = { ...verification, rows: shownRows, totalDifference: computeTotalDifference(shownRows) };
     generated = generateDisputeMessage({ result: flaggedOnly, payslip, locale: msgLang, labels });
   }
   const msgText = edited ?? generated;
@@ -148,6 +173,11 @@ export function CheckTab() {
           <div className="mono pn-sumv pn-sumd">{grossDiff !== null ? diffText(grossDiff) : '—'}</div>
         </div>
       </div>
+      {netDiff !== null && (
+        <p className={Math.abs(netDiff) > DEFAULT_TOLERANCE_EUR ? 'pn-hint pn-sum-flag' : 'pn-hint'}>
+          {t('ui.panel.netDiff')}: <b className="mono">{diffText(netDiff)}</b>
+        </p>
+      )}
       <p className="pn-hint">{t('ui.panel.chkHint', { tol: fmtMoney(DEFAULT_TOLERANCE_EUR, locale) })}</p>
 
       <div className="pn-chk-scroll">
@@ -184,7 +214,7 @@ export function CheckTab() {
                     )}
                   </td>
                   <td className="r mono">
-                    {r.calculated !== null ? fmtMoney(r.calculated, locale) : '—'}
+                    {r.calculated !== null ? fmtMoney(shown(r.key, r.calculated), locale) : '—'}
                   </td>
                   <td className="r">
                     <span className="pn-empcell">

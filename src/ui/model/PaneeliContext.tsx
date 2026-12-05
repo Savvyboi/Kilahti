@@ -27,7 +27,7 @@ export interface PaneeliData {
   /** Calendar grid for the shown month (weeks of 7 YYYY-MM-DD dates). */
   weeks: string[][];
   weekTotals: WeekTotal[];
-  /** Entries in the grid range ∪ period range. */
+  /** Entries in the grid range ∪ period range, plus the day before. */
   entries: CalendarEntry[];
   days: Map<string, DayResult>;
   payPeriodRecord: PayPeriod | undefined;
@@ -98,8 +98,11 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
     [loadStart, rangeEnd],
     EMPTY,
   );
-  const entries = useMemo(() => loaded.filter((e) => e.date >= rangeStart), [loaded, rangeStart]);
-  const payPeriodRecord = useLiveQuery(
+  // One extra day before the grid, so a night shift spilling into the first grid
+  // day still shows as an overnight ghost there.
+  const spillStart = addDays(rangeStart, -1);
+  const entries = useMemo(() => loaded.filter((e) => e.date >= spillStart), [loaded, spillStart]);
+  const liveRecord = useLiveQuery(
     async () =>
       profile
         ? (await getDb().payPeriods.where('profileId').equals(profile.id).toArray()).find(
@@ -109,11 +112,15 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
     [profile?.id, period.start, period.end],
     undefined as PayPeriod | undefined,
   );
+  // The live query keeps its previous value until the new one arrives: never pair
+  // one period with another period's employer payslip.
+  const payPeriodRecord =
+    liveRecord && liveRecord.start === period.start && liveRecord.end === period.end ? liveRecord : undefined;
 
   const tes = profile ? getTes(profile.tesId) : undefined;
   const days = useMemo(
-    () => computeDays(profile, tes, entries, { start: rangeStart, end: rangeEnd }),
-    [profile, tes, entries, rangeStart, rangeEnd],
+    () => computeDays(profile, tes, entries, { start: spillStart, end: rangeEnd }),
+    [profile, tes, entries, spillStart, rangeEnd],
   );
   const weekTotals = useMemo(() => computeWeekTotals(weeks, days, isoWeekNumber), [weeks, days]);
   const periodEntries = useMemo(
@@ -121,9 +128,10 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
     [loaded, contextStart, period.end],
   );
   const employerLines = payPeriodRecord?.employerPayslip;
+  const incomeBefore = payPeriodRecord?.incomeEarnedBeforePeriod ?? 0;
   const result = useMemo(
-    () => computePeriod(profile, tes, periodEntries, period, employerLines ?? [], days, 0, jaksoAnchor),
-    [profile, tes, periodEntries, period, employerLines, days, jaksoAnchor],
+    () => computePeriod(profile, tes, periodEntries, period, employerLines ?? [], days, incomeBefore, jaksoAnchor),
+    [profile, tes, periodEntries, period, employerLines, days, incomeBefore, jaksoAnchor],
   );
 
   const value: PaneeliData = {

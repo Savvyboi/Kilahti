@@ -99,3 +99,21 @@ export async function saveEmployerLines(
   const existing = (await listPayPeriods(profileId, db)).find((p) => p.start === period.start && p.end === period.end);
   await savePayPeriod({ ...(existing ?? {}), profileId, start: period.start, end: period.end, employerPayslip: lines }, db);
 }
+
+/**
+ * Save the income earned earlier this year for a period (null clears it). Used with
+ * the tax card's annual income limit.
+ */
+export async function saveIncomeBeforePeriod(
+  profileId: string,
+  period: DateRange,
+  amount: number | null,
+  db: KilahtiDB = getDb(),
+): Promise<void> {
+  const existing = (await listPayPeriods(profileId, db)).find((p) => p.start === period.start && p.end === period.end);
+  const { incomeEarnedBeforePeriod: _old, ...rest } = existing ?? {};
+  await savePayPeriod(
+    { ...rest, profileId, start: period.start, end: period.end, ...(amount !== null ? { incomeEarnedBeforePeriod: amount } : {}) },
+    db,
+  );
+}

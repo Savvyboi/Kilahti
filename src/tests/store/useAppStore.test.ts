@@ -30,9 +30,6 @@ describe('date helpers', () => {
       activeProfileId: null,
       selectedMonth: '2026-03',
       selectedDate: null,
-      activeTab: 'calendar',
-      isEntryModalOpen: false,
-      editingEntryId: null,
       panelTab: 'day',
       isProfileSheetOpen: false,
     });
@@ -69,25 +66,12 @@ describe('app store', () => {
     s().setSelectedDate(null);
     expect(s().selectedDate).toBeNull();
 
-    s().setActiveTab('verify');
-    expect(s().activeTab).toBe('verify');
-    s().setActiveTab('nope' as never);
-    expect(s().activeTab).toBe('verify');
-  });
-
-  it('opens and closes the entry modal', () => {
-    const store = createAppStore();
-    store.getState().openEntryModal({ date: '2026-07-04', entryId: 'e1' });
-    expect(store.getState()).toMatchObject({
-      isEntryModalOpen: true,
-      editingEntryId: 'e1',
-      selectedDate: '2026-07-04',
-      selectedMonth: '2026-07',
-    });
-    store.getState().closeEntryModal();
-    expect(store.getState()).toMatchObject({ isEntryModalOpen: false, editingEntryId: null });
-    store.getState().openEntryModal();
-    expect(store.getState()).toMatchObject({ isEntryModalOpen: true, editingEntryId: null, selectedDate: '2026-07-04' });
+    s().setPanelTab('check');
+    expect(s().panelTab).toBe('check');
+    s().setPanelTab('nope' as never);
+    expect(s().panelTab).toBe('check');
+    s().setSelectedDate('2026-02-31');
+    expect(s().selectedDate).toBeNull();
   });
 
   it('goToToday and resetSession', () => {
@@ -99,36 +83,36 @@ describe('app store', () => {
     expect(store.getState().selectedDate).toBe(today);
     expect(store.getState().selectedMonth).toBe(today.slice(0, 7));
 
-    store.getState().setActiveTab('profile');
-    store.getState().openEntryModal();
+    store.getState().setPanelTab('period');
     store.getState().resetSession();
-    expect(store.getState()).toMatchObject({ locale: 'en', activeTab: 'calendar', isEntryModalOpen: false, selectedDate: null });
+    expect(store.getState()).toMatchObject({ locale: 'en', panelTab: 'day', selectedDate: null });
   });
 
-  it('persists only locale and activeTab', () => {
+  it('persists only locale and panelTab', () => {
     const storage = createMemoryStorage();
     const store = createAppStore(storage);
     store.getState().setLocale('en');
-    store.getState().setActiveTab('payslip');
+    store.getState().setPanelTab('period');
     store.getState().setActiveProfileId('p1');
-    store.getState().openEntryModal({ date: '2026-01-02' });
+    store.getState().setSelectedDate('2026-01-02');
 
     const raw = storage.getItem(APP_STORE_PERSIST_KEY) as string;
-    expect(JSON.parse(raw).state).toEqual({ locale: 'en', activeTab: 'payslip' });
+    expect(JSON.parse(raw).state).toEqual({ locale: 'en', panelTab: 'period' });
   });
 
   it('rehydrates persisted values and ignores invalid ones', () => {
     const storage = createMemoryStorage();
-    storage.setItem(APP_STORE_PERSIST_KEY, JSON.stringify({ state: { locale: 'en', activeTab: 'verify' }, version: 1 }));
+    storage.setItem(APP_STORE_PERSIST_KEY, JSON.stringify({ state: { locale: 'en', panelTab: 'check' }, version: 1 }));
     const store = createAppStore(storage);
     expect(store.getState().locale).toBe('en');
-    expect(store.getState().activeTab).toBe('verify');
+    expect(store.getState().panelTab).toBe('check');
     expect(store.getState().activeProfileId).toBeNull();
 
     const bad = createMemoryStorage();
-    bad.setItem(APP_STORE_PERSIST_KEY, JSON.stringify({ state: { locale: 'xx', activeTab: 1, isEntryModalOpen: true }, version: 1 }));
+    bad.setItem(APP_STORE_PERSIST_KEY, JSON.stringify({ state: { locale: 'xx', panelTab: 1, activeTab: 'verify' }, version: 1 }));
     const store2 = createAppStore(bad);
-    expect(store2.getState()).toMatchObject({ locale: 'fi', activeTab: 'calendar', isEntryModalOpen: false });
+    expect(store2.getState()).toMatchObject({ locale: 'fi', panelTab: 'day' });
+    expect('activeTab' in store2.getState()).toBe(false);
   });
 
   it('works without browser storage (node)', () => {
@@ -136,7 +120,7 @@ describe('app store', () => {
     storage.setItem('k', 'v');
     expect(storage.getItem('k')).toBe('v');
     expect(typeof useAppStore.getState().setLocale).toBe('function');
-    useAppStore.getState().setActiveTab('profile');
-    expect(useAppStore.getState().activeTab).toBe('profile');
+    useAppStore.getState().setPanelTab('period');
+    expect(useAppStore.getState().panelTab).toBe('period');
   });
 });

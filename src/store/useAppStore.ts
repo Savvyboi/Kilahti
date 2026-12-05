@@ -2,18 +2,17 @@
  * UI / session state (Zustand). NOT the source of truth for persisted data —
  * profiles, entries etc. live in IndexedDB (see ../db/database.ts).
  *
- * Only `locale` and `activeTab` are persisted (localStorage). In non-browser
+ * Only `locale` and `panelTab` are persisted (localStorage). In non-browser
  * environments (SSR, Node tests) an in-memory storage is used instead.
  */
 import { create } from 'zustand';
+import { isValidIsoDate } from '../engine/isoDate';
 import { createStore } from 'zustand/vanilla';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 
 export type UiLocale = 'fi' | 'en';
-export type AppTab = 'calendar' | 'payslip' | 'verify' | 'profile';
 
 export const UI_LOCALES: readonly UiLocale[] = ['fi', 'en'];
-export const APP_TABS: readonly AppTab[] = ['calendar', 'payslip', 'verify', 'profile'];
 /** Tabs of the Paneeli data panel: Päivä / Jakso / Tarkistus. */
 export type PanelTab = 'day' | 'period' | 'check';
 export const PANEL_TABS: readonly PanelTab[] = ['day', 'period', 'check'];
@@ -27,10 +26,6 @@ export interface AppStateData {
   selectedMonth: string;
   /** 'YYYY-MM-DD' or null when no day is selected. */
   selectedDate: string | null;
-  activeTab: AppTab;
-  isEntryModalOpen: boolean;
-  /** Entry being edited in the modal; null means "create new". */
-  editingEntryId: string | null;
   /** Active tab of the data panel. */
   panelTab: PanelTab;
   /** Profile / TES side sheet. */
@@ -46,10 +41,6 @@ export interface AppActions {
   goToToday: () => void;
   /** Select a day; also moves `selectedMonth` to that day's month. */
   setSelectedDate: (date: string | null) => void;
-  setActiveTab: (tab: AppTab) => void;
-  /** Open the entry modal, optionally for a date and/or an existing entry. */
-  openEntryModal: (opts?: { date?: string; entryId?: string }) => void;
-  closeEntryModal: () => void;
   setPanelTab: (tab: PanelTab) => void;
   openProfileSheet: () => void;
   closeProfileSheet: () => void;
@@ -58,21 +49,20 @@ export interface AppActions {
 }
 
 export type AppState = AppStateData & AppActions;
-export type PersistedAppState = Pick<AppStateData, 'locale' | 'activeTab'>;
+export type PersistedAppState = Pick<AppStateData, 'locale' | 'panelTab'>;
 
 // ---------------------------------------------------------------------------
 // Date helpers (Europe/Helsinki)
 // ---------------------------------------------------------------------------
 
 const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
-const DATE_RE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 
 export function isValidMonth(month: string): boolean {
   return MONTH_RE.test(month);
 }
 
 export function isValidDate(date: string): boolean {
-  return DATE_RE.test(date);
+  return isValidIsoDate(date);
 }
 
 /** Today's date in Europe/Helsinki as YYYY-MM-DD. */
@@ -139,9 +129,6 @@ export function getInitialAppState(now: Date = new Date()): AppStateData {
     activeProfileId: null,
     selectedMonth: today.slice(0, 7),
     selectedDate: null,
-    activeTab: 'calendar',
-    isEntryModalOpen: false,
-    editingEntryId: null,
     panelTab: 'day',
     isProfileSheetOpen: false,
   };
@@ -169,18 +156,6 @@ function buildStore(storage: StateStorage) {
         if (date === null) set({ selectedDate: null });
         else if (isValidDate(date)) set({ selectedDate: date, selectedMonth: date.slice(0, 7) });
       },
-      setActiveTab: (tab) => {
-        if (APP_TABS.includes(tab)) set({ activeTab: tab });
-      },
-      openEntryModal: (opts = {}) => {
-        const date = opts.date !== undefined && isValidDate(opts.date) ? opts.date : undefined;
-        set({
-          isEntryModalOpen: true,
-          editingEntryId: opts.entryId ?? null,
-          ...(date ? { selectedDate: date, selectedMonth: date.slice(0, 7) } : {}),
-        });
-      },
-      closeEntryModal: () => set({ isEntryModalOpen: false, editingEntryId: null }),
       setPanelTab: (tab) => {
         if (PANEL_TABS.includes(tab)) set({ panelTab: tab });
       },
@@ -195,13 +170,13 @@ function buildStore(storage: StateStorage) {
       name: APP_STORE_PERSIST_KEY,
       version: 1,
       storage: createJSONStorage(() => storage),
-      partialize: (state) => ({ locale: state.locale, activeTab: state.activeTab }),
+      partialize: (state) => ({ locale: state.locale, panelTab: state.panelTab }),
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<PersistedAppState>;
         return {
           ...current,
           ...(p.locale && UI_LOCALES.includes(p.locale) ? { locale: p.locale } : {}),
-          ...(p.activeTab && APP_TABS.includes(p.activeTab) ? { activeTab: p.activeTab } : {}),
+          ...(p.panelTab && PANEL_TABS.includes(p.panelTab) ? { panelTab: p.panelTab } : {}),
         };
       },
     },

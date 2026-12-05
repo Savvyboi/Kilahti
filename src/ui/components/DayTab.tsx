@@ -8,7 +8,7 @@ import type { CalendarEntry, CalendarEntryType } from '../../engine/types';
 import type { ShiftTemplate } from '../../db/database';
 import { useAppStore } from '../../store/useAppStore';
 import { fmtDate, fmtDayMonth, fmtHours, fmtMoney, parseDecimal } from '../lib/format';
-import { addDays, isoToHhmm, isoWeekday, normalizeHhmm, shiftIsoRange } from '../lib/time';
+import { addDays, isoToHhmm, isoWeekday, minutesFromDayStart, normalizeHhmm, shiftIsoRange } from '../lib/time';
 import { saveDay, type DayDraft } from '../model/actions';
 import { usePaneeli } from '../model/PaneeliContext';
 import { DayTimeline } from './DayTimeline';
@@ -202,7 +202,7 @@ export function DayTab() {
 
   const prev = addDays(date, -1);
   const ghost = !primary
-    ? entries.find((e) => e.date === prev && e.type === 'WORK_SHIFT' && e.endIso && e.endIso.slice(0, 10) === date)
+    ? entries.find((e) => e.date === prev && e.type === 'WORK_SHIFT' && e.endIso && minutesFromDayStart(date, e.endIso) > 0)
     : undefined;
   const emptyText = ghost
     ? t('ui.panel.ghostEmpty', { time: isoToHhmm(ghost.endIso!), date: fmtDayMonth(prev, locale) })

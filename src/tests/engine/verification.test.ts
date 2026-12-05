@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  FALLBACK_LABELS,
   formatEur,
   formatPeriod,
   generateDisputeMessage,
@@ -176,7 +177,26 @@ describe('verifyPayslip', () => {
   it('empty employer payslip → everything missing', () => {
     const res = verifyPayslip(makePayslip(), []);
     expect(res.rows.filter((r) => r.status === 'MISSING_ON_PAYSLIP')).toHaveLength(7);
-    expect(res.totalDifference).toBe(0);
+    // Every earnings line is missing, so the employer is short by the whole gross.
+    expect(res.totalDifference).toBe(-1546.25);
+  });
+
+  it('totalDifference counts a line missing from the payslip and an employer-only line', () => {
+    const employer = [
+      { key: 'base', amount: 1290 },
+      { key: 'bonus.night', amount: 45 },
+      { key: 'sunday', amount: 104 },
+      { key: 'custom-1', amount: 10 },
+    ];
+    // evening (92.25) missing: -92.25 - 15 (other diffs as above) + 10 extra
+    expect(verifyPayslip(makePayslip(), employer).totalDifference).toBe(-97.25);
+  });
+
+  it('has fallback labels for every engine line key', () => {
+    for (const key of ['personalBonus', 'responsibilityBonus', 'unpaidLeave', 'bonus.saturdayEveningSundayRate']) {
+      expect(FALLBACK_LABELS.fi[key]).toBeTruthy();
+      expect(FALLBACK_LABELS.en[key]).toBeTruthy();
+    }
   });
 });
 

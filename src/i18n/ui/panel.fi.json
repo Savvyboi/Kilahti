@@ -66,7 +66,7 @@
   "calc": "Kilahti",
   "emp": "Työnantaja",
   "diff": "Ero",
-  "chkHint": "Kirjoita työnantajan palkkalaskelman summat Työnantaja-sarakkeeseen. Yli ±{{tol}} €:n erot merkitään.",
+  "chkHint": "Kirjoita työnantajan palkkalaskelman summat Työnantaja-sarakkeeseen; vähennykset voi kirjoittaa miinusmerkin kanssa tai ilman. Yli ±{{tol}} €:n erot merkitään.",
   "empAria": "Työnantajan summa: {{label}}",
   "invalidAmount": "Anna summa euroina",
   "customTitle": "Rivi, jota Kilahti ei laskenut",
@@ -82,5 +82,8 @@
   "resetMsg": "Palauta luotu viesti",
   "copy": "Kopioi viesti",
   "copied": "Kopioitu",
-  "copyFailed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se itse."
+  "copyFailed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se itse.",
+  "netDiff": "Nettopalkan ero",
+  "incomeBefore": "Ansaittu aiemmin tänä vuonna (€)",
+  "incomeBeforeHint": "Tämän kalenterivuoden aiempien palkkojen brutto. Verokortin lisäprosentti tulee käyttöön, kun tuloraja ylittyy."
 }
