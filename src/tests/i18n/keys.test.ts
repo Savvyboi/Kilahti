@@ -68,7 +68,7 @@ describe('translation resources', () => {
         'independenceDay',
         'christmasEve',
         'christmasDay',
-        'stPhilipsDay',
+        'stStephensDay',
         'newYearsEve',
       ].map((h) => `holiday.${h}`),
       ...['OK', 'UNDERPAID', 'OVERPAID', 'MISSING_ON_PAYSLIP', 'NOT_CALCULATED'].map((s) => `verify.status.${s}`),

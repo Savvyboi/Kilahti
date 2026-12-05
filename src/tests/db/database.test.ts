@@ -255,3 +255,20 @@ describe('default instance', () => {
     expect(ids.size).toBe(50);
   });
 });
+
+describe('entry notes (UI actions)', () => {
+  it('sets, keeps and clears notes on one entry', async () => {
+    const { saveEntryNotes, removeEntry } = await import('../../ui/model/actions');
+    const e = shift('n1', '2026-03-02');
+    await upsertEntry(e, db);
+    await saveEntryNotes(e, '  covered for Anna ', db);
+    expect((await getEntry('n1', db))?.notes).toBe('covered for Anna');
+    const withNotes = (await getEntry('n1', db))!;
+    await saveEntryNotes(withNotes, '', db);
+    const cleared = await getEntry('n1', db);
+    expect(cleared?.notes).toBeUndefined();
+    expect(cleared?.startIso).toBe(e.startIso);
+    await removeEntry('n1', db);
+    expect(await getEntry('n1', db)).toBeUndefined();
+  });
+});

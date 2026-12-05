@@ -9,6 +9,18 @@
   "diffCount": "{{count}} eroa",
   "prevDay": "Edellinen päivä",
   "nextDay": "Seuraava päivä",
+  "prevPeriod": "Edellinen palkkajakso",
+  "nextPeriod": "Seuraava palkkajakso",
+  "notes": "Muistiinpanot",
+  "unpaidHourlyHint": "Tuntipalkalla palkaton vapaa vain merkitsee päivän: se ei muuta palkkaa, koska tekemättömiä tunteja ei muutenkaan makseta.",
+  "extraEntries": "Päivän muut merkinnät",
+  "extraEntriesHint": "Nämä tulivat tuonnista tai aiemmasta versiosta. Ne lasketaan palkkaan; poista tarpeettomat.",
+  "removeEntry": "Poista {{what}}",
+  "tplDefault": {
+    "default-morning": "Aamuvuoro",
+    "default-evening": "Iltavuoro",
+    "default-night": "Yövuoro"
+  },
   "type": "Merkinnän tyyppi",
   "templates": "Vuoropohjat",
   "start": "Alku",

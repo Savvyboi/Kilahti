@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Region, UserProfile } from '../../engine/types';
 import { useAppStore } from '../../store/useAppStore';
+import { fmtMoney } from '../lib/format';
 import { updateProfile } from '../model/actions';
 import { usePaneeli } from '../model/PaneeliContext';
 import { CommitInput, RegionControl, YearsStepper } from './ProfileFields';
@@ -26,6 +27,7 @@ export function ProfileStrip() {
   const locale = useAppStore((s) => s.locale);
   const openProfileSheet = useAppStore((s) => s.openProfileSheet);
   const [saveFailed, setSaveFailed] = useState(false);
+  const [taxRev, setTaxRev] = useState(0);
 
   if (!profile) return null;
 
@@ -78,14 +80,20 @@ export function ProfileStrip() {
           </label>
           <span className="profile-pct">
             <CommitInput
-              key={`tax-${taxText}`}
+              key={`tax-${taxText}-${taxRev}`}
               id="profile-strip-tax"
               initial={taxText}
               placeholder={t('ui.profile.none')}
               parse={parsePercentInput}
-              onCommit={(v) =>
-                save({ taxCard: v === null ? undefined : { ...(profile.taxCard ?? {}), baseRate: v } })
-              }
+              onCommit={(v) => {
+                // The additional rate and income limit are edited in the profile sheet; clearing
+                // the base rate here must not silently throw them away, so the box is restored.
+                if (v === null && (profile.taxCard?.additionalRate !== undefined || profile.taxCard?.annualIncomeLimit !== undefined)) {
+                  setTaxRev((n) => n + 1);
+                  return;
+                }
+                save({ taxCard: v === null ? undefined : { ...(profile.taxCard ?? {}), baseRate: v } });
+              }}
             />
             <span aria-hidden="true">%</span>
           </span>
@@ -99,7 +107,9 @@ export function ProfileStrip() {
               key={`union-${unionText}`}
               id="profile-strip-union"
               initial={unionText}
-              placeholder={profile.unionFeeFixedEur !== undefined ? (unionSummary(profile, locale) ?? undefined) : t('ui.profile.none')}
+              placeholder={
+                profile.unionFeeFixedEur !== undefined ? fmtMoney(profile.unionFeeFixedEur, locale) : t('ui.profile.none')
+              }
               parse={parsePercentInput}
               onCommit={(v) =>
                 save(
@@ -109,7 +119,7 @@ export function ProfileStrip() {
                 )
               }
             />
-            <span aria-hidden="true">%</span>
+            <span aria-hidden="true">{profile.unionFeeFixedEur !== undefined && unionText === '' ? '€' : '%'}</span>
           </span>
         </div>
         <div className="sitem">

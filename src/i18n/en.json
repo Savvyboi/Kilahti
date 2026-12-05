@@ -3,6 +3,7 @@
     "name": "Kilahti",
     "tagline": "Check your shift-work pay – privately, on your own device",
     "disclaimer": "Calculations are estimates for personal verification only and are not legally binding payroll advice. Check anything unclear with your employer, shop steward or union.",
+    "skipToContent": "Skip to content",
     "disclaimerShort": "Estimate – not legally binding.",
     "privacy": "All data is stored only in this browser. Nothing is sent to a server."
   },
@@ -112,7 +113,7 @@
     "independenceDay": "Independence Day",
     "christmasEve": "Christmas Eve",
     "christmasDay": "Christmas Day",
-    "stPhilipsDay": "St. Stephen's Day",
+    "stStephensDay": "St. Stephen's Day",
     "newYearsEve": "New Year's Eve"
   },
   "verify": {

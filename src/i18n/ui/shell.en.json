@@ -1,4 +1,5 @@
 {
+  "close": "Close",
   "tagline": "shift-work pay calculator and payslip checker",
   "local": "Your data stays on this device",
   "localLong": "Shifts and profile are kept in this browser only. Nothing is sent to a server. Keep a backup as a JSON file.",

@@ -25,6 +25,8 @@
     "Y": "Night",
     "S": "Sick",
     "V": "Holiday",
+    "P": "Paid absence",
+    "0": "Unpaid",
     "flag": "Payslip difference"
   }
 }

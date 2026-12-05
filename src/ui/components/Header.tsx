@@ -55,8 +55,13 @@ function errorDetail(err: unknown): string | undefined {
   return err instanceof Error ? err.message : undefined;
 }
 
-function BackupPopover({ id }: { id: string }) {
+function BackupPopover({ id, onClose }: { id: string; onClose: () => void }) {
   const { t } = useTranslation();
+  const boxRef = useRef<HTMLDivElement>(null);
+  // Move focus into the dialog when it opens, so keyboard users land on its first action.
+  useEffect(() => {
+    boxRef.current?.querySelector<HTMLElement>('button:not([disabled])')?.focus();
+  }, []);
   const locale = useAppStore((s) => s.locale);
   const setActiveProfileId = useAppStore((s) => s.setActiveProfileId);
   const [status, setStatus] = useState<BackupStatus>({ kind: 'idle' });
@@ -108,8 +113,15 @@ function BackupPopover({ id }: { id: string }) {
   };
 
   return (
-    <div id={id} className="pop hdr-pop" role="dialog" aria-label={t('ui.shell.backupDialog')}>
-      <b className="hdr-pop-title">{t('ui.shell.local')}</b>
+    <div id={id} ref={boxRef} className="pop hdr-pop" role="dialog" aria-label={t('ui.shell.backupDialog')}>
+      <div className="hdr-pop-head">
+        <b className="hdr-pop-title">{t('ui.shell.local')}</b>
+        <button type="button" className="ibtn hdr-pop-close" aria-label={t('ui.shell.close')} onClick={onClose}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
       <span>{t('ui.shell.localLong')}</span>
       {status.kind === 'confirm' ? (
         <div className="hdr-confirm" role="alertdialog" aria-label={t('ui.shell.importJson')}>
@@ -175,6 +187,16 @@ export function Header() {
   const { period } = usePaneeli();
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const toggle = (ev: { currentTarget: HTMLElement }) => {
+    triggerRef.current = ev.currentTarget;
+    setOpen((o) => !o);
+  };
+  // Close and give focus back to the button that opened the dialog.
+  const closeAndRestore = () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
   const popId = useId();
 
   useEffect(() => {
@@ -187,7 +209,10 @@ export function Header() {
       if (wrapRef.current && !wrapRef.current.contains(ev.target as Node)) setOpen(false);
     };
     const onKey = (ev: KeyboardEvent) => {
-      if (ev.key === 'Escape') setOpen(false);
+      if (ev.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
     };
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey);
@@ -222,7 +247,7 @@ export function Header() {
           className="btn btn-quiet hdr-backup-wide"
           aria-expanded={open}
           aria-controls={open ? popId : undefined}
-          onClick={() => setOpen((o) => !o)}
+          onClick={toggle}
         >
           <DownloadIcon />
           {t('ui.shell.backup')}
@@ -233,7 +258,7 @@ export function Header() {
           aria-label={t('ui.shell.backup')}
           aria-expanded={open}
           aria-controls={open ? popId : undefined}
-          onClick={() => setOpen((o) => !o)}
+          onClick={toggle}
         >
           <LockIcon size={18} />
         </button>
@@ -245,7 +270,7 @@ export function Header() {
             EN
           </button>
         </div>
-        {open && <BackupPopover id={popId} />}
+        {open && <BackupPopover id={popId} onClose={closeAndRestore} />}
       </div>
     </header>
   );

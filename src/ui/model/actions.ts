@@ -89,6 +89,19 @@ export async function saveDay(
   return upsertEntry({ ...base, ...(draft.hours !== null ? { paidHoursOverride: draft.hours } : {}) }, db);
 }
 
+/** Set or clear the notes on one entry. */
+export async function saveEntryNotes(entry: CalendarEntry, notes: string, db: KilahtiDB = getDb()): Promise<void> {
+  const trimmed = notes.trim();
+  if ((entry.notes ?? '') === trimmed) return;
+  const { notes: _old, ...rest } = entry;
+  await upsertEntry(trimmed ? { ...rest, notes: trimmed } : rest, db);
+}
+
+/** Delete one entry (used for a day's additional entries). */
+export async function removeEntry(id: string, db: KilahtiDB = getDb()): Promise<void> {
+  await deleteEntry(id, db);
+}
+
 /** Save the employer's payslip lines for a period (creates the period record if needed). */
 export async function saveEmployerLines(
   profileId: string,

@@ -19,9 +19,9 @@ import { isFlaggedRow } from '../model/compute';
 import { usePaneeli } from '../model/PaneeliContext';
 import { makeLabelFn } from './PanelLabels';
 import { checkRows, employerAmounts, employerGross, nextCustomKey, upsertEmployerLine, type CheckRow } from './PanelModel';
+import { PeriodNav } from './PeriodNav';
 
 const EMPTY_LINES: EmployerPayslipLine[] = [];
-const DISCREPANCY = '#7A3304';
 
 /**
  * Keyed by the pay period, so drafts, errors and an edited message never carry
@@ -29,7 +29,12 @@ const DISCREPANCY = '#7A3304';
  */
 export function CheckTab() {
   const { period } = usePaneeli();
-  return <CheckTabBody key={`${period.start}:${period.end}`} />;
+  return (
+    <div className="pn-stack">
+      <PeriodNav />
+      <CheckTabBody key={`${period.start}:${period.end}`} />
+    </div>
+  );
 }
 
 /** Deductions read as negative numbers, as on a payslip; they are stored positive. */
@@ -247,10 +252,7 @@ function CheckTabBody() {
                       )}
                     </span>
                   </td>
-                  <td
-                    className="r mono"
-                    style={r.flagged ? { color: DISCREPANCY, fontWeight: 700 } : { color: '#3A352E' }}
-                  >
+                  <td className={r.flagged ? 'r mono pn-diff pn-diff-flag' : 'r mono pn-diff'}>
                     {r.difference !== null && r.employer !== null ? diffText(r.difference) : '—'}
                   </td>
                 </tr>

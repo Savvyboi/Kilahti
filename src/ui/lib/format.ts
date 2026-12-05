@@ -71,5 +71,5 @@ export function fmtRange(start: string, end: string, locale: UiLocale): string {
 
 /** Same as fmtRange without the year: "16.–29.11." / "16–29 Nov". */
 export function fmtRangeShort(start: string, end: string, locale: UiLocale): string {
-  return fmtRange(start, end, locale).replace(/\s?\d{4}$/, '').replace(/\.\d{4}–/, '.–');
+  return fmtRange(start, end, locale).replace(/\s?\d{4}$/, '').replace(/\.\d{4}–/, '.–').replace(/,?\s+\d{4}(\s*–)/, '$1');
 }

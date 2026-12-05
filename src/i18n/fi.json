@@ -3,6 +3,7 @@
     "name": "Kilahti",
     "tagline": "Tarkista vuorotyöpalkkasi – yksityisesti omalla laitteellasi",
     "disclaimer": "Laskelmat ovat suuntaa antavia arvioita henkilökohtaista tarkistusta varten, eivätkä ne ole oikeudellisesti sitovaa palkanlaskentaa tai neuvontaa. Tarkista epäselvät kohdat työnantajaltasi, luottamusmieheltä tai liitostasi.",
+    "skipToContent": "Siirry sisältöön",
     "disclaimerShort": "Arvio – ei oikeudellisesti sitova.",
     "privacy": "Kaikki tiedot tallentuvat vain tähän selaimeen. Mitään ei lähetetä palvelimelle."
   },
@@ -112,7 +113,7 @@
     "independenceDay": "Itsenäisyyspäivä",
     "christmasEve": "Jouluaatto",
     "christmasDay": "Joulupäivä",
-    "stPhilipsDay": "Tapaninpäivä",
+    "stStephensDay": "Tapaninpäivä",
     "newYearsEve": "Uudenvuodenaatto"
   },
   "verify": {

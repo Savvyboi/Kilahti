@@ -10,6 +10,8 @@ const ITEMS = [
   { cls: 'pill p-work', letter: 'Y' },
   { cls: 'pill p-sick', letter: 'S' },
   { cls: 'pill p-hol', letter: 'V' },
+  { cls: 'pill p-paid', letter: 'P' },
+  { cls: 'pill p-unpaid', letter: '0' },
 ] as const;
 
 /** Legend under the calendar: shift letters, absences and the difference flag. */
