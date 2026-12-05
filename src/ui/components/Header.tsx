@@ -93,7 +93,9 @@ function BackupPopover({ id }: { id: string }) {
       setActiveProfileId(profileId);
       setStatus({
         kind: 'ok',
-        text: t('ui.shell.importDone', { profiles: res.counts.profiles, entries: res.counts.entries }),
+        text:
+          t('ui.shell.importDone', { profiles: res.counts.profiles, entries: res.counts.entries }) +
+          (res.counts.profiles === 0 ? ` ${t('ui.shell.importNoProfiles')}` : ''),
       });
     } catch (err) {
       setStatus({ kind: 'error', text: t('ui.shell.importError'), detail: errorDetail(err) });

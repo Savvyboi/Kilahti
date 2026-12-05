@@ -18,5 +18,6 @@
   "language": "Kieli / Language",
   "periodShort": "Palkkajakso",
   "oss": "avoin lähdekoodi · TES-tiedot JSON",
-  "disclaimerShort": "arvioita, ei oikeudellisesti sitova"
+  "disclaimerShort": "arvioita, ei oikeudellisesti sitova",
+  "importNoProfiles": "Varmuuskopiossa ei ollut profiilia, joten uusi oletusprofiili luotiin."
 }

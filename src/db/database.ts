@@ -29,6 +29,11 @@ export interface PayPeriod {
   label?: string;
   /** Lines the user copied from the employer's payslip, for verification. */
   employerPayslip?: EmployerPayslipLine[];
+  /**
+   * Income earned earlier in the same calendar year (EUR), entered by the user, so
+   * the tax card's annual income limit can switch to the additional rate.
+   */
+  incomeEarnedBeforePeriod?: number;
   /** ISO 8601 timestamp. */
   createdAt: string;
 }

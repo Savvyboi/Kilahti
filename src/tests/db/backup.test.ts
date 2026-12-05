@@ -217,3 +217,53 @@ describe('importBackup', () => {
     expect('foo' in parsed.profiles[0]).toBe(false);
   });
 });
+
+describe('parseBackup: stricter validation (audit P1-10)', () => {
+  const makeBackup = (overrides: Partial<BackupFile> = {}): BackupFile => ({
+    app: 'kilahti',
+    schemaVersion: 1,
+    exportedAt: '2026-04-01T10:00:00.000Z',
+    profiles: [profile],
+    entries: [],
+    payPeriods: [],
+    shiftTemplates: [],
+    settings: {},
+    ...overrides,
+  });
+  const issuesOf = (over: Partial<BackupFile>): string[] => {
+    try {
+      parseBackup(makeBackup(over));
+      return [];
+    } catch (e) {
+      return (e as BackupValidationError).issues;
+    }
+  };
+
+  it('rejects a non-positive rate override and negative personal bonuses', () => {
+    const issues = issuesOf({ profiles: [{ ...profile, manualBaseRateOverride: -5, personalBonusEur: -1, responsibilityBonusEur: -2 }] });
+    expect(issues.some((i) => i.startsWith('profiles[0].manualBaseRateOverride:'))).toBe(true);
+    expect(issues.some((i) => i.startsWith('profiles[0].personalBonusEur:'))).toBe(true);
+    expect(issues.some((i) => i.startsWith('profiles[0].responsibilityBonusEur:'))).toBe(true);
+  });
+
+  it('rejects impossible calendar dates', () => {
+    const issues = issuesOf({ entries: [{ id: 'e9', date: '2026-02-31', type: 'SICK_LEAVE' }] });
+    expect(issues.some((i) => i.startsWith('entries[0].date:'))).toBe(true);
+  });
+
+  it('rejects a pay period that ends before it starts', () => {
+    const issues = issuesOf({
+      payPeriods: [{ id: 'pp9', profileId: 'p1', start: '2026-03-31', end: '2026-03-01', createdAt: '2026-01-01T00:00:00Z' }],
+    });
+    expect(issues.some((i) => i.startsWith('payPeriods[0].end:'))).toBe(true);
+  });
+
+  it('keeps the income earned earlier this year on a pay period', () => {
+    const parsed = parseBackup(
+      makeBackup({
+        payPeriods: [{ id: 'pp9', profileId: 'p1', start: '2026-03-01', end: '2026-03-31', incomeEarnedBeforePeriod: 5000, createdAt: '2026-01-01T00:00:00Z' }],
+      }),
+    );
+    expect(parsed.payPeriods[0].incomeEarnedBeforePeriod).toBe(5000);
+  });
+});

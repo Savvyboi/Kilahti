@@ -10,20 +10,13 @@
  * in a single `superRefine` so that every issue carries a precise path.
  */
 import { z } from 'zod';
+import { isValidIsoDate } from '../isoDate';
 import type { TesSchema } from '../types';
 
 const REGIONS = ['PKS', 'MUU_SUOMI', 'KL_1', 'KL_2'] as const;
 
 /** 'HH:mm' between 00:00 and 24:00 inclusive. */
 const TIME_RE = /^(?:(?:[01]\d|2[0-3]):[0-5]\d|24:00)$/;
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-
-function isValidIsoDate(s: string): boolean {
-  if (!DATE_RE.test(s)) return false;
-  const [y, m, d] = s.split('-').map(Number);
-  const dt = new Date(Date.UTC(y, m - 1, d));
-  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
-}
 
 const IsoDateZ = z.string().refine(isValidIsoDate, { message: 'Expected a valid date YYYY-MM-DD' });
 const TimeZ = z.string().regex(TIME_RE, { message: "Expected time 'HH:mm' between 00:00 and 24:00" });

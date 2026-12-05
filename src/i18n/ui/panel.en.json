@@ -66,7 +66,7 @@
   "calc": "Kilahti",
   "emp": "Employer",
   "diff": "Diff.",
-  "chkHint": "Type the amounts from your employer payslip into the Employer column. Differences over ±{{tol}} € are flagged.",
+  "chkHint": "Type the amounts from your employer payslip into the Employer column; deductions may be typed with or without a minus sign. Differences over ±{{tol}} € are flagged.",
   "empAria": "Employer amount: {{label}}",
   "invalidAmount": "Enter an amount in euros",
   "customTitle": "Item Kilahti did not calculate",
@@ -82,5 +82,8 @@
   "resetMsg": "Restore generated message",
   "copy": "Copy message",
   "copied": "Copied",
-  "copyFailed": "Copying failed. Select the text and copy it yourself."
+  "copyFailed": "Copying failed. Select the text and copy it yourself.",
+  "netDiff": "Net pay difference",
+  "incomeBefore": "Earned earlier this year (€)",
+  "incomeBeforeHint": "Gross pay from earlier pay periods this calendar year. Your tax card's additional rate applies once the income limit is passed."
 }

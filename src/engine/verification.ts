@@ -164,7 +164,12 @@ export function isDiscrepancy(row: VerificationRow): boolean {
   return !(row.status === 'NOT_CALCULATED' && SYNTHETIC_KEYS.has(row.key));
 }
 
-function computeTotalDifference(rows: VerificationRow[]): number {
+/**
+ * Net difference employer − calculated: the net row when both sides have it, else
+ * the gross row, else the sum over earnings rows, including lines missing from
+ * the payslip (−calculated) and employer-only lines (+employer).
+ */
+export function computeTotalDifference(rows: VerificationRow[]): number {
   const bothSides = (key: string) =>
     rows.find((r) => r.key === key && r.calculated !== null && r.employer !== null);
   const net = bothSides('net');
@@ -173,7 +178,7 @@ function computeTotalDifference(rows: VerificationRow[]): number {
   if (gross) return gross.difference;
   const earnings = rows.filter(
     (r) =>
-      r.key !== 'net' && !isDeductionKey(r.key) && r.calculated !== null && r.employer !== null,
+      !SYNTHETIC_KEYS.has(r.key) && !isDeductionKey(r.key) && (r.calculated !== null || r.employer !== null),
   );
   return toEur(earnings.reduce<Dec>((acc, r) => acc.plus(r.difference), new D(0)));
 }
@@ -190,7 +195,13 @@ export const FALLBACK_LABELS: Record<DisputeLocale, Record<string, string>> = {
     'bonus.evening': 'Iltalisä',
     'bonus.night': 'Yölisä',
     'bonus.saturday': 'Lauantailisä',
+    'bonus.saturdayEveningSundayRate': 'Lauantai-ilta sunnuntaityön korvauksella',
+    'bonus.eveningSunday': 'Sunnuntain iltalisä',
+    'bonus.nightSunday': 'Sunnuntain yölisä',
     sunday: 'Sunnuntaikorvaus',
+    personalBonus: 'Henkilökohtainen lisä',
+    responsibilityBonus: 'Vastuulisä',
+    unpaidLeave: 'Palkaton poissaolo',
     'overtime.50': 'Ylityö 50 %',
     'overtime.100': 'Ylityö 100 %',
     sick: 'Sairausajan palkka',
@@ -209,7 +220,13 @@ export const FALLBACK_LABELS: Record<DisputeLocale, Record<string, string>> = {
     'bonus.evening': 'Evening bonus',
     'bonus.night': 'Night bonus',
     'bonus.saturday': 'Saturday bonus',
+    'bonus.saturdayEveningSundayRate': 'Saturday evening at Sunday rate',
+    'bonus.eveningSunday': 'Sunday evening bonus',
+    'bonus.nightSunday': 'Sunday night bonus',
     sunday: 'Sunday compensation',
+    personalBonus: 'Personal bonus',
+    responsibilityBonus: 'Responsibility bonus',
+    unpaidLeave: 'Unpaid leave',
     'overtime.50': 'Overtime 50%',
     'overtime.100': 'Overtime 100%',
     sick: 'Sick pay',

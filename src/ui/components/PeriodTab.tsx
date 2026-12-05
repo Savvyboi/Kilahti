@@ -1,9 +1,11 @@
 /**
  * Jakso tab: the whole pay period's payslip (lines, gross, deductions, net).
  */
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../store/useAppStore';
-import { fmtHours, fmtMoney, fmtRange, minutesToHours } from '../lib/format';
+import { fmtHours, fmtMoney, fmtRange, minutesToHours, parseDecimal } from '../lib/format';
+import { saveIncomeBeforePeriod } from '../model/actions';
 import { usePaneeli } from '../model/PaneeliContext';
 import { makeLabelFn } from './PanelLabels';
 import { deductionBasis, lineBasis } from './PanelModel';
@@ -12,7 +14,7 @@ export function PeriodTab() {
   const { t, i18n } = useTranslation();
   const locale = useAppStore((s) => s.locale);
   const setPanelTab = useAppStore((s) => s.setPanelTab);
-  const { period, result, tes } = usePaneeli();
+  const { period, result, tes, profile, payPeriodRecord } = usePaneeli();
   const label = makeLabelFn(t, i18n);
   const payslip = result.payslip;
   const units = { d: t('ui.panel.units.d'), month: t('ui.panel.units.month') };
@@ -100,6 +102,14 @@ export function PeriodTab() {
         </tbody>
       </table>
 
+      {profile?.taxCard?.annualIncomeLimit !== undefined && profile.taxCard.additionalRate !== undefined && (
+        <IncomeBeforeField
+          key={`${period.start}:${period.end}:${payPeriodRecord?.incomeEarnedBeforePeriod ?? ''}`}
+          initial={payPeriodRecord?.incomeEarnedBeforePeriod}
+          onSave={(v) => saveIncomeBeforePeriod(profile.id, period, v)}
+        />
+      )}
+
       {payslip.netPay !== undefined ? (
         <table className="ltab">
           <caption className="sr-only">{t('ui.panel.deductions')}</caption>
@@ -143,5 +153,47 @@ export function PeriodTab() {
         {t('ui.panel.compareBtn')}
       </button>
     </div>
+  );
+}
+
+/** "Earned earlier this year": feeds the tax card's annual income limit. */
+function IncomeBeforeField({ initial, onSave }: { initial: number | undefined; onSave: (v: number | null) => Promise<void> }) {
+  const { t } = useTranslation();
+  const locale = useAppStore((s) => s.locale);
+  const [text, setText] = useState(initial !== undefined ? fmtMoney(initial, locale).replace(/\s/g, '') : '');
+  const [error, setError] = useState(false);
+  const commit = () => {
+    const empty = text.trim() === '';
+    const v = empty ? null : parseDecimal(text);
+    if (!empty && (v === null || v < 0)) {
+      setError(true);
+      return;
+    }
+    setError(false);
+    if ((v ?? undefined) !== initial) onSave(v).catch(() => setError(true));
+  };
+  return (
+    <label className="fld pn-ytd">
+      {t('ui.panel.incomeBefore')}
+      <input
+        className="inp"
+        inputMode="decimal"
+        autoComplete="off"
+        value={text}
+        aria-invalid={error ? true : undefined}
+        aria-describedby="pn-ytd-hint"
+        onChange={(e) => setText(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commit();
+          }
+        }}
+      />
+      <span id="pn-ytd-hint" className="pn-hint">
+        {error ? t('ui.panel.invalidAmount') : t('ui.panel.incomeBeforeHint')}
+      </span>
+    </label>
   );
 }

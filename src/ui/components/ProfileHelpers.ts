@@ -3,6 +3,7 @@
  * conversion, the sheet's editable draft and its validation, and summary data
  * for the profile chip. No React.
  */
+import { isValidIsoDate } from '../../engine/isoDate';
 import { findJobTitle } from '../../engine/tes/registry';
 import { resolveBaseRate } from '../../engine/payTableResolver';
 import type {
@@ -26,7 +27,6 @@ export type FieldError = 'invalid' | 'range' | 'required';
 /** Result of parsing one text input: empty, a valid number, or an error. */
 export type ParsedField = { ok: true; value: number | null } | { ok: false; error: FieldError };
 
-const DATE_RE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 
 function round(n: number, decimals: number): number {
   const f = 10 ** decimals;
@@ -274,7 +274,7 @@ export function evaluateDraft(draft: ProfileDraft): DraftResult {
   let employmentStartDate: string | undefined;
   const sd = draft.employmentStartDate.trim();
   if (sd !== '') {
-    if (DATE_RE.test(sd)) employmentStartDate = sd;
+    if (isValidIsoDate(sd)) employmentStartDate = sd;
     else errors.employmentStartDate = 'invalid';
   }
 
@@ -282,7 +282,7 @@ export function evaluateDraft(draft: ProfileDraft): DraftResult {
   let jaksoStartDate: string | undefined;
   const jd = draft.jaksoStartDate.trim();
   if (draft.workingTimeModel !== 'GENERAL' && jd !== '') {
-    if (DATE_RE.test(jd)) jaksoStartDate = jd;
+    if (isValidIsoDate(jd)) jaksoStartDate = jd;
     else errors.jaksoStartDate = 'invalid';
   }
 
@@ -311,7 +311,7 @@ export function evaluateDraft(draft: ProfileDraft): DraftResult {
 
   let period: PayPeriodConfig | null;
   if (draft.periodKind === 'TWO_WEEKS') {
-    if (DATE_RE.test(draft.periodAnchor)) period = { kind: 'TWO_WEEKS', anchor: draft.periodAnchor };
+    if (isValidIsoDate(draft.periodAnchor)) period = { kind: 'TWO_WEEKS', anchor: draft.periodAnchor };
     else {
       errors.periodAnchor = draft.periodAnchor.trim() === '' ? 'required' : 'invalid';
       period = null;

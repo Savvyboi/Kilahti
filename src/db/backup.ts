@@ -3,6 +3,7 @@
  * Import is validated with Zod and applied atomically in one Dexie transaction.
  */
 import { z } from 'zod';
+import { isValidIsoDate } from '../engine/isoDate';
 import type { CalendarEntry, UserProfile } from '../engine/types';
 import type { KilahtiDB, PayPeriod, ShiftTemplate } from './database';
 
@@ -42,7 +43,7 @@ export class BackupValidationError extends Error {
 // Zod schemas
 // ---------------------------------------------------------------------------
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected date in YYYY-MM-DD format');
+const isoDate = z.string().refine(isValidIsoDate, 'Expected a real date in YYYY-MM-DD format');
 const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Expected time in HH:mm format');
 const money = z.number();
 const fraction = z.number().min(0).max(1);
@@ -62,9 +63,9 @@ export const userProfileSchema = z.object({
   experienceYears: nonNegative,
   region: z.enum(['PKS', 'MUU_SUOMI', 'KL_1', 'KL_2']),
   employmentType: z.enum(['HOURLY', 'MONTHLY']),
-  manualBaseRateOverride: money.optional(),
-  personalBonusEur: money.optional(),
-  responsibilityBonusEur: money.optional(),
+  manualBaseRateOverride: z.number().positive().optional(),
+  personalBonusEur: nonNegative.optional(),
+  responsibilityBonusEur: nonNegative.optional(),
   workingTimeModel: z.enum(['GENERAL', 'PERIOD_2W', 'PERIOD_3W']),
   ageGroup: z.enum(['UNDER_17', 'UNDER_18', '18_TO_64', '65_PLUS', 'OVER_TYEL_AGE']),
   employmentStartDate: isoDate.optional(),
@@ -99,8 +100,10 @@ export const payPeriodSchema = z.object({
   end: isoDate,
   label: z.string().optional(),
   employerPayslip: z.array(employerPayslipLineSchema).optional(),
+  incomeEarnedBeforePeriod: nonNegative.optional(),
   createdAt: z.string().min(1),
-}) satisfies z.ZodType<PayPeriod>;
+})
+  .refine((p) => p.start <= p.end, { message: 'Pay period start must be on or before its end', path: ['end'] }) satisfies z.ZodType<PayPeriod>;
 
 export const shiftTemplateSchema = z.object({
   id: z.string().min(1),

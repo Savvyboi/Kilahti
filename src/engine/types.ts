@@ -56,6 +56,10 @@ export type CalendarEntryType =
   | 'PAID_ABSENCE'
   | 'UNPAID_LEAVE';
 
+/**
+ * Calendar entries are not tied to a profile: Kilahti is single-profile (the UI has
+ * one active profile and no profile switcher), so every entry belongs to it.
+ */
 export interface CalendarEntry {
   id: string;
   date: string; // YYYY-MM-DD (Europe/Helsinki)
