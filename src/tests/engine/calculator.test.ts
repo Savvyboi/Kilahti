@@ -188,13 +188,13 @@ describe('calculatePayslip: HOURLY work shifts (Kaupan)', () => {
     expect(p.grossPay).toBe(121.04);
   });
 
-  it('unpaid break reduces bonus minutes proportionally', () => {
-    // Mon 14–22, 60 min break: net 420 of gross 480. Evening overlap 240 * 420/480 = 210 min.
-    // base 7 * 13.66 = 95.62; evening 3.5 * 4.18 = 14.63; total 110.25
+  it('unpaid break is taken outside the bonus window and keeps the full evening bonus', () => {
+    // Mon 14–22, 60 min break: net 420 min. The break fits in 14–18, so the evening bonus keeps 4 h.
+    // base 7 * 13.66 = 95.62; evening 4 * 4.18 = 16.72; total 112.34
     const p = calc([day('2026-11-02', '14:00', '22:00', { unpaidBreakMinutes: 60 })]);
     expect(line(p, 'base')!.amount).toBe(95.62);
-    expect(line(p, 'bonus.evening')).toMatchObject({ quantity: 3.5, amount: 14.63 });
-    expect(p.grossPay).toBe(110.25);
+    expect(line(p, 'bonus.evening')).toMatchObject({ quantity: 4, amount: 16.72 });
+    expect(p.grossPay).toBe(112.34);
   });
 
   it('weekday night shift Mon 22 -> Tue 06: evening + night', () => {

@@ -89,8 +89,9 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
   // shifts before the period start (up to a 3-week jakso), so load those too.
   const contextStart = addDays(period.start, -21);
   const loadStart = contextStart < rangeStart ? contextStart : rangeStart;
-  // Jaksot follow the two-week pay period anchor when there is one.
-  const jaksoAnchor = periodConfig.kind === 'TWO_WEEKS' ? periodConfig.anchor : DEFAULT_JAKSO_ANCHOR;
+  // Jaksot start on the profile's jakso start date, else follow the two-week pay period anchor.
+  const jaksoAnchor =
+    profile?.jaksoStartDate ?? (periodConfig.kind === 'TWO_WEEKS' ? periodConfig.anchor : DEFAULT_JAKSO_ANCHOR);
 
   const loaded = useLiveQuery(
     () => getDb().entries.where('date').between(loadStart, rangeEnd, true, true).toArray(),

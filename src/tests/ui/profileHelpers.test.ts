@@ -141,6 +141,17 @@ describe('draft', () => {
     expect(r.period).toBeNull();
   });
 
+  it('keeps a jakso start date only for jaksotyö and validates it', () => {
+    const p: UserProfile = { ...base(), workingTimeModel: 'PERIOD_3W', jaksoStartDate: '2026-11-02' };
+    const d = profileToDraft(p, period, 'fi');
+    expect(d.jaksoStartDate).toBe('2026-11-02');
+    expect(applyPatch(p, evaluateDraft(d).patch)).toEqual(p);
+    // switching to general working time drops it
+    const general = applyPatch(p, evaluateDraft({ ...d, workingTimeModel: 'GENERAL' }).patch);
+    expect('jaksoStartDate' in general).toBe(false);
+    expect(evaluateDraft({ ...d, jaksoStartDate: '2.11.2026' }).errors).toEqual({ jaksoStartDate: 'invalid' });
+  });
+
   it('requires an override when no rate can be resolved', () => {
     const d = { ...profileToDraft(base(), { kind: 'MONTH' }, 'fi'), jobTitleId: undefined };
     expect(previewDraft(base(), d, tes).errors.override).toBe('required');

@@ -184,10 +184,12 @@ function isEligible(rule: BonusRule, seg: ShiftSegment): boolean {
  * For each segment and rule, computes the minutes of the segment inside the
  * rule's local window and the resulting bonus amount.
  *
- * Break handling: the raw window overlap is scaled by netMinutes / grossMinutes
- * of the segment (integer, round half up), so unpaid breaks reduce bonus minutes
- * proportionally. Rules without a value for `region` are skipped. Zero-minute
- * allocations are omitted.
+ * Break handling: the unpaid break is assumed to be taken outside the rule's
+ * window where the shift allows it, as payroll normally does. So for each shift
+ * and rule the bonus minutes are the window overlap, capped at the shift's net
+ * (paid) minutes; the cap is used up segment by segment in time order. Example:
+ * 14–22 with a 30 min break still earns 4 h of an 18–24 evening bonus.
+ * Rules without a value for `region` are skipped. Zero-minute allocations are omitted.
  */
 export function allocateBonuses(
   segments: ShiftSegment[],
@@ -196,36 +198,49 @@ export function allocateBonuses(
   baseHourlyRate: number,
 ): BonusAllocation[] {
   const out: BonusAllocation[] = [];
+  const byEntry = new Map<string, ShiftSegment[]>();
   for (const seg of segments) {
-    const segStart = parseInstant(seg.startIso, 'segment start');
-    const segEnd = parseInstant(seg.endIso, 'segment end');
-    const gross = Math.round((segEnd - segStart) / MINUTE_MS);
-    if (gross <= 0 || seg.minutes <= 0) continue;
+    const list = byEntry.get(seg.entryId) ?? [];
+    list.push(seg);
+    byEntry.set(seg.entryId, list);
+  }
+  for (const segs of byEntry.values()) {
+    const timed = segs
+      .map((seg) => {
+        const start = parseInstant(seg.startIso, 'segment start');
+        const end = parseInstant(seg.endIso, 'segment end');
+        return { seg, start, end, gross: Math.round((end - start) / MINUTE_MS) };
+      })
+      .filter((x) => x.gross > 0)
+      .sort((a, b) => a.start - b.start);
+    const net = timed.reduce((a, x) => a + Math.max(0, x.seg.minutes), 0);
+    if (net <= 0) continue;
 
     for (const rule of rules) {
       const value = rule.valueByRegion[region];
       if (value === undefined || value === null) continue;
-      if (!isEligible(rule, seg)) continue;
-
-      let overlapMs = 0;
-      for (const [ws, we] of ruleWindows(rule, seg.localDate)) {
-        const o = Math.min(segEnd, we) - Math.max(segStart, ws);
-        if (o > 0) overlapMs += o;
-      }
-      const overlap = Math.round(overlapMs / MINUTE_MS);
-      // round half up of overlap * net / gross using integer math
-      const minutes = Math.floor((2 * overlap * seg.minutes + gross) / (2 * gross));
-      if (minutes <= 0) continue;
-
       const ratePerHour = rule.type === 'FIXED_EUR' ? dec(value) : dec(value).times(baseHourlyRate);
-      out.push({
-        ruleId: rule.id,
-        nameKey: rule.nameKey,
-        entryId: seg.entryId,
-        localDate: seg.localDate,
-        minutes,
-        amount: rateTimesMinutes(ratePerHour, minutes),
-      });
+      let remaining = net;
+      for (const { seg, start, end } of timed) {
+        if (remaining <= 0) break;
+        if (!isEligible(rule, seg)) continue;
+        let overlapMs = 0;
+        for (const [ws, we] of ruleWindows(rule, seg.localDate)) {
+          const o = Math.min(end, we) - Math.max(start, ws);
+          if (o > 0) overlapMs += o;
+        }
+        const minutes = Math.min(Math.round(overlapMs / MINUTE_MS), remaining);
+        if (minutes <= 0) continue;
+        remaining -= minutes;
+        out.push({
+          ruleId: rule.id,
+          nameKey: rule.nameKey,
+          entryId: seg.entryId,
+          localDate: seg.localDate,
+          minutes,
+          amount: rateTimesMinutes(ratePerHour, minutes),
+        });
+      }
     }
   }
   return out;

@@ -58,6 +58,8 @@
   "responsibilityBonus": "Vastuulisä {{unit}}",
   "override": "Oma palkka {{unit}}",
   "startDate": "Työsuhteen alkamispäivä",
+  "jaksoStart": "Jakson alkupäivä",
+  "jaksoStartHint": "Minkä tahansa työaikajakson ensimmäinen päivä. Tyhjänä jaksot seuraavat 2 viikon palkkajaksoa.",
   "taxToggle": "Laske vero ja nettopalkka",
   "taxBase": "Perusprosentti %",
   "taxAdditional": "Lisäprosentti %",

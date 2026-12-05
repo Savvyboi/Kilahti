@@ -155,6 +155,7 @@ export interface ProfileDraft {
   responsibilityBonus: string;
   override: string;
   employmentStartDate: string;
+  jaksoStartDate: string;
   taxOn: boolean;
   taxBase: string;
   taxAdditional: string;
@@ -171,6 +172,7 @@ export type DraftField =
   | 'responsibilityBonus'
   | 'override'
   | 'employmentStartDate'
+  | 'jaksoStartDate'
   | 'taxBase'
   | 'taxAdditional'
   | 'taxLimit'
@@ -196,6 +198,7 @@ export function profileToDraft(profile: UserProfile, period: PayPeriodConfig, lo
     responsibilityBonus: numberToInput(profile.responsibilityBonusEur, locale),
     override: numberToInput(profile.manualBaseRateOverride, locale),
     employmentStartDate: profile.employmentStartDate ?? '',
+    jaksoStartDate: profile.jaksoStartDate ?? '',
     taxOn: profile.taxCard !== undefined,
     taxBase: fractionToPercentInput(profile.taxCard?.baseRate, locale),
     taxAdditional: fractionToPercentInput(profile.taxCard?.additionalRate, locale),
@@ -273,6 +276,14 @@ export function evaluateDraft(draft: ProfileDraft): DraftResult {
     else errors.employmentStartDate = 'invalid';
   }
 
+  // Only kept for jaksotyö; left empty it follows the two-week pay period.
+  let jaksoStartDate: string | undefined;
+  const jd = draft.jaksoStartDate.trim();
+  if (draft.workingTimeModel !== 'GENERAL' && jd !== '') {
+    if (DATE_RE.test(jd)) jaksoStartDate = jd;
+    else errors.jaksoStartDate = 'invalid';
+  }
+
   let taxCard: UserProfile['taxCard'];
   if (draft.taxOn) {
     const baseRate = take('taxBase', parsePercentInput(draft.taxBase));
@@ -318,6 +329,7 @@ export function evaluateDraft(draft: ProfileDraft): DraftResult {
     responsibilityBonusEur,
     manualBaseRateOverride,
     employmentStartDate,
+    jaksoStartDate,
     taxCard,
     unionFeeRate,
     unionFeeFixedEur,

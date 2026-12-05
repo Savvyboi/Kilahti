@@ -36,6 +36,8 @@ export interface UserProfile {
   ageGroup: AgeGroup;
   /** Employment start date (YYYY-MM-DD); used for sick-leave waiting day rules. */
   employmentStartDate?: string;
+  /** First day of any one jakso (YYYY-MM-DD) for PERIOD_2W / PERIOD_3W working time. */
+  jaksoStartDate?: string;
   taxCard?: TaxCard;
   /** Fraction of gross, e.g. 0.013. Mutually exclusive with unionFeeFixedEur. */
   unionFeeRate?: number;

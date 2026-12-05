@@ -189,8 +189,9 @@ describe('allocateBonuses (Kaupan TES-like)', () => {
     expect(segs.map((s) => s.minutes)).toEqual([456, 114]);
     const alloc = allocateBonuses(segs, kaupan, 'PKS', 15);
     expect(alloc).toEqual([
-      { ruleId: 'evening', nameKey: 'bonus.evening', entryId: 'e1', localDate: '2026-03-06', minutes: 342, amount: 23.83 },
-      { ruleId: 'night', nameKey: 'bonus.night', entryId: 'e1', localDate: '2026-03-07', minutes: 114, amount: 11.93 },
+      // the 30 min break is taken outside the bonus windows (16–18 has room for it)
+      { ruleId: 'evening', nameKey: 'bonus.evening', entryId: 'e1', localDate: '2026-03-06', minutes: 360, amount: 25.08 },
+      { ruleId: 'night', nameKey: 'bonus.night', entryId: 'e1', localDate: '2026-03-07', minutes: 120, amount: 12.56 },
     ]);
   });
 
@@ -254,11 +255,23 @@ describe('allocateBonuses (Kaupan TES-like)', () => {
     expect(allocateBonuses(segs2, [toMidnight], 'PKS', 15)[0].minutes).toBe(180);
   });
 
-  it('break scaling rounds half up', () => {
+  it('the break is taken outside the bonus window when the shift allows it', () => {
     const rule: BonusRule = { ...evening, startTime: '11:00', endTime: '12:00' };
     const segs = splitShift(shift('2026-03-02T10:00:00+02:00', '2026-03-02T12:00:00+02:00', 5));
-    // 60 * 115 / 120 = 57.5 -> 58
-    expect(allocateBonuses(segs, [rule], 'PKS', 15)[0].minutes).toBe(58);
+    expect(allocateBonuses(segs, [rule], 'PKS', 15)[0].minutes).toBe(60);
+    // a break longer than the time outside the window cuts into it: 2 h shift, 90 min break -> 30 min
+    const long = splitShift(shift('2026-03-02T10:00:00+02:00', '2026-03-02T12:00:00+02:00', 90));
+    expect(allocateBonuses(long, [rule], 'PKS', 15)[0].minutes).toBe(30);
+  });
+
+  it('the bonus cap is per shift and used up in time order across midnight', () => {
+    // 20:00–02:00 entirely inside an all-night window, 60 min break -> 300 min: 240 before midnight, 60 after
+    const rule: BonusRule = { ...evening, daysOfWeek: [1, 2, 3, 4, 5, 6, 7], startTime: '20:00', endTime: '06:00' };
+    const segs = splitShift(shift('2026-03-02T20:00:00+02:00', '2026-03-03T02:00:00+02:00', 60));
+    expect(allocateBonuses(segs, [rule], 'PKS', 15).map((a) => [a.localDate, a.minutes])).toEqual([
+      ['2026-03-02', 240],
+      ['2026-03-03', 60],
+    ]);
   });
 
   it('skips missing regions, zero overlaps and empty segments', () => {

@@ -199,6 +199,16 @@ function SheetDialog({ profile, periodConfig }: { profile: UserProfile; periodCo
                 onChange={(v) => set('workingTimeModel', v as WorkingTimeModel)}
                 options={WORKING_TIME_MODELS.map((v) => ({ value: v, label: t(`profile.workingTimeModel.${v}`) }))}
               />
+              {draft.workingTimeModel !== 'GENERAL' && (
+                <TextField
+                  label={t('ui.profile.jaksoStart')}
+                  type="date"
+                  value={draft.jaksoStartDate}
+                  onChange={(v) => set('jaksoStartDate', v)}
+                  error={shownError('jaksoStartDate')}
+                  hint={t('ui.profile.jaksoStartHint')}
+                />
+              )}
               <SelectField
                 label={t('profile.ageGroup.label')}
                 value={draft.ageGroup}
