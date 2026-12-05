@@ -4,11 +4,11 @@
     "fi": "Huoltokorjaamoita koskeva työehtosopimus",
     "en": "Service garages collective agreement"
   },
-  "union": "Not verified (parties not stated in the text read)",
+  "union": "AKT",
   "industry": "vehicle service",
   "validFrom": "2026-06-01",
   "validTo": "2028-01-31",
-  "sourceNote": "Minimum hourly wages for 18+ valid from 2026-06-01 (next step 2027-06-01), agreement 2025-02-26..2028-01-31. Source: Finlex https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/670075/collectiveAgreement/Huoltokorjaamo2502.pdf. Wage groups 1-6 are modelled as separate groups with generic titles (group definitions not read); single tier, no regions. Shift supplements per para 8: evening shift +15 % and night shift +20 % calculated from the wage group 4 table, modelled as fixed EUR from group 4 (17.85): 2.6775 and 3.57 EUR/h, applied to windows 14:00-22:00 / 22:00-06:00 on all days (the TES applies by shift, window times are examples in the text: approximation). Sunday work +100 % of average hourly earnings (modelled as 1.0). Overtime para 12: daily first 2 h +50 % then +100 %; weekly first 8 h +50 % then +100 % (only +50 % modelled); Saturday and holiday-eve overtime 100 % for all hours - NOT modelled. Weekly threshold 40 h, daily threshold 8 h, standard weekly hours 40 and divisor 173.33 are UNVERIFIED assumptions. Not modelled: youth (under 18) and apprentice rates, outdoor supplement 0.53 EUR/h (30.9.-1.5.), experience-year supplement, Midsummer/Easter Saturday/Christmas Eve +100 %, sick pay. lomarahaRate 0.5 assumed, UNVERIFIED.",
+  "sourceNote": "Parties: Autoliikenteen Työnantajaliitto ry and Auto- ja Kuljetusalan Työntekijäliitto AKT ry (title page of the Finlex text). Minimum hourly wages for 18+ valid from 2026-06-01 (next step 2027-06-01), agreement 2025-02-26..2028-01-31. Source: Finlex https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/670075/collectiveAgreement/Huoltokorjaamo2502.pdf. Wage groups 1-6 are modelled as separate groups with generic titles (group definitions not read); single tier, no regions. Shift supplements per para 8: evening shift +15 % and night shift +20 % calculated from the wage group 4 table, modelled as fixed EUR from group 4 (17.85): 2.6775 and 3.57 EUR/h, applied to windows 14:00-22:00 / 22:00-06:00 on all days (the TES applies by shift, window times are examples in the text: approximation). Sunday work +100 % of average hourly earnings (modelled as 1.0). Overtime para 12: daily first 2 h +50 % then +100 %; weekly first 8 h +50 % then +100 % (only +50 % modelled); Saturday and holiday-eve overtime 100 % for all hours - NOT modelled. Weekly threshold 40 h, daily threshold 8 h, standard weekly hours 40 and divisor 173.33 are UNVERIFIED assumptions. Not modelled: youth (under 18) and apprentice rates, outdoor supplement 0.53 EUR/h (30.9.-1.5.), experience-year supplement, Midsummer/Easter Saturday/Christmas Eve +100 %, sick pay. lomarahaRate 0.5 assumed, UNVERIFIED.",
   "standardWeeklyHours": 40,
   "monthlyToHourlyDivisor": 173.33,
   "sundayMultiplier": 1.0,
@@ -205,5 +205,6 @@
     "weeklyThresholdHours": 40,
     "weeklyMultiplier": 0.5
   },
-  "lomarahaRate": 0.5
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
 }

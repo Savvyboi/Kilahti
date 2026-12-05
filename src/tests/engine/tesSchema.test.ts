@@ -365,3 +365,121 @@ describe('parseTes', () => {
     expect(() => parseTes(t)).not.toThrow();
   });
 });
+
+/**
+ * Payroll rule audit of every bundled TES file (external audit, 2026-12, section 6).
+ * Adapted from the audit's proposal: overlapping windows of DIFFERENT supplement
+ * kinds (e.g. a Saturday supplement and a night supplement) are allowed, because
+ * TES supplements of different kinds normally stack; only two windows of the same
+ * kind (same nameKey) overlapping is a double count.
+ */
+describe('TES data integrity & payroll rule audit (all bundled files)', () => {
+  const toMin = (hhmm: string): number => {
+    const [h, m] = hhmm.split(':').map(Number);
+    return h * 60 + m;
+  };
+  const expandWindows = (startTime: string, endTime: string): Array<[number, number]> => {
+    const s = toMin(startTime);
+    const e = toMin(endTime);
+    if (e > s) return [[s, e]];
+    const out: Array<[number, number]> = [];
+    if (e > 0) out.push([0, e]);
+    out.push([s, 1440]);
+    return out;
+  };
+  const overlap = (a: [number, number], b: [number, number]) => Math.min(a[1], b[1]) > Math.max(a[0], b[0]);
+  const SATURDAY_KEYS = new Set(['bonus.saturday', 'bonus.saturdayEveningSundayRate']);
+
+  const audit = (tes: TesSchema): string[] => {
+    const issues: string[] = [];
+
+    for (const rule of tes.bonusRules) {
+      // Saturday supplements (and Saturday evenings paid at the Sunday rate) must not
+      // stack with Sunday pay on a Saturday public holiday (Midsummer Day, All Saints' Day).
+      const saturdayOnly = rule.daysOfWeek.length === 1 && rule.daysOfWeek[0] === 6;
+      if (saturdayOnly && SATURDAY_KEYS.has(rule.nameKey) && !rule.excludeOnPublicHoliday) {
+        issues.push(`Saturday rule '${rule.id}' stacks with Sunday pay on Saturday public holidays`);
+      }
+      // 'bonus.sunday' would print a second "Sunday compensation" line beside 'sunday'.
+      if (rule.nameKey === 'bonus.sunday') issues.push(`rule '${rule.id}' uses nameKey 'bonus.sunday'`);
+    }
+
+    // Weekday/Sunday doubled pairs: on public holidays the Sunday rule applies, not the weekday one.
+    for (const sun of tes.bonusRules.filter((r) => r.daysOfWeek.length === 1 && r.daysOfWeek[0] === 7)) {
+      const peer = tes.bonusRules.find((r) => r.id !== sun.id && r.nameKey === sun.nameKey && !r.daysOfWeek.includes(7));
+      if (!peer) continue;
+      if (!sun.appliesOnPublicHoliday) issues.push(`Sunday rule '${sun.id}' should apply on public holidays`);
+      if (!peer.excludeOnPublicHoliday) issues.push(`weekday rule '${peer.id}' should be excluded on public holidays`);
+    }
+
+    // Same-kind windows overlapping on a shared weekday pay the same supplement twice.
+    for (let i = 0; i < tes.bonusRules.length; i++) {
+      for (let j = i + 1; j < tes.bonusRules.length; j++) {
+        const a = tes.bonusRules[i];
+        const b = tes.bonusRules[j];
+        if (a.nameKey !== b.nameKey) continue;
+        if (!a.daysOfWeek.some((d) => b.daysOfWeek.includes(d))) continue;
+        const wa = expandWindows(a.startTime, a.endTime);
+        const wb = expandWindows(b.startTime, b.endTime);
+        if (wa.some((x) => wb.some((y) => overlap(x, y)))) issues.push(`'${a.id}' and '${b.id}' overlap (${a.nameKey})`);
+      }
+    }
+
+    // § 34 is derogation by TES; Sunday +100 % is in § 20.
+    if (tes.sourceNote && /Työaikalaki\s+872\/2019\s*§\s*34/i.test(tes.sourceNote)) {
+      issues.push("sourceNote cites Työaikalaki § 34 for Sunday pay (should be § 20)");
+    }
+    // A note must not contradict the data on Sunday pay.
+    if (tes.sundayMultiplier > 0 && tes.sourceNote && /sundayMultiplier (?:set to )?0\b/.test(tes.sourceNote)) {
+      issues.push('sourceNote says sundayMultiplier is 0');
+    }
+    if (/not verified/i.test(tes.union)) issues.push(`union field holds placeholder text: '${tes.union}'`);
+    // An agreement with no supplements modelled must say so (dataQuality) unless the note
+    // states it has none.
+    if (tes.bonusRules.length === 0 && !tes.dataQuality && !/no (?:evening|bonus|supplement)/i.test(tes.sourceNote ?? '')) {
+      issues.push('no bonus rules and no dataQuality flag');
+    }
+    return issues;
+  };
+
+  it.each(Object.entries(rawFiles))('%s passes payroll rule checks', (_path, json) => {
+    const tes = parseTes(json);
+    expect(audit(tes), `Audit issues in ${tes.id}`).toEqual([]);
+  });
+
+  it('catches each kind of problem in a synthetic file', () => {
+    const tes = parseTes(validTes());
+    const rule = (over: Partial<TesSchema['bonusRules'][number]>): TesSchema['bonusRules'][number] => ({
+      id: 'r',
+      nameKey: 'bonus.saturday',
+      daysOfWeek: [6],
+      startTime: '13:00',
+      endTime: '24:00',
+      type: 'FIXED_EUR',
+      valueByRegion: { PKS: 1, MUU_SUOMI: 1 },
+      appliesOnPublicHoliday: false,
+      ...over,
+    });
+    const bad: TesSchema = {
+      ...tes,
+      union: 'not verified',
+      sourceNote: 'Työaikalaki 872/2019 § 34',
+      bonusRules: [
+        rule({ id: 'sat' }),
+        rule({ id: 'ext', nameKey: 'bonus.sunday', startTime: '18:00', excludeOnPublicHoliday: true }),
+        rule({ id: 'eve', nameKey: 'bonus.evening', daysOfWeek: [1, 2, 3, 4, 5], startTime: '18:00', endTime: '24:00' }),
+        rule({ id: 'eve-sun', nameKey: 'bonus.evening', daysOfWeek: [7], startTime: '18:00', endTime: '24:00' }),
+        rule({ id: 'night', nameKey: 'bonus.evening', daysOfWeek: [1], startTime: '22:00', endTime: '06:00' }),
+      ],
+    };
+    expect(audit(bad)).toEqual([
+      "Saturday rule 'sat' stacks with Sunday pay on Saturday public holidays",
+      "rule 'ext' uses nameKey 'bonus.sunday'",
+      "Sunday rule 'eve-sun' should apply on public holidays",
+      "weekday rule 'eve' should be excluded on public holidays",
+      "'eve' and 'night' overlap (bonus.evening)",
+      'sourceNote cites Työaikalaki § 34 for Sunday pay (should be § 20)',
+      "union field holds placeholder text: 'not verified'",
+    ]);
+  });
+});

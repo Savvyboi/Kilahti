@@ -4,11 +4,11 @@
     "fi": "Museoiden työehtosopimus",
     "en": "Museums collective agreement"
   },
-  "union": "not verified (JHL/Pro side; employer Palta)",
+  "union": "Akavan Erityisalat",
   "industry": "museums",
   "validFrom": "2026-06-01",
   "validTo": "2028-02-29",
-  "sourceNote": "Official: Finlex general-applicability text https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/1154478/collectiveAgreement/Museo2505.pdf (text layer read). In force 2025-05-08..2028-02-29 (para 27; terminable effective 2027-02-28). Monthly minimum table from 2026-06-01 (+1.5 %), one amount per group, no experience tiers, no regions. Verified: regular time 7 h 15 min/day and 36 h 15 min/week (36.25); Sunday work +1 simple base pay (sundayMultiplier 1.0); no evening/night/Saturday supplements in the TES; overtime daily first 2 h +50 % then +100 %, weekly first 8 h +50 % then +100 %; hourly divisor 163; lomaltapaluuraha 50 % of statutory holiday pay. NOT VERIFIED: the overtime thresholds in the engine are 8 h/day and 40 h/week (statutory, assumed; TES may count from the 7 h 15 min regular day or 36.25 h week). Union name not read. Not modelled: sick pay, local agreements.",
+  "sourceNote": "Official: Finlex general-applicability text https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/1154478/collectiveAgreement/Museo2505.pdf (text layer read). In force 2025-05-08..2028-02-29 (para 27; terminable effective 2027-02-28). Monthly minimum table from 2026-06-01 (+1.5 %), one amount per group, no experience tiers, no regions. Verified: regular time 7 h 15 min/day and 36 h 15 min/week (36.25); Sunday work +1 simple base pay (sundayMultiplier 1.0); no evening/night/Saturday supplements in the TES; overtime daily first 2 h +50 % then +100 %, weekly first 8 h +50 % then +100 %; hourly divisor 163; lomaltapaluuraha 50 % of statutory holiday pay. NOT VERIFIED: the overtime thresholds in the engine are 8 h/day and 40 h/week (statutory, assumed; TES may count from the 7 h 15 min regular day or 36.25 h week). Parties: Palvelualojen työnantajat PALTA ry and Akavan Erityisalat AE ry (title page of the Finlex text). Not modelled: sick pay, local agreements.",
   "standardWeeklyHours": 36.25,
   "monthlyToHourlyDivisor": 163,
   "sundayMultiplier": 1.0,

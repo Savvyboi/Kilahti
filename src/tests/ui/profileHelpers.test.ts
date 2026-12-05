@@ -160,6 +160,14 @@ describe('draft', () => {
     expect(ok.rate?.source).toBe('OVERRIDE');
   });
 
+  it('switching to a jaksotyö TES selects its period model, and back to general', () => {
+    const d = profileToDraft(base(), period, 'fi');
+    const mara = listTes().find((x) => x.id === 'mara-tes-2026')!;
+    const toMara = draftWithTes(d, mara);
+    expect(toMara.workingTimeModel).toBe('PERIOD_3W');
+    expect(draftWithTes(toMara, tes).workingTimeModel).toBe('GENERAL');
+  });
+
   it('switches TES, job title and level consistently', () => {
     const d = profileToDraft(base(), period, 'fi');
     const other = listTes().find((x) => x.id !== tes.id && !x.regions.includes('PKS'))!;

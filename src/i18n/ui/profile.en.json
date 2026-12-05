@@ -73,5 +73,13 @@
     "TWO_WEEKS": "2 weeks"
   },
   "periodAnchor": "First day of any period",
-  "periodHint": "The pay period decides which days go on the same payslip."
+  "periodHint": "The pay period decides which days go on the same payslip.",
+  "dataQuality": {
+    "partial": "Partly modelled",
+    "estimated": "Estimated"
+  },
+  "dataQualityNote": {
+    "partial": "Some pay elements of this agreement are not modelled or come from a secondary source, so the result may be too low. See the source notes.",
+    "estimated": "The figures of this agreement are estimates and may be out of date. Check them against your payslip."
+  }
 }

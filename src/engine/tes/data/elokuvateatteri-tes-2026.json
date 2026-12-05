@@ -76,7 +76,8 @@
       "valueByRegion": {
         "MUU_SUOMI": 0.55
       },
-      "appliesOnPublicHoliday": false
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
     },
     {
       "id": "night",

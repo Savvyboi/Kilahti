@@ -483,13 +483,17 @@ function JobSection({
             }}
           >
             <span>{tesName(x, locale)}</span>
-            <span className="profile-opt-aside">{x.union}</span>
+            <span className="profile-opt-aside">
+              {x.dataQuality && <span className="profile-dq">{t(`ui.profile.dataQuality.${x.dataQuality}`)} · </span>}
+              {x.union}
+            </span>
           </button>
         ))}
       </div>
       {tes && (
         <div className="profile-small">
           {t('ui.profile.tesValidity', { from: fmtDate(tes.validFrom, locale), to: fmtDate(tes.validTo, locale) })}
+          {tes.dataQuality && <p className="profile-dq-note">{t(`ui.profile.dataQualityNote.${tes.dataQuality}`)}</p>}
           {tes.sourceNote && (
             <details className="profile-details">
               <summary>{t('ui.profile.sourceNote')}</summary>

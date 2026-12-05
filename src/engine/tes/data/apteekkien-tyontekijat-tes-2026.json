@@ -8,7 +8,7 @@
   "industry": "pharmacy",
   "validFrom": "2026-10-01",
   "validTo": "2028-04-30",
-  "sourceNote": "Pay: minimum monthly pay of demand groups 1-4 from 1.10.2026 (1900.00 / 2040.00 / 2146.00 / 2245.00 EUR) from the employer-side training deck of Apteekkariliitto, https://apta.fi/wp-content/uploads/2026/03/Apteekkien-tyontekijoiden-palkkausjarjestelma-19.3.2026_FINAL.pdf (secondary source: that deck; its rows are unlabelled and matched to groups 1-4 in order; groups 1 and 2 cross-checked in PAM guidance https://www.pam.fi/wp-content/uploads/2026/02/Apteekkien-tyontekijat_ohjeistus-uudesta-palkkausjarjestelmasta-7.1.2026-FINAL.pdf). Service-year guarantee +4 % (3 y), +8 % (6 y), +12 % (8 y) on group minimum, tiers computed: group minimum x 1.04 / 1.08 / 1.12 rounded to cents. The 1.8.2027 table (includes a further general raise) not read. Supplements/overtime/divisor from the TES text https://www.pam.fi/wp-content/uploads/2026/04/TES_apteekki_2025_WEB.pdf (values from 1.7.2025, next change 1.8.2027): evening 18-22 4.06 EUR/h (not on Saturday evenings), Saturday after 15:00 4.34, night 22-08 5.21 (not for shifts starting in the morning), Sunday/holiday supplements doubled (modelled for evening and night only), Sunday work paid double (sundayMultiplier 1.0). Overtime: daily over 9 h first 2 h +50 % then +100 %, weekly over 48 h +50 % (period overtime not modelled). Hourly divisor 160. Sick pay per section 14.5 (10 days approximating waiting period, 28 / 35 / 42 days). Lomaraha 50 % of holiday pay. NOT VERIFIED / NOT MODELLED: standardWeeklyHours 37.5 is an assumption; Saturday supplement doubling on Sundays, holiday doubling, Sunday-night wrap from Saturday, job titles per group (only descriptive).",
+  "sourceNote": "Pay: minimum monthly pay of demand groups 1-4 from 1.10.2026 (1900.00 / 2040.00 / 2146.00 / 2245.00 EUR) from the employer-side training deck of Apteekkariliitto, https://apta.fi/wp-content/uploads/2026/03/Apteekkien-tyontekijoiden-palkkausjarjestelma-19.3.2026_FINAL.pdf (secondary source: that deck; its rows are unlabelled and matched to groups 1-4 in order; groups 1 and 2 cross-checked in PAM guidance https://www.pam.fi/wp-content/uploads/2026/02/Apteekkien-tyontekijat_ohjeistus-uudesta-palkkausjarjestelmasta-7.1.2026-FINAL.pdf). Service-year guarantee +4 % (3 y), +8 % (6 y), +12 % (8 y) on group minimum, tiers computed: group minimum x 1.04 / 1.08 / 1.12 rounded to cents. The 1.8.2027 table (includes a further general raise) not read. Supplements/overtime/divisor from the TES text https://www.pam.fi/wp-content/uploads/2026/04/TES_apteekki_2025_WEB.pdf (values from 1.7.2025, next change 1.8.2027): evening 18-22 4.06 EUR/h (not on Saturday evenings), Saturday after 15:00 4.34, night 22-08 5.21 (not for shifts starting in the morning), Sunday/holiday supplements doubled (modelled for evening and night only; on public holidays the doubled Sunday rules apply instead of the weekday ones), Sunday work paid double (sundayMultiplier 1.0). Overtime: daily over 9 h first 2 h +50 % then +100 %, weekly over 48 h +50 % (period overtime not modelled). Hourly divisor 160. Sick pay per section 14.5 (10 days approximating waiting period, 28 / 35 / 42 days). Lomaraha 50 % of holiday pay. NOT VERIFIED / NOT MODELLED: standardWeeklyHours 37.5 is an assumption; Saturday supplement doubling on Sundays, holiday doubling, Sunday-night wrap from Saturday, job titles per group (only descriptive).",
   "standardWeeklyHours": 37.5,
   "monthlyToHourlyDivisor": 160,
   "sundayMultiplier": 1.0,
@@ -198,7 +198,8 @@
       "valueByRegion": {
         "MUU_SUOMI": 4.06
       },
-      "appliesOnPublicHoliday": false
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
     },
     {
       "id": "evening-sunday",
@@ -212,7 +213,7 @@
       "valueByRegion": {
         "MUU_SUOMI": 8.12
       },
-      "appliesOnPublicHoliday": false
+      "appliesOnPublicHoliday": true
     },
     {
       "id": "saturday",
@@ -226,7 +227,8 @@
       "valueByRegion": {
         "MUU_SUOMI": 4.34
       },
-      "appliesOnPublicHoliday": false
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
     },
     {
       "id": "night",
@@ -245,7 +247,8 @@
       "valueByRegion": {
         "MUU_SUOMI": 5.21
       },
-      "appliesOnPublicHoliday": false
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
     },
     {
       "id": "night-sunday",
@@ -259,7 +262,7 @@
       "valueByRegion": {
         "MUU_SUOMI": 10.42
       },
-      "appliesOnPublicHoliday": false
+      "appliesOnPublicHoliday": true
     }
   ],
   "overtime": {
@@ -295,5 +298,6 @@
     ],
     "waitingDayIfEmploymentUnderMonths": 1
   },
-  "lomarahaRate": 0.5
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
 }

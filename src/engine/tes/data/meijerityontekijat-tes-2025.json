@@ -333,7 +333,8 @@
         "PKS": 0.15,
         "MUU_SUOMI": 0.15
       },
-      "appliesOnPublicHoliday": false
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
     },
     {
       "id": "saturday-evening",
@@ -348,7 +349,8 @@
         "PKS": 1.0,
         "MUU_SUOMI": 1.0
       },
-      "appliesOnPublicHoliday": false
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
     }
   ],
   "overtime": {

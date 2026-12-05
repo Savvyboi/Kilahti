@@ -284,11 +284,12 @@
         "PKS": 0.2,
         "MUU_SUOMI": 0.2
       },
-      "appliesOnPublicHoliday": false
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
     },
     {
       "id": "saturday-evening-sunday-rate",
-      "nameKey": "bonus.sunday",
+      "nameKey": "bonus.saturdayEveningSundayRate",
       "daysOfWeek": [
         6
       ],
@@ -299,7 +300,8 @@
         "PKS": 1.0,
         "MUU_SUOMI": 1.0
       },
-      "appliesOnPublicHoliday": false
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
     }
   ]
 }
