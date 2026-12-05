@@ -156,7 +156,17 @@ export interface TesSchema {
   sickLeave?: SickLeaveRules;
   /** Holiday bonus (lomaraha) as fraction of holiday pay; usually 0.5. */
   lomarahaRate?: number;
+  /**
+   * How complete the data is. Omitted: read from the TES text. 'partial': some pay
+   * elements the TES has (e.g. shift supplements) are not modelled, or the pay table
+   * comes from a secondary source. 'estimated': figures are estimates or out of date.
+   */
+  dataQuality?: TesDataQuality;
+  /** Working time model most employees under this TES have (jaksotyö agreements). */
+  defaultWorkingTimeModel?: WorkingTimeModel;
 }
+
+export type TesDataQuality = 'partial' | 'estimated';
 
 // ---------------------------------------------------------------------------
 // Engine intermediate + output types

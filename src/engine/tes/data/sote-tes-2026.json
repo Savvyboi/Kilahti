@@ -355,5 +355,7 @@
     ],
     "waitingDayIfEmploymentUnderMonths": 1
   },
-  "lomarahaRate": 0.5
+  "lomarahaRate": 0.5,
+  "dataQuality": "estimated",
+  "defaultWorkingTimeModel": "PERIOD_3W"
 }

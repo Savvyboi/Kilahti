@@ -12,7 +12,7 @@ export function PeriodTab() {
   const { t, i18n } = useTranslation();
   const locale = useAppStore((s) => s.locale);
   const setPanelTab = useAppStore((s) => s.setPanelTab);
-  const { period, result } = usePaneeli();
+  const { period, result, tes } = usePaneeli();
   const label = makeLabelFn(t, i18n);
   const payslip = result.payslip;
   const units = { d: t('ui.panel.units.d'), month: t('ui.panel.units.month') };
@@ -62,6 +62,8 @@ export function PeriodTab() {
         </b>{' '}
         ({rateNote})
       </p>
+
+      {tes?.dataQuality && <p className="pn-dq">{t(`ui.profile.dataQualityNote.${tes.dataQuality}`)}</p>}
 
       {payslip.lines.length === 0 && <p className="pn-muted">{t('ui.panel.noLines')}</p>}
       <table className="ltab">

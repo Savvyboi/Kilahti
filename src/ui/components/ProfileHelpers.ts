@@ -223,6 +223,8 @@ export function draftWithTes(draft: ProfileDraft, tes: TesSchema): ProfileDraft 
     vaativuustasoId: keepJob || vt?.jobTitles.length ? undefined : vt?.id,
     region: tes.regions.includes(draft.region) ? draft.region : (tes.regions[0] ?? draft.region),
     employmentType: vt?.unit ?? draft.employmentType,
+    // Jaksotyö agreements start in their period model; others in general working time.
+    workingTimeModel: tes.defaultWorkingTimeModel ?? 'GENERAL',
   };
 }
 

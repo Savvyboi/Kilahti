@@ -148,5 +148,6 @@
     "periodFirstTierMultiplier": 0.5,
     "periodSecondTierMultiplier": 1.0
   },
-  "lomarahaRate": 0.5
+  "lomarahaRate": 0.5,
+  "defaultWorkingTimeModel": "PERIOD_2W"
 }

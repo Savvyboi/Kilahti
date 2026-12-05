@@ -141,5 +141,6 @@
     "weeklyThresholdHours": 40,
     "weeklyMultiplier": 0.5
   },
-  "lomarahaRate": 0.5
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
 }

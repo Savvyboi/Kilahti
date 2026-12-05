@@ -73,5 +73,13 @@
     "TWO_WEEKS": "2 viikkoa"
   },
   "periodAnchor": "Jonkin jakson ensimmäinen päivä",
-  "periodHint": "Palkkajakso määrää, mitkä päivät lasketaan samaan palkkalaskelmaan."
+  "periodHint": "Palkkajakso määrää, mitkä päivät lasketaan samaan palkkalaskelmaan.",
+  "dataQuality": {
+    "partial": "Osittain mallinnettu",
+    "estimated": "Arvio"
+  },
+  "dataQualityNote": {
+    "partial": "Osa tämän TES:n palkanosista puuttuu mallista tai on toissijaisesta lähteestä, joten tulos voi olla liian pieni. Katso lähdetiedot.",
+    "estimated": "Tämän TES:n luvut ovat arvioita ja voivat olla vanhentuneita. Vertaa niitä palkkalaskelmaasi."
+  }
 }

@@ -152,7 +152,8 @@
       "valueByRegion": {
         "MUU_SUOMI": 0.2
       },
-      "appliesOnPublicHoliday": false
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
     }
   ],
   "overtime": {
@@ -180,5 +181,7 @@
     ],
     "waitingDayIfEmploymentUnderMonths": 0
   },
-  "lomarahaRate": 0.5
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial",
+  "defaultWorkingTimeModel": "PERIOD_3W"
 }

@@ -1107,3 +1107,22 @@ describe('calculatePayslip: audit regressions (2026-12)', () => {
     expect(codes(old)).toContain('taxRatesFallback');
   });
 });
+
+describe('calculatePayslip: Saturday public holidays (audit P0-5)', () => {
+  it("All Saints' Day (Sat 2026-10-31): Sunday pay, no Saturday supplement on top", () => {
+    const p = calc([day('2026-10-31', '13:00', '21:00')], { periodStart: '2026-10-01', periodEnd: '2026-10-31' });
+    expect(line(p, 'bonus.saturday')).toBeUndefined();
+    expect(line(p, 'sunday')).toMatchObject({ quantity: 8, amount: 109.28 }); // 8 h * 13.66
+  });
+
+  it('a Saturday evening paid at the Sunday rate is not doubled on a Saturday holiday (Hammaslääkärit)', () => {
+    const tes = { ...getTes('hammaslaakarit-tehy-tes-2026')!, validFrom: '2026-01-01' };
+    const prof = profile({ tesId: tes.id, region: 'MUU_SUOMI', jobTitleId: tes.vaativuustasot[0].jobTitles[0].id, employmentType: tes.vaativuustasot[0].unit });
+    const holiday = calc([day('2026-10-31', '18:00', '22:00')], { tes, profile: prof, periodStart: '2026-10-01', periodEnd: '2026-10-31' });
+    expect(line(holiday, 'bonus.saturdayEveningSundayRate')).toBeUndefined();
+    expect(line(holiday, 'sunday')).toMatchObject({ quantity: 4 });
+    const ordinary = calc([day('2026-10-24', '18:00', '22:00')], { tes, profile: prof, periodStart: '2026-10-01', periodEnd: '2026-10-31' });
+    expect(line(ordinary, 'bonus.saturdayEveningSundayRate')).toMatchObject({ quantity: 4 });
+    expect(line(ordinary, 'sunday')).toBeUndefined();
+  });
+});

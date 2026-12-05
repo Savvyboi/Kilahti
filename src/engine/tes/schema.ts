@@ -114,6 +114,8 @@ const TesObjectZ = z.strictObject({
   overtime: OvertimeRulesZ,
   sickLeave: SickLeaveRulesZ.optional(),
   lomarahaRate: NonNegNum.optional(),
+  dataQuality: z.enum(['partial', 'estimated']).optional(),
+  defaultWorkingTimeModel: z.enum(['GENERAL', 'PERIOD_2W', 'PERIOD_3W']).optional(),
 });
 
 type TesObject = z.infer<typeof TesObjectZ>;
@@ -205,6 +207,14 @@ function refineTes(tes: TesObject, ctx: Ctx): void {
     // Both FIXED_EUR and PERCENTAGE rules need a value for every TES region.
     checkRegionCoverage(ctx, tes.regions, b.valueByRegion, [...base, 'valueByRegion']);
   });
+
+  const ot = tes.overtime;
+  if (tes.defaultWorkingTimeModel === 'PERIOD_2W' && ot.period2wThresholdHours === undefined) {
+    issue(ctx, ['defaultWorkingTimeModel'], 'PERIOD_2W default needs overtime.period2wThresholdHours');
+  }
+  if (tes.defaultWorkingTimeModel === 'PERIOD_3W' && ot.period3wThresholdHours === undefined) {
+    issue(ctx, ['defaultWorkingTimeModel'], 'PERIOD_3W default needs overtime.period3wThresholdHours');
+  }
 
   const sick = tes.sickLeave?.fullPayDaysByEmploymentMonths;
   sick?.forEach((s, i) => {

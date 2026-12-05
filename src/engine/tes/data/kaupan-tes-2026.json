@@ -1,15 +1,15 @@
 {
   "id": "kaupan-tes-2026",
   "name": {
-    "fi": "Kaupan alan TES",
-    "en": "Commerce sector collective agreement",
-    "sv": "Handelns kollektivavtal"
+    "fi": "Kaupan alan TES (myyjät)",
+    "en": "Commerce sector collective agreement (sales staff)",
+    "sv": "Handelns kollektivavtal (försäljare)"
   },
   "union": "PAM",
   "industry": "retail",
   "validFrom": "2026-08-01",
   "validTo": "2027-04-30",
-  "sourceNote": "Hourly table pay for sales workers (myyjät) valid from 2026-08-01, groups A–D, experience steps \"2nd / 4th / 6th / 9th year\" mapped to minYears 0 / 3 / 5 / 8 (first-year employees may be paid 85 % of the 2nd-year rate; school students 70 %; not modelled). Working-time supplements for sales workers unchanged since 2022-05-01 (evening 4.18/4.00, night 6.28/6.01, Saturday 5.46/5.27 €/h PKS/other; Sunday evening Nov–Dec doubled 8.36/8.00 – not modelled because rules have no month filter). Sources: PAM Kaupan palkankorotusohje 2025–2028 https://pam.fi/wp-content/uploads/2025/03/Kaupan-palkankorotusohje-vuosille-2025-2028.pdf and PAM Taskutes Kauppa ENG https://www.pam.fi/wp-content/uploads/2025/09/Taskutes_Kauppa_ENG.pdf. NOTE: the sales pay system was reformed 1.10.2026; group placement of job titles is indicative only (TES: placement depends on actual tasks). Monthly divisor 160 is inferred from the tables, not stated. Overtime: daily >8 h (2 h at +50 %, then +100 %), weekly >40 h at +50 % (hours 37.5–40 are lisätyö at single rate). Verify against the official TES.",
+  "sourceNote": "Hourly table pay for sales workers (myyjät) valid from 2026-08-01, groups A–D, experience steps \"2nd / 4th / 6th / 9th year\" mapped to minYears 0 / 3 / 5 / 8 (first-year employees may be paid 85 % of the 2nd-year rate; school students 70 %; not modelled). Working-time supplements for sales workers unchanged since 2022-05-01 (evening 4.18/4.00, night 6.28/6.01, Saturday 5.46/5.27 €/h PKS/other; Sunday evening Nov–Dec doubled 8.36/8.00 – not modelled because rules have no month filter). Sources: PAM Kaupan palkankorotusohje 2025–2028 https://pam.fi/wp-content/uploads/2025/03/Kaupan-palkankorotusohje-vuosille-2025-2028.pdf and PAM Taskutes Kauppa ENG https://www.pam.fi/wp-content/uploads/2025/09/Taskutes_Kauppa_ENG.pdf. NOTE: the sales pay system was reformed 1.10.2026; group placement of job titles is indicative only (TES: placement depends on actual tasks). Monthly divisor 160 is verified from Kaupan liitto's guide §1.2.2 (\"Kaupan työehtosopimuksen mukainen kuukausipalkan jakaja\", https://kauppa.fi/lataa/637035). Only sales staff (myyjät) tables are modelled; logistics, office and service-station staff are not. Overtime: daily >8 h (2 h at +50 %, then +100 %), weekly >40 h at +50 % (hours 37.5–40 are lisätyö at single rate). Verify against the official TES.",
   "standardWeeklyHours": 37.5,
   "monthlyToHourlyDivisor": 160,
   "sundayMultiplier": 1.0,
@@ -291,7 +291,8 @@
         "PKS": 5.46,
         "MUU_SUOMI": 5.27
       },
-      "appliesOnPublicHoliday": false
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
     }
   ],
   "overtime": {

@@ -71,7 +71,8 @@
       "valueByRegion": {
         "MUU_SUOMI": 6.54
       },
-      "appliesOnPublicHoliday": false
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
     }
   ],
   "overtime": {
