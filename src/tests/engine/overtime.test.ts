@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { calculateOvertime, isoWeekKey } from '../../engine/overtime';
+import { calculateOvertime, isoWeekKey, periodFirstTierHours } from '../../engine/overtime';
 import type { OvertimeRules } from '../../engine/types';
 
 const rules: OvertimeRules = {
@@ -163,5 +163,35 @@ describe('calculateOvertime PERIOD', () => {
       tier100Minutes: 0,
       details: [],
     });
+  });
+});
+
+describe('periodFirstTierHours (Työaikalaki § 20)', () => {
+  const base = {
+    dailyThresholdHours: 8,
+    dailyFirstTierHours: 2,
+    dailyFirstTierMultiplier: 0.5,
+    dailySecondTierMultiplier: 1,
+    weeklyThresholdHours: 40,
+    weeklyMultiplier: 0.5,
+  };
+  it('defaults to 12 h for a 2-week and 18 h for a 3-week jakso', () => {
+    expect(periodFirstTierHours(base, 'PERIOD_2W')).toBe(12);
+    expect(periodFirstTierHours(base, 'PERIOD_3W')).toBe(18);
+  });
+  it('prefers the length-specific value, then the legacy shared value', () => {
+    const legacy = { ...base, periodFirstTierHours: 10 };
+    expect(periodFirstTierHours(legacy, 'PERIOD_2W')).toBe(10);
+    const both = { ...legacy, period2wFirstTierHours: 12, period3wFirstTierHours: 18 };
+    expect(periodFirstTierHours(both, 'PERIOD_2W')).toBe(12);
+    expect(periodFirstTierHours(both, 'PERIOD_3W')).toBe(18);
+  });
+  it('pays 12 h at +50 % in a 2-week jakso of a TES that also has 3-week jaksot', () => {
+    const rules = { ...base, period2wThresholdHours: 80, period3wThresholdHours: 120, period2wFirstTierHours: 12, period3wFirstTierHours: 18 };
+    const byDate: Record<string, number> = {};
+    for (let d = 2; d <= 13; d++) byDate[`2026-11-${String(d).padStart(2, '0')}`] = 8 * 60; // 96 h
+    const r = calculateOvertime({ workedMinutesByDate: byDate, rules, model: 'PERIOD_2W', periodAnchorDate: '2026-11-02' });
+    expect(r.tier50Minutes).toBe(12 * 60);
+    expect(r.tier100Minutes).toBe(4 * 60);
   });
 });

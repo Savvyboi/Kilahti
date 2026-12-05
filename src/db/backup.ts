@@ -66,7 +66,7 @@ export const userProfileSchema = z.object({
   personalBonusEur: money.optional(),
   responsibilityBonusEur: money.optional(),
   workingTimeModel: z.enum(['GENERAL', 'PERIOD_2W', 'PERIOD_3W']),
-  ageGroup: z.enum(['UNDER_18', '18_TO_64', '65_PLUS']),
+  ageGroup: z.enum(['UNDER_17', 'UNDER_18', '18_TO_64', '65_PLUS', 'OVER_TYEL_AGE']),
   employmentStartDate: isoDate.optional(),
   jaksoStartDate: isoDate.optional(),
   taxCard: taxCardSchema.optional(),

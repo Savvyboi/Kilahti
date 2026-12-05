@@ -146,7 +146,10 @@
     "sickPayLimitExceeded": "The paid sick-leave period has been exceeded. The remainder is usually covered by Kela sickness allowance.",
     "holidayPayEstimated": "Holiday pay is estimated from your base pay.",
     "noTaxCard": "No tax card entered, so net pay was not calculated.",
-    "unionFeeConflict": "Both a percentage and a fixed union fee were given. The percentage is used."
+    "unionFeeConflict": "Both a percentage and a fixed union fee were given. The percentage is used.",
+    "invalidShiftTimes": "The shift times are invalid: the end must be after the start.",
+    "monthlySalaryProrated": "The pay period is not a whole calendar month, so the monthly salary is prorated by calendar days.",
+    "taxRatesFallback": "Contribution rates for this year are not in Kilahti yet; the nearest known year is used."
   },
   "profile": {
     "title": "Profile",
@@ -177,9 +180,11 @@
     },
     "ageGroup": {
       "label": "Age group",
-      "UNDER_18": "Under 18",
+      "UNDER_17": "Under 17",
+      "UNDER_18": "17",
       "18_TO_64": "18–64",
-      "65_PLUS": "65 or older"
+      "65_PLUS": "65 up to the TyEL upper age",
+      "OVER_TYEL_AGE": "Past the TyEL upper age (68–70 by birth year)"
     },
     "employmentStartDate": "Employment start date",
     "tesMinimum": "Collective agreement minimum wage",

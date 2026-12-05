@@ -15,18 +15,26 @@
  * - HOURLY: every worked minute is paid at base rate; overtime lines add only the premium.
  *   MONTHLY: the monthly salary covers regular hours and paid absences; overtime lines pay
  *   base + premium, and unpaid leave is deducted at the hourly rate.
- * - Sick-leave full-pay day limits are counted within this period only.
- * - Employment shorter than the TES waiting threshold: the first day of a sick run
- *   (consecutive calendar dates) is unpaid, then 50 % until the end of the 9th
- *   arkipäivä (Mon–Sat, public holidays excluded; eves not modelled) after the onset
- *   day (Työsopimuslaki 2:11); later days are unpaid.
+ *   A MONTHLY salary is prorated to the pay period by calendar days (see
+ *   `monthFraction`): a 2-week period pays 14/30 or 14/31 of a month.
+ * - Sick-leave full-pay day limits are counted within this period only. Length of
+ *   employment is taken at the onset of each sick run (consecutive calendar dates).
+ * - TES waiting day (employment shorter than `waitingDayIfEmploymentUnderMonths`):
+ *   the first day of a sick run is unpaid; then the TES full-pay days apply.
+ * - Where the TES gives no full-pay days for the length of employment (or, for
+ *   employment under a month, has no sick-leave rules), the statutory minimum of
+ *   Työsopimuslaki 2:11 applies: pay until the end of the 9th arkipäivä (Mon–Sat,
+ *   public holidays excluded; eves not modelled) after the onset day, at 50 % when
+ *   employment has lasted under a month; later days are unpaid.
  */
 import { calculateDeductions } from './deductions';
+import { hasTaxRates } from './taxRates';
 import { isFinnishPublicHoliday } from './holidays';
 import { D, dec, rateTimesMinutes, sumEur, toEur, type Dec } from './money';
 import { calculateOvertime } from './overtime';
 import { resolveBaseRate } from './payTableResolver';
-import { allocateBonuses, splitShift } from './shiftSplitter';
+import { resolveRegionValue } from './regions';
+import { ShiftError, allocateBonuses, splitShift } from './shiftSplitter';
 import type {
   CalendarEntry,
   OvertimeResult,
@@ -56,6 +64,11 @@ export interface CalculatePayslipInput {
     averageHourlyEarnings?: number;
     /** First day of any one jaksotyö period (jakso); defaults to periodStart. */
     periodAnchorDate?: string;
+    /**
+     * Emit the monthly salary lines (MONTHLY only). Default true. Per-day views turn
+     * this off: a monthly salary is not earned by a single day.
+     */
+    monthlySalaryLines?: boolean;
   };
 }
 
@@ -97,6 +110,36 @@ function nthArkipaivaAfter(date: string, n: number): string {
     if (isArkipaiva(d)) count += 1;
   }
   return d;
+}
+
+function daysInMonthOf(date: string): number {
+  const [y, m] = date.split('-').map(Number);
+  return new Date(Date.UTC(y, m, 0)).getUTCDate();
+}
+
+/** True when [start, end] is exactly one calendar month. */
+export function isFullCalendarMonth(start: string, end: string): boolean {
+  return start.slice(8) === '01' && start.slice(0, 7) === end.slice(0, 7) && Number(end.slice(8)) === daysInMonthOf(end);
+}
+
+/**
+ * Share of a monthly salary earned in [start, end] (inclusive), by calendar days
+ * (kalenteripäiväsääntö): every month contributes coveredDays / daysInMonth. A full
+ * calendar month is 1; the two halves of a month (1–15, 16–end) add up to 1; a
+ * two-week period is 14/30 or 14/31 (split by month when it straddles two).
+ */
+export function monthFraction(start: string, end: string): Dec {
+  let total = new D(0);
+  let cursor = start;
+  while (cursor <= end) {
+    const dim = daysInMonthOf(cursor);
+    const monthEnd = `${cursor.slice(0, 8)}${String(dim).padStart(2, '0')}`;
+    const last = end < monthEnd ? end : monthEnd;
+    const covered = Number(last.slice(8)) - Number(cursor.slice(8)) + 1;
+    total = total.plus(new D(covered).div(dim));
+    cursor = addDays(last, 1);
+  }
+  return total;
 }
 
 /** Whole months between two YYYY-MM-DD dates (floor). */
@@ -210,8 +253,8 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
     let segs: ShiftSegment[];
     try {
       segs = splitShift(entry);
-    } catch {
-      warnings.push(warn('shiftTooLong', entry));
+    } catch (err) {
+      warnings.push(warn(err instanceof ShiftError ? err.code : 'invalidShiftTimes', entry));
       continue;
     }
     validShifts.push(entry);
@@ -240,13 +283,23 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
   }
 
   // ---- Base pay -----------------------------------------------------------
-  if (isMonthly) {
-    lines.push({ key: 'base', labelKey: 'payslip.base', category: 'BASE', quantity: 1, unit: 'month', rate: toEur(baseOnly), amount: toEur(baseOnly) });
-    if (!personal.isZero())
-      lines.push({ key: 'personalBonus', labelKey: 'payslip.personalBonus', category: 'PERSONAL', quantity: 1, unit: 'month', rate: toEur(personal), amount: toEur(personal) });
-    if (!responsibility.isZero())
-      lines.push({ key: 'responsibilityBonus', labelKey: 'payslip.responsibilityBonus', category: 'PERSONAL', quantity: 1, unit: 'month', rate: toEur(responsibility), amount: toEur(responsibility) });
-  } else if (workedMinutes > 0) {
+  if (isMonthly && options.monthlySalaryLines !== false) {
+    const fraction = monthFraction(periodStart, periodEnd);
+    if (!fraction.equals(1)) warnings.push(warn('monthlySalaryProrated'));
+    const quantity = fraction.toDecimalPlaces(4).toNumber();
+    const monthly = (key: string, labelKey: string, category: PayslipLineCategory, rate: Dec): PayslipLine => ({
+      key,
+      labelKey,
+      category,
+      quantity,
+      unit: 'month',
+      rate: toEur(rate),
+      amount: toEur(rate.times(fraction)),
+    });
+    lines.push(monthly('base', 'payslip.base', 'BASE', baseOnly));
+    if (!personal.isZero()) lines.push(monthly('personalBonus', 'payslip.personalBonus', 'PERSONAL', personal));
+    if (!responsibility.isZero()) lines.push(monthly('responsibilityBonus', 'payslip.responsibilityBonus', 'PERSONAL', responsibility));
+  } else if (!isMonthly && workedMinutes > 0) {
     lines.push(line({ key: 'base', labelKey: 'payslip.base', category: 'BASE', minutes: workedMinutes, rate: baseOnly, amount: rateTimesMinutes(baseOnly, workedMinutes) }));
     if (!personal.isZero())
       lines.push(line({ key: 'personalBonus', labelKey: 'payslip.personalBonus', category: 'PERSONAL', minutes: workedMinutes, rate: personal, amount: rateTimesMinutes(personal, workedMinutes) }));
@@ -256,14 +309,15 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
 
   // ---- Time-based bonuses (aggregated by nameKey) -------------------------
   if (tes && segments.length > 0) {
-    const allocations = allocateBonuses(segments, tes.bonusRules, region, baseRate.hourlyRate);
+    const allocations = allocateBonuses(segments, tes.bonusRules, region, baseRate.hourlyRate, tes.regions);
     const byKey = new Map<string, { minutes: number; amounts: number[]; rate?: number }>();
     for (const a of allocations) {
       const rule = tes.bonusRules.find((r) => r.id === a.ruleId)!;
       const cur = byKey.get(a.nameKey) ?? { minutes: 0, amounts: [] };
       cur.minutes += a.minutes;
       cur.amounts.push(a.amount);
-      const r = rule.type === 'FIXED_EUR' ? rule.valueByRegion[region] : undefined;
+      const value = resolveRegionValue(rule.valueByRegion, region, tes.regions) ?? 0;
+      const r = rule.type === 'FIXED_EUR' ? value : toEur(hourly.times(value));
       cur.rate = cur.amounts.length === 1 ? r : cur.rate === r ? r : undefined;
       byKey.set(a.nameKey, cur);
     }
@@ -322,35 +376,44 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
   const sick = entries.filter((e) => e.type === 'SICK_LEAVE');
   if (sick.length > 0) {
     const rules = tes?.sickLeave;
-    const employedMonths = profile.employmentStartDate ? monthsBetween(profile.employmentStartDate, periodStart) : null;
-    const underWaiting = rules && employedMonths !== null && employedMonths < rules.waitingDayIfEmploymentUnderMonths;
-    const fullPayDays =
-      rules && employedMonths !== null
-        ? [...rules.fullPayDaysByEmploymentMonths].reverse().find((s) => s.minMonths <= employedMonths)?.days ?? 0
-        : Infinity;
     let paidMinutes = 0;
     let halfMinutes = 0;
     let paidDays = 0;
     let prevDate: string | null = null;
-    let halfPayUntil = '';
+    let statutoryUntil = '';
+    let employedMonths: number | null = null;
     for (const entry of sick) {
       const minutes = absenceMinutes(entry);
       const firstOfRun = prevDate === null || addDays(prevDate, 1) !== entry.date;
-      if (firstOfRun) halfPayUntil = nthArkipaivaAfter(entry.date, 9);
+      if (firstOfRun) {
+        // Tenure is counted at the onset of each sick run, not at the period start.
+        employedMonths = profile.employmentStartDate ? monthsBetween(profile.employmentStartDate, entry.date) : null;
+        statutoryUntil = nthArkipaivaAfter(entry.date, 9);
+      }
       prevDate = entry.date;
       if (minutes === null) {
         warnings.push(warn('missingShiftTimes', entry));
         continue;
       }
-      if (underWaiting) {
-        // Employment < waiting threshold: first day unpaid, then 50 % until the end of the
-        // 9th arkipäivä after onset (Työsopimuslaki 2:11); after that sick pay ends.
-        if (firstOfRun) warnings.push(warn('waitingDay', entry));
-        else if (entry.date <= halfPayUntil) halfMinutes += minutes;
-        else warnings.push(warn('sickPayLimitExceeded', entry));
+      // TES waiting day (karenssipäivä): the first day of the run is unpaid.
+      if (firstOfRun && rules && employedMonths !== null && employedMonths < rules.waitingDayIfEmploymentUnderMonths) {
+        warnings.push(warn('waitingDay', entry));
         continue;
       }
-      if (paidDays >= fullPayDays) {
+      const tableDays =
+        rules && employedMonths !== null
+          ? ([...rules.fullPayDaysByEmploymentMonths].reverse().find((s) => s.minMonths <= employedMonths!)?.days ?? 0)
+          : null;
+      const shortEmployment = employedMonths !== null && employedMonths < 1;
+      if (tableDays === 0 || (tableDays === null && shortEmployment)) {
+        // Statutory minimum (Työsopimuslaki 2:11): pay until the end of the 9th
+        // arkipäivä after the onset; 50 % when employment has lasted under a month.
+        if (entry.date > statutoryUntil) warnings.push(warn('sickPayLimitExceeded', entry));
+        else if (shortEmployment) halfMinutes += minutes;
+        else paidMinutes += minutes;
+        continue;
+      }
+      if (paidDays >= (tableDays ?? Infinity)) {
         warnings.push(warn('sickPayLimitExceeded', entry));
         continue;
       }
@@ -362,7 +425,16 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
       const unpaid = sick.reduce((a, e) => a + (absenceMinutes(e) ?? 0), 0) - paidMinutes - halfMinutes;
       const deduction = sumEur([rateTimesMinutes(hourly, unpaid), rateTimesMinutes(hourly.times(0.5), halfMinutes)]);
       if (deduction > 0)
-        lines.push(line({ key: 'sick', labelKey: 'payslip.sick', category: 'SICK', amount: -toEur(deduction) }));
+        lines.push(
+          line({
+            key: 'sick',
+            labelKey: 'payslip.sick',
+            category: 'SICK',
+            minutes: unpaid + halfMinutes,
+            rate: halfMinutes ? undefined : hourly,
+            amount: -toEur(deduction),
+          }),
+        );
     } else {
       const total = paidMinutes + halfMinutes;
       if (total > 0) {
@@ -409,11 +481,16 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
   const payslip: Payslip = { periodStart, periodEnd, baseRate, lines, grossPay, workedMinutes, warnings };
 
   if (options.includeDeductions !== false) {
+    // Withholding and contributions follow the payment date; pay is normally paid
+    // after the period ends, so the year of periodEnd is used.
+    const year = Number(periodEnd.slice(0, 4));
+    if (!hasTaxRates(year)) warnings.push(warn('taxRatesFallback'));
     const d = calculateDeductions({
       grossPay,
       profile,
-      year: Number(periodStart.slice(0, 4)),
+      year,
       incomeEarnedBeforePeriod: options.incomeEarnedBeforePeriod,
+      fullMonthPeriod: isFullCalendarMonth(periodStart, periodEnd),
     });
     payslip.deductions = d.lines;
     payslip.totalDeductions = d.total;

@@ -10,12 +10,26 @@
  */
 import { TZDate, tzOffset } from '@date-fns/tz';
 import { isFinnishPublicHoliday } from './holidays';
-import { dec, rateTimesMinutes } from './money';
+import { dec, rateTimesMinutes, type Dec } from './money';
+import { resolveRegionValue } from './regions';
 import type { BonusAllocation, BonusRule, CalendarEntry, ShiftSegment } from './types';
 
 export const HELSINKI_TZ = 'Europe/Helsinki';
 const MINUTE_MS = 60_000;
 const MAX_SHIFT_MINUTES = 24 * 60;
+
+/** Why a shift could not be split. */
+export type ShiftErrorCode = 'missingShiftTimes' | 'invalidShiftTimes' | 'shiftTooLong';
+
+/** Error thrown by `splitShift`; `code` maps to a payslip warning. */
+export class ShiftError extends Error {
+  readonly code: ShiftErrorCode;
+  constructor(code: ShiftErrorCode, message: string) {
+    super(message);
+    this.name = 'ShiftError';
+    this.code = code;
+  }
+}
 
 function pad(n: number): string {
   return String(n).padStart(2, '0');
@@ -106,15 +120,20 @@ export function splitShift(
   isPublicHoliday: (localDate: string) => boolean = isFinnishPublicHoliday,
 ): ShiftSegment[] {
   if (!entry.startIso || !entry.endIso) {
-    throw new Error(`Shift ${entry.id}: startIso and endIso are required`);
+    throw new ShiftError('missingShiftTimes', `Shift ${entry.id}: startIso and endIso are required`);
   }
-  const start = parseInstant(entry.startIso, 'start');
-  const end = parseInstant(entry.endIso, 'end');
+  const start = Date.parse(entry.startIso);
+  if (Number.isNaN(start)) throw new ShiftError('invalidShiftTimes', `Invalid start timestamp: "${entry.startIso}"`);
+  const end = Date.parse(entry.endIso);
+  if (Number.isNaN(end)) throw new ShiftError('invalidShiftTimes', `Invalid end timestamp: "${entry.endIso}"`);
   if (end <= start) {
-    throw new Error(`Shift ${entry.id}: end (${entry.endIso}) must be after start (${entry.startIso})`);
+    throw new ShiftError('invalidShiftTimes', `Shift ${entry.id}: end (${entry.endIso}) must be after start (${entry.startIso})`);
   }
-  if (end - start > MAX_SHIFT_MINUTES * MINUTE_MS) {
-    throw new Error(`Shift ${entry.id}: shift longer than 24 hours is not supported`);
+  // The limit is 24 h of wall-clock time: on the autumn fall-back night a 24 h
+  // wall-clock shift lasts 25 real hours.
+  const dstShiftMs = (tzOffset(HELSINKI_TZ, new Date(end)) - tzOffset(HELSINKI_TZ, new Date(start))) * MINUTE_MS;
+  if (end - start + dstShiftMs > MAX_SHIFT_MINUTES * MINUTE_MS) {
+    throw new ShiftError('shiftTooLong', `Shift ${entry.id}: shift longer than 24 hours is not supported`);
   }
 
   const raw: Array<{ start: number; end: number; localDate: string; gross: number }> = [];
@@ -189,13 +208,17 @@ function isEligible(rule: BonusRule, seg: ShiftSegment): boolean {
  * and rule the bonus minutes are the window overlap, capped at the shift's net
  * (paid) minutes; the cap is used up segment by segment in time order. Example:
  * 14–22 with a 30 min break still earns 4 h of an 18–24 evening bonus.
- * Rules without a value for `region` are skipped. Zero-minute allocations are omitted.
+ * The rule value for `region` is found with `resolveRegionValue` (aliases and the
+ * single-region fallback, as for the pay table); pass the TES's `regions` as
+ * `tesRegions`. Rules still without a value are skipped. Zero-minute allocations
+ * are omitted.
  */
 export function allocateBonuses(
   segments: ShiftSegment[],
   rules: BonusRule[],
   region: string,
-  baseHourlyRate: number,
+  baseHourlyRate: number | Dec,
+  tesRegions?: readonly string[],
 ): BonusAllocation[] {
   const out: BonusAllocation[] = [];
   const byEntry = new Map<string, ShiftSegment[]>();
@@ -217,8 +240,8 @@ export function allocateBonuses(
     if (net <= 0) continue;
 
     for (const rule of rules) {
-      const value = rule.valueByRegion[region];
-      if (value === undefined || value === null) continue;
+      const value = resolveRegionValue(rule.valueByRegion, region, tesRegions);
+      if (value === undefined) continue;
       const ratePerHour = rule.type === 'FIXED_EUR' ? dec(value) : dec(value).times(baseHourlyRate);
       let remaining = net;
       for (const { seg, start, end } of timed) {

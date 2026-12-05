@@ -33,7 +33,7 @@ import './ProfileStrip.css';
 import './ProfileSheet.css';
 
 const WORKING_TIME_MODELS: WorkingTimeModel[] = ['GENERAL', 'PERIOD_2W', 'PERIOD_3W'];
-const AGE_GROUPS: AgeGroup[] = ['UNDER_18', '18_TO_64', '65_PLUS'];
+const AGE_GROUPS: AgeGroup[] = ['UNDER_17', 'UNDER_18', '18_TO_64', '65_PLUS', 'OVER_TYEL_AGE'];
 const EMPLOYMENT_TYPES: EmploymentType[] = ['HOURLY', 'MONTHLY'];
 const PERIOD_KINDS: Array<PayPeriodConfig['kind']> = ['MONTH', 'HALF_MONTH', 'TWO_WEEKS'];
 const UNION_MODES: Array<{ mode: UnionMode; key: string }> = [

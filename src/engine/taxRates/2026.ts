@@ -10,6 +10,11 @@ export interface YearlyTaxRates {
   tyelEmployee: Record<AgeGroup, number>;
   /** Employee unemployment insurance contribution by age group. */
   unemploymentEmployee: Record<AgeGroup, number>;
+  /**
+   * TyEL lower earnings limit (EUR per calendar month): below it the employer has
+   * no TyEL insurance obligation, so no employee contribution is withheld.
+   */
+  tyelMonthlyThreshold: number;
 }
 
 /**
@@ -25,23 +30,33 @@ export interface YearlyTaxRates {
  *   https://www.veronmaksajat.fi/neuvot/henkiloverotus/tyo-elake-ja-etuudet/ansiotulojen-verot-ja-maksut/2026/tyottomyysvakuutusmaksu-2026/
  * - Valtioneuvosto, "Työeläkevakuutusmaksut vuodelle 2026 on vahvistettu".
  *
- * Age-group mapping (AgeGroup is coarse, so we approximate):
- * - UNDER_18: TyEL is applied (TyEL is due from the start of the month after
- *   the 17th birthday; we assume a 17-year-old, the typical working minor).
- *   Unemployment insurance 0 %.
- * - 65_PLUS: TyEL is applied (TyEL is due until age 68–70 depending on birth
- *   year); unemployment insurance 0 %.
+ * - Ilmarinen, "Sosiaalivakuutusmaksut ja rajamäärät 2026 / 2025": TyEL lower
+ *   limit 71.72 EUR/month in 2026.
+ *   https://www.ilmarinen.fi/media_global/sosiaalivakuutusmaksut--rajamaarat-2026--2025.pdf
+ *
+ * Age-group mapping (TyEL is due from the start of the month after the 17th
+ * birthday until the TyEL upper age: 68, 69 for those born 1958–1961, 70 for
+ * those born 1962 or later; Varma 2025-12):
+ * - UNDER_17: no TyEL, no unemployment insurance.
+ * - UNDER_18 (aged 17): TyEL, no unemployment insurance.
+ * - 65_PLUS (65 up to the TyEL upper age): TyEL, no unemployment insurance.
+ * - OVER_TYEL_AGE: neither.
  */
 export const TAX_RATES_2026: YearlyTaxRates = {
   year: 2026,
   tyelEmployee: {
+    UNDER_17: 0,
     UNDER_18: 0.073,
     '18_TO_64': 0.073,
     '65_PLUS': 0.073,
+    OVER_TYEL_AGE: 0,
   },
   unemploymentEmployee: {
+    UNDER_17: 0,
     UNDER_18: 0,
     '18_TO_64': 0.0089,
     '65_PLUS': 0,
+    OVER_TYEL_AGE: 0,
   },
+  tyelMonthlyThreshold: 71.72,
 };

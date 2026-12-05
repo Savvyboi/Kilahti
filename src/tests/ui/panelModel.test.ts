@@ -68,7 +68,7 @@ describe('bonus windows', () => {
     const tes = {
       sundayMultiplier: 1,
       bonusRules: [
-        { id: 'night', nameKey: 'bonus.night', daysOfWeek: [1, 2, 3, 4, 5], startTime: '22:00', endTime: '06:00', type: 'FIXED_EUR', valueByRegion: { PKS: 1 }, appliesOnPublicHoliday: false },
+        { id: 'night', nameKey: 'bonus.night', daysOfWeek: [1, 2, 3, 4, 5], startTime: '22:00', endTime: '06:00', type: 'FIXED_EUR', valueByRegion: { PKS: 1, KL_1: 1 }, appliesOnPublicHoliday: false },
       ] as BonusRule[],
     };
     const ws = bonusWindowsForDate('2026-12-02', tes, { isHoliday: () => false });
@@ -79,6 +79,8 @@ describe('bonus windows', () => {
     const hol = bonusWindowsForDate('2026-12-02', tes, { isHoliday: () => true });
     expect(hol.map((w) => w.cls)).toEqual(['s-su', 's-yo', 's-yo']);
     expect(bonusWindowsForDate('2026-12-02', tes, { isHoliday: () => false, region: 'MUU_SUOMI' })).toEqual([]);
+    // Same region fallback as the engine: an alias, or the only region of the TES.
+    expect(bonusWindowsForDate('2026-12-02', { ...tes, regions: ['PKS'] }, { isHoliday: () => false, region: 'MUU_SUOMI' })).toHaveLength(2);
   });
 
   it('clips windows and builds legend text', () => {

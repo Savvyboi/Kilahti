@@ -445,9 +445,10 @@ describe('calculatePayslip: overtime', () => {
     expect(p.grossPay).toBe(3429.24);
   });
 
-  it('PERIOD_3W with TES lacking period fields uses defaults (120 h, 12 h, +50 %/+100 %)', () => {
+  it('PERIOD_3W with TES lacking period fields uses statutory defaults (120 h, 18 h, +50 %/+100 %)', () => {
     // Fixture hourly 20 €/h; 14 weekdays 08–18 = 140 h; anchor = periodStart 2026-11-02.
-    // over 20 h: 12 h @ 10 = 120; 8 h @ 20 = 160. base 140 * 20 = 2800. total 3080
+    // over 20 h: 18 h @ 10 = 180 (Työaikalaki § 20: first 18 h of a 3-week jakso);
+    // 2 h @ 20 = 40. base 140 * 20 = 2800. total 3020
     const entries: CalendarEntry[] = [];
     for (const d of [2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 16, 17, 18, 19]) {
       entries.push(day(`2026-11-${String(d).padStart(2, '0')}`, '08:00', '18:00'));
@@ -458,9 +459,9 @@ describe('calculatePayslip: overtime', () => {
       periodStart: '2026-11-02',
       periodEnd: '2026-11-22',
     });
-    expect(line(p, 'overtime.50')).toMatchObject({ quantity: 12, rate: 10, amount: 120 });
-    expect(line(p, 'overtime.100')).toMatchObject({ quantity: 8, rate: 20, amount: 160 });
-    expect(p.grossPay).toBe(3080);
+    expect(line(p, 'overtime.50')).toMatchObject({ quantity: 18, rate: 10, amount: 180 });
+    expect(line(p, 'overtime.100')).toMatchObject({ quantity: 2, rate: 20, amount: 40 });
+    expect(p.grossPay).toBe(3020);
   });
 });
 
@@ -528,8 +529,8 @@ describe('calculatePayslip: overtime across pay period boundaries', () => {
     expect(line(first, 'overtime.50')).toBeUndefined();
     const second = calc(entries, o('2026-11-16', '2026-11-29'));
     expect(second.workedMinutes).toBe(4 * 600);
-    expect(line(second, 'overtime.50')).toMatchObject({ quantity: 12, amount: 120 });
-    expect(line(second, 'overtime.100')).toMatchObject({ quantity: 8, amount: 160 });
+    expect(line(second, 'overtime.50')).toMatchObject({ quantity: 18, amount: 180 });
+    expect(line(second, 'overtime.100')).toMatchObject({ quantity: 2, amount: 40 });
   });
 });
 
@@ -594,10 +595,10 @@ describe('calculatePayslip: MONTHLY employee (SOTE)', () => {
   });
 
   it('percentage evening bonus on monthly hourly rate', () => {
-    // Mon 14–22: evening 18–22 4 h * (0.15 * 17.36 = 2.604) = 10.416 -> 10.42 (rate omitted: percentage)
+    // Mon 14–22: evening 18–22 4 h * (0.15 * 17.36 = 2.604) = 10.416 -> 10.42; the
+    // Basis column shows the hourly bonus rounded to cents (2.60).
     const p = calc([day('2026-11-02', '14:00', '22:00')], { tes: sote, profile: nurse() });
-    expect(line(p, 'bonus.evening')).toMatchObject({ quantity: 4, amount: 10.42 });
-    expect(line(p, 'bonus.evening')!.rate).toBeUndefined();
+    expect(line(p, 'bonus.evening')).toMatchObject({ quantity: 4, rate: 2.6, amount: 10.42 });
     expect(p.grossPay).toBe(2840.74);
   });
 
@@ -643,7 +644,7 @@ describe('calculatePayslip: MONTHLY employee (SOTE)', () => {
       tes: sote,
       profile: nurse({ employmentStartDate: '2026-10-25' }),
     });
-    expect(line(p, 'sick')).toEqual({ key: 'sick', labelKey: 'payslip.sick', category: 'SICK', amount: -277.76 });
+    expect(line(p, 'sick')).toEqual({ key: 'sick', labelKey: 'payslip.sick', category: 'SICK', quantity: 24, unit: 'h', amount: -277.76 });
     expect(p.grossPay).toBe(2552.56);
     expect(p.warnings).toEqual([
       { code: 'waitingDay', messageKey: 'warning.waitingDay', entryId: 'SICK_LEAVE-0', date: '2026-11-02' },
@@ -815,16 +816,18 @@ describe('calculatePayslip: sick leave (HOURLY, Kaupan)', () => {
     expect(line(p, 'sick')).toMatchObject({ rate: 15, amount: 120 });
   });
 
-  it('no matching full-pay tier -> 0 days, everything unpaid', () => {
+  it('no matching full-pay tier -> statutory minimum: full pay to the 9th arkipäivä (TSL 2:11)', () => {
     const tes = fixtureTes({
       sickLeave: { fullPayDaysByEmploymentMonths: [{ minMonths: 6, days: 5 }], waitingDayIfEmploymentUnderMonths: 0 },
     });
-    const p = calc([absence('SICK_LEAVE', '2026-11-02', { paidHoursOverride: 8 })], {
+    // Onset Mon Nov 2, 2 months employed: paid through Thu Nov 12; Nov 13 is not paid.
+    const p = calc(absenceRun('SICK_LEAVE', '2026-11-02', 12, 8), {
       tes,
       profile: fixtureHourly({ employmentStartDate: '2026-09-01' }),
     });
-    expect(line(p, 'sick')).toBeUndefined();
+    expect(line(p, 'sick')).toMatchObject({ quantity: 88, rate: 20, amount: 1760 });
     expect(codes(p)).toEqual(['sickPayLimitExceeded']);
+    expect(p.warnings[0].date).toBe('2026-11-13');
   });
 });
 
@@ -936,7 +939,7 @@ describe('calculatePayslip: entry filtering and warnings', () => {
     ]);
     expect(p.warnings.map((w) => [w.code, w.entryId])).toEqual([
       ['shiftTooLong', 'long'],
-      ['shiftTooLong', 'reversed'],
+      ['invalidShiftTimes', 'reversed'],
       ['missingShiftTimes', 'notimes'],
     ]);
     expect(p.workedMinutes).toBe(480);
@@ -993,5 +996,114 @@ describe('calculatePayslip: deductions', () => {
     expect(p.totalDeductions).toBeUndefined();
     expect(p.netPay).toBeUndefined();
     expect(p.warnings).toEqual([]);
+  });
+});
+
+describe('calculatePayslip: audit regressions (2026-12)', () => {
+  it('TES waiting day for employment of 1–23 months is followed by full pay, not 50 % (KiPa-style)', () => {
+    const tes = fixtureTes({
+      sickLeave: {
+        fullPayDaysByEmploymentMonths: [
+          { minMonths: 0, days: 0 },
+          { minMonths: 1, days: 28 },
+        ],
+        waitingDayIfEmploymentUnderMonths: 24,
+      },
+    });
+    // 5 months employed: Nov 2 waiting day, Nov 3–4 full pay 16 h * 20 = 320.
+    const p = calc(absenceRun('SICK_LEAVE', '2026-11-02', 3, 8), {
+      tes,
+      profile: fixtureHourly({ employmentStartDate: '2026-06-01' }),
+    });
+    expect(line(p, 'sick')).toMatchObject({ quantity: 16, rate: 20, amount: 320 });
+    expect(codes(p)).toEqual(['waitingDay']);
+  });
+
+  it('counts length of employment at the sick-leave onset, not at the period start', () => {
+    const tes = fixtureTes({
+      sickLeave: {
+        fullPayDaysByEmploymentMonths: [
+          { minMonths: 0, days: 0 },
+          { minMonths: 1, days: 10 },
+        ],
+        waitingDayIfEmploymentUnderMonths: 1,
+      },
+    });
+    // Start Oct 10: 0 months on Nov 1, 1 month on Nov 16 -> no waiting day, full pay.
+    const p = calc(absenceRun('SICK_LEAVE', '2026-11-16', 3, 8), {
+      tes,
+      profile: fixtureHourly({ employmentStartDate: '2026-10-10' }),
+    });
+    expect(line(p, 'sick')).toMatchObject({ quantity: 24, amount: 480 });
+    expect(codes(p)).toEqual([]);
+  });
+
+  it('prorates a monthly salary by calendar days on periods shorter than a month', () => {
+    const two = calc([], { tes: fixtureTes(), profile: fixtureMonthly(), periodStart: '2026-11-02', periodEnd: '2026-11-15' });
+    expect(line(two, 'base')).toMatchObject({ quantity: 0.4667, unit: 'month', rate: 3200, amount: 1493.33 }); // 14/30
+    expect(codes(two)).toEqual(['monthlySalaryProrated']);
+    const half = calc([], { tes: fixtureTes(), profile: fixtureMonthly(), periodStart: '2026-11-01', periodEnd: '2026-11-15' });
+    expect(half.grossPay).toBe(1600);
+    const full = calc([], { tes: fixtureTes(), profile: fixtureMonthly() });
+    expect(full.grossPay).toBe(3200);
+    expect(codes(full)).toEqual([]);
+    // Straddling two months: 4/31 + 10/31 = 14/31.
+    const tes = fixtureTes({ validTo: '2027-12-31' });
+    const straddle = calc([], { tes, profile: fixtureMonthly(), periodStart: '2026-12-28', periodEnd: '2027-01-10' });
+    expect(straddle.grossPay).toBe(1445.16);
+  });
+
+  it('a monthly salary on an empty two-week period is not a full month', () => {
+    const p = calc([], { tes: sote, profile: nurse(), periodStart: '2026-11-02', periodEnd: '2026-11-15' });
+    expect(p.grossPay).toBe(1320.82); // 2830.32 * 14 / 30 = 1320.816
+  });
+
+  it('respects the profile employment type on a TES whose table is in the other unit', () => {
+    const p = calc([], { tes: fixtureTes(), profile: fixtureHourly({ employmentType: 'MONTHLY' }) });
+    expect(p.baseRate).toMatchObject({ unit: 'MONTHLY', tesMinimum: 3200, hourlyRate: 20 });
+    expect(p.grossPay).toBe(3200);
+  });
+
+  it('uses the region fallback for bonuses, as for the pay table', () => {
+    const tes = fixtureTes({
+      regions: ['MUU_SUOMI'],
+      vaativuustasot: [
+        { id: 'H', label: { fi: 'H', en: 'H' }, jobTitles: [{ id: 'hourly', fi: 'h', en: 'h' }], unit: 'HOURLY', tiers: [{ minYears: 0, ratesByRegion: { MUU_SUOMI: 20 } }] },
+      ],
+      bonusRules: [
+        { id: 'evening', nameKey: 'bonus.evening', daysOfWeek: [1, 2, 3, 4, 5], startTime: '18:00', endTime: '22:00', type: 'FIXED_EUR', valueByRegion: { MUU_SUOMI: 2 }, appliesOnPublicHoliday: false },
+      ],
+    });
+    const p = calc([day('2026-11-02', '14:00', '22:00')], { tes, profile: fixtureHourly({ region: 'PKS' }) });
+    expect(line(p, 'bonus.evening')).toMatchObject({ quantity: 4, rate: 2, amount: 8 });
+  });
+
+  it('accepts a 24 h wall-clock shift on the autumn DST night (25 real hours)', () => {
+    const p = calc([shift('2026-10-24T12:00:00+03:00', '2026-10-25T12:00:00+02:00')], {
+      periodStart: '2026-10-01',
+      periodEnd: '2026-10-31',
+    });
+    expect(codes(p)).not.toContain('shiftTooLong');
+    expect(p.workedMinutes).toBe(25 * 60);
+  });
+
+  it('takes the deduction year from the period end (payment date) and warns on unknown years', () => {
+    const tes = fixtureTes({ validTo: '2027-12-31' });
+    const p = calc([], {
+      tes,
+      profile: fixtureMonthly(),
+      periodStart: '2026-12-28',
+      periodEnd: '2027-01-10',
+      options: { includeDeductions: true },
+    });
+    expect(p.deductions?.find((d) => d.key === 'unemployment')).toMatchObject({ rate: 0.0074, amount: 10.69 });
+    const old = calc([], {
+      tes: undefined,
+      profile: profile({ tesId: 'custom', manualBaseRateOverride: 20 }),
+      periodStart: '2024-11-01',
+      periodEnd: '2024-11-30',
+      options: { includeDeductions: true },
+    });
+    expect(codes(old)).toContain('taxRatesFallback');
   });
 });

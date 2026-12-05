@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { calculateDeductions } from '../../engine/deductions';
-import { getTaxRates, TAX_RATES_2026 } from '../../engine/taxRates';
+import { getTaxRates, hasTaxRates, TAX_RATES_2025, TAX_RATES_2026 } from '../../engine/taxRates';
 import type { AgeGroup, DeductionLine } from '../../engine/types';
 
 const byKey = (lines: DeductionLine[], key: string) =>
@@ -9,32 +9,54 @@ const byKey = (lines: DeductionLine[], key: string) =>
 describe('taxRates', () => {
   it('has 2026 rates: TyEL 7.30 % flat, unemployment 0.89 % for 18–64 only', () => {
     expect(TAX_RATES_2026.year).toBe(2026);
-    expect(TAX_RATES_2026.tyelEmployee).toEqual({ UNDER_18: 0.073, '18_TO_64': 0.073, '65_PLUS': 0.073 });
-    expect(TAX_RATES_2026.unemploymentEmployee).toEqual({ UNDER_18: 0, '18_TO_64': 0.0089, '65_PLUS': 0 });
+    expect(TAX_RATES_2026.tyelEmployee).toEqual({ UNDER_17: 0, UNDER_18: 0.073, '18_TO_64': 0.073, '65_PLUS': 0.073, OVER_TYEL_AGE: 0 });
+    expect(TAX_RATES_2026.unemploymentEmployee).toEqual({ UNDER_17: 0, UNDER_18: 0, '18_TO_64': 0.0089, '65_PLUS': 0, OVER_TYEL_AGE: 0 });
+    expect(TAX_RATES_2026.tyelMonthlyThreshold).toBe(71.72);
+  });
+
+  it('has 2025 rates: TyEL 7.15 %, unemployment 0.59 %, TyEL limit 70.08 EUR', () => {
+    expect(TAX_RATES_2025.tyelEmployee['18_TO_64']).toBe(0.0715);
+    expect(TAX_RATES_2025.unemploymentEmployee['18_TO_64']).toBe(0.0059);
+    expect(TAX_RATES_2025.tyelMonthlyThreshold).toBe(70.08);
   });
 
   it('getTaxRates returns exact year and falls back to closest known year', () => {
     expect(getTaxRates(2026)).toBe(TAX_RATES_2026);
     expect(getTaxRates(2027).unemploymentEmployee['18_TO_64']).toBe(0.0074);
     expect(getTaxRates(2030).year).toBe(2027);
-    expect(getTaxRates(2020)).toBe(TAX_RATES_2026);
+    expect(getTaxRates(2025)).toBe(TAX_RATES_2025);
+    expect(getTaxRates(2020)).toBe(TAX_RATES_2025);
+    expect(hasTaxRates(2025)).toBe(true);
+    expect(hasTaxRates(2024)).toBe(false);
+  });
+});
+
+describe('calculateDeductions — TyEL lower earnings limit', () => {
+  it('skips TyEL on a whole-month period under 71.72 EUR (2026)', () => {
+    const p = { ageGroup: '18_TO_64' as const };
+    expect(byKey(calculateDeductions({ grossPay: 71.71, profile: p, year: 2026, fullMonthPeriod: true }).lines, 'tyel')).toBeUndefined();
+    expect(byKey(calculateDeductions({ grossPay: 71.72, profile: p, year: 2026, fullMonthPeriod: true }).lines, 'tyel')?.amount).toBe(5.24);
+    // Shorter periods cannot know the month's total, so TyEL is withheld.
+    expect(byKey(calculateDeductions({ grossPay: 50, profile: p, year: 2026 }).lines, 'tyel')?.amount).toBe(3.65);
   });
 });
 
 describe('calculateDeductions — statutory by age group', () => {
-  const cases: Array<[AgeGroup, number, number | undefined]> = [
+  const cases: Array<[AgeGroup, number | undefined, number | undefined]> = [
+    ['UNDER_17', undefined, undefined],
     ['UNDER_18', 146, undefined],
     ['18_TO_64', 146, 17.8],
     ['65_PLUS', 146, undefined],
+    ['OVER_TYEL_AGE', undefined, undefined],
   ];
   it.each(cases)('%s', (ageGroup, tyel, unemployment) => {
     const r = calculateDeductions({ grossPay: 2000, profile: { ageGroup }, year: 2026 });
     expect(byKey(r.lines, 'tyel')?.amount).toBe(tyel);
-    expect(byKey(r.lines, 'tyel')?.rate).toBe(0.073);
+    expect(byKey(r.lines, 'tyel')?.rate).toBe(tyel === undefined ? undefined : 0.073);
     expect(byKey(r.lines, 'unemployment')?.amount).toBe(unemployment);
     expect(byKey(r.lines, 'withholding')).toBeUndefined();
     expect(r.netPay).toBeNull(); // gross-only view
-    expect(r.total).toBe(tyel + (unemployment ?? 0));
+    expect(r.total).toBe((tyel ?? 0) + (unemployment ?? 0));
   });
 
   it('rounds each line to cents half-up', () => {

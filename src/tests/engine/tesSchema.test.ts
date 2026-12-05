@@ -59,7 +59,7 @@ function validTes(): TesSchema {
         startTime: '22:00',
         endTime: '06:00',
         type: 'PERCENTAGE',
-        valueByRegion: { PKS: 0.4 },
+        valueByRegion: { PKS: 0.4, MUU_SUOMI: 0.4 },
         appliesOnPublicHoliday: true,
       },
     ],
@@ -332,9 +332,13 @@ describe('parseTes', () => {
     );
   });
 
-  it('allows PERCENTAGE rules with partial region values but not with none', () => {
-    expect(() => parseTes(validTes())).not.toThrow(); // night rule has only PKS
-    expectInvalid((t) => (t.bonusRules[1].valueByRegion = {}), /PERCENTAGE rule needs at least one value/);
+  it('rejects PERCENTAGE rules missing a region value too', () => {
+    expect(() => parseTes(validTes())).not.toThrow();
+    expectInvalid(
+      (t) => delete t.bonusRules[1].valueByRegion.MUU_SUOMI,
+      /bonusRules\.1\.valueByRegion\.MUU_SUOMI: Missing value for region 'MUU_SUOMI'/,
+    );
+    expectInvalid((t) => (t.bonusRules[1].valueByRegion = {}), /Missing value for region 'PKS'/);
   });
 
   it('rejects non-positive rates and bonus values', () => {
