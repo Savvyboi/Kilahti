@@ -173,8 +173,11 @@ export function Calendar() {
   };
 
   const pick = (date: string) => {
+    // A click inside the shown period opens that day; a click outside it moves the
+    // period, and the Jakso / Tarkistus tab stays open on the new period.
+    const samePeriod = date >= period.start && date <= period.end;
     setSelectedDate(date);
-    setPanelTab('day');
+    if (samePeriod) setPanelTab('day');
   };
 
   const onKeyDown = (ev: KeyboardEvent<HTMLButtonElement>, date: string) => {

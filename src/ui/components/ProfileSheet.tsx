@@ -260,7 +260,7 @@ function SheetDialog({ profile, periodConfig }: { profile: UserProfile; periodCo
                 value={draft.personalBonus}
                 onChange={(v) => set('personalBonus', v)}
                 inputMode="decimal"
-                placeholder="0,00"
+                placeholder={fmtMoney(0, locale)}
                 error={shownError('personalBonus')}
               />
               <TextField
@@ -268,7 +268,7 @@ function SheetDialog({ profile, periodConfig }: { profile: UserProfile; periodCo
                 value={draft.responsibilityBonus}
                 onChange={(v) => set('responsibilityBonus', v)}
                 inputMode="decimal"
-                placeholder="0,00"
+                placeholder={fmtMoney(0, locale)}
                 error={shownError('responsibilityBonus')}
               />
               <TextField
@@ -440,7 +440,10 @@ function JobSection({
   const [tesQuery, setTesQuery] = useState('');
   const [jobQuery, setJobQuery] = useState('');
 
-  const allTes = useMemo(() => listTes(), []);
+  const allTes = useMemo(
+    () => [...listTes()].sort((a, b) => tesName(a, locale).localeCompare(tesName(b, locale), locale)),
+    [locale],
+  );
   const tesMatches = useMemo(() => {
     const q = normalize(tesQuery);
     if (!q) return allTes;

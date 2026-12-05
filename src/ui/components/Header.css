@@ -8,6 +8,8 @@
 .hdr-local{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#3A352E}
 .hdr-backup-icon{display:none}
 .hdr-pop-title{display:none;font-size:13px}
+.hdr-pop-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hdr-pop-close{margin-left:auto}
 .hdr-pop-row{display:flex;gap:8px}
 .hdr-pop-row .btn{flex:1}
 .hdr-confirm{display:flex;flex-direction:column;gap:10px;border:1px solid #C2580A;background:#FBE3C6;color:#5A2603;border-radius:4px;padding:10px}

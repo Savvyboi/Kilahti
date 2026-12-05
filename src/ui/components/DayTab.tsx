@@ -9,8 +9,9 @@ import type { ShiftTemplate } from '../../db/database';
 import { useAppStore } from '../../store/useAppStore';
 import { fmtDate, fmtDayMonth, fmtHours, fmtMoney, parseDecimal } from '../lib/format';
 import { addDays, isoToHhmm, isoWeekday, minutesFromDayStart, normalizeHhmm, shiftIsoRange } from '../lib/time';
-import { saveDay, type DayDraft } from '../model/actions';
+import { removeEntry, saveDay, saveEntryNotes, type DayDraft } from '../model/actions';
 import { usePaneeli } from '../model/PaneeliContext';
+import { holidayMap } from './CalendarModel';
 import { DayTimeline } from './DayTimeline';
 import { makeLabelFn } from './PanelLabels';
 import { lineBasis, primaryEntry } from './PanelModel';
@@ -48,6 +49,49 @@ function parseHours(s: string): number | null {
 
 const tplLetter = (tpl: ShiftTemplate) => (tpl.name.trim()[0] ?? '?').toUpperCase();
 
+/** Seeded templates keep their Finnish names in the database; show them in the UI language. */
+const DEFAULT_TEMPLATE_IDS = new Set(['default-morning', 'default-evening', 'default-night']);
+const DEFAULT_TEMPLATE_NAMES = new Set(['Aamuvuoro 07–15', 'Iltavuoro 14–22', 'Yövuoro 22–06']);
+const hhmmShort = (hhmm: string) => (hhmm.endsWith(':00') ? hhmm.slice(0, 2) : hhmm);
+
+/** Notes on the day's primary entry; saved when the field loses focus. */
+function NotesField({ entry }: { entry: CalendarEntry }) {
+  const { t } = useTranslation();
+  const [value, setValue] = useState(entry.notes ?? '');
+  const [failed, setFailed] = useState(false);
+  const commit = () => {
+    setFailed(false);
+    saveEntryNotes(entry, value).catch((err: unknown) => {
+      console.error('[kilahti] saving notes failed', err);
+      setFailed(true);
+    });
+  };
+  return (
+    <label className="fld">
+      {t('ui.panel.notes')}
+      <input
+        className="inp"
+        autoComplete="off"
+        maxLength={500}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commit();
+          }
+        }}
+      />
+      {failed && (
+        <span className="pn-err" role="alert">
+          {t('ui.panel.saveFailed')}
+        </span>
+      )}
+    </label>
+  );
+}
+
 export function DayTab() {
   const { t, i18n } = useTranslation();
   const locale = useAppStore((s) => s.locale);
@@ -57,6 +101,7 @@ export function DayTab() {
   const label = makeLabelFn(t, i18n);
 
   const primary = primaryEntry(entries, date);
+  const extras = entries.filter((e) => e.date === date && e.id !== primary?.id);
   const curType: TypeChoice = primary?.type ?? 'OFF';
   const sig = entrySig(date, primary);
 
@@ -210,12 +255,14 @@ export function DayTab() {
 
   const weekday = t(`weekday.${isoWeekday(date)}`);
   const title = `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)} ${fmtDate(date, locale)}`;
+  const holidayKey = holidayMap([date]).get(date);
 
   return (
     <div className="pn-stack">
       <div className="pn-row">
         <h2 className="pn-h2" aria-live="polite">
           {title}
+          {holidayKey && <span className="pn-hol">{t(holidayKey)}</span>}
         </h2>
         <div className="pn-btns">
           <button type="button" className="ibtn" aria-label={t('ui.panel.prevDay')} onClick={() => setSelectedDate(prev)}>
@@ -257,16 +304,22 @@ export function DayTab() {
                     !!primary?.startIso &&
                     !!primary.endIso &&
                     isoToHhmm(primary.startIso) === tpl.startTime &&
-                    isoToHhmm(primary.endIso) === tpl.endTime;
+                    isoToHhmm(primary.endIso) === tpl.endTime &&
+                    (primary.unpaidBreakMinutes ?? 0) === tpl.unpaidBreakMinutes;
                   return (
                     <button key={tpl.id} type="button" className="tplb" aria-pressed={pressed} onClick={() => pickTemplate(tpl)}>
                       <span className="lt" aria-hidden="true">
                         {tplLetter(tpl)}
                       </span>
                       <span className="pn-tpltxt">
-                        <span className="pn-tplname">{tpl.name}</span>
+                        <span className="pn-tplname">
+                          {DEFAULT_TEMPLATE_IDS.has(tpl.id) && DEFAULT_TEMPLATE_NAMES.has(tpl.name)
+                            ? t(`ui.panel.tplDefault.${tpl.id}`)
+                            : tpl.name}
+                        </span>
                         <span className="mono pn-tpltime">
-                          {tpl.startTime.slice(0, 2)}–{tpl.endTime.slice(0, 2)}
+                          {hhmmShort(tpl.startTime)}–{hhmmShort(tpl.endTime)}
+                          {tpl.unpaidBreakMinutes > 0 && ` · −${tpl.unpaidBreakMinutes} min`}
                         </span>
                       </span>
                     </button>
@@ -303,6 +356,52 @@ export function DayTab() {
             </span>
           )}
         </label>
+      )}
+
+      {curType === 'UNPAID_LEAVE' && profile?.employmentType === 'HOURLY' && (
+        <p className="pn-hint">{t('ui.panel.unpaidHourlyHint')}</p>
+      )}
+
+      {primary && <NotesField key={primary.id} entry={primary} />}
+
+      {extras.length > 0 && (
+        <div className="pn-group" role="group" aria-labelledby="pn-day-extra">
+          <span className="eyebrow" id="pn-day-extra">
+            {t('ui.panel.extraEntries')}
+          </span>
+          <ul className="pn-extras">
+            {extras.map((e) => {
+              const what =
+                e.type === 'WORK_SHIFT' && e.startIso && e.endIso
+                  ? `${t('entryType.WORK_SHIFT')} ${isoToHhmm(e.startIso)}–${isoToHhmm(e.endIso)}`
+                  : t(`entryType.${e.type}`);
+              return (
+                <li key={e.id} className="pn-row">
+                  <span>
+                    {what}
+                    {e.notes ? ` · ${e.notes}` : ''}
+                  </span>
+                  <button
+                    type="button"
+                    className="pn-xbtn"
+                    aria-label={t('ui.panel.removeEntry', { what })}
+                    onClick={() =>
+                      removeEntry(e.id).catch((err: unknown) => {
+                        console.error('[kilahti] deleting entry failed', err);
+                        setSaveError(true);
+                      })
+                    }
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                      <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="pn-hint">{t('ui.panel.extraEntriesHint')}</p>
+        </div>
       )}
 
       {saveError && (

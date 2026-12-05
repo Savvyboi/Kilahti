@@ -66,6 +66,9 @@ describe('format', () => {
     expect(fmtRange('2026-11-16', '2026-11-29', 'en')).toBe('16–29 Nov 2026');
     expect(fmtRangeShort('2026-11-16', '2026-11-29', 'fi')).toBe('16.–29.11.');
     expect(fmtRangeShort('2026-11-16', '2026-11-29', 'en')).toBe('16–29 Nov');
+    // Across a year end the short form drops both years.
+    expect(fmtRangeShort('2026-12-28', '2027-01-10', 'fi')).toBe('28.12.–10.1.');
+    expect(fmtRangeShort('2026-12-28', '2027-01-10', 'en')).toBe('28 Dec – 10 Jan');
   });
 
   it('parses typed decimals', () => {

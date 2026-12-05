@@ -84,7 +84,7 @@ export function getFinnishPublicHolidays(year: number): PublicHoliday[] {
     mk(saturdayOnOrAfter(utcDate(year, 10, 31)), 'allSaints'),
     mk(utcDate(year, 12, 6), 'independenceDay'),
     mk(utcDate(year, 12, 25), 'christmasDay'),
-    mk(utcDate(year, 12, 26), 'stPhilipsDay'),
+    mk(utcDate(year, 12, 26), 'stStephensDay'),
   ].sort(byDate);
 }
 

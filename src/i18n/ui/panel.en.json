@@ -9,6 +9,18 @@
   "diffCount": "{{count}} differences",
   "prevDay": "Previous day",
   "nextDay": "Next day",
+  "prevPeriod": "Previous pay period",
+  "nextPeriod": "Next pay period",
+  "notes": "Notes",
+  "unpaidHourlyHint": "On hourly pay, unpaid leave only marks the day: it does not change the pay, because unworked hours are not paid anyway.",
+  "extraEntries": "Other entries on this day",
+  "extraEntriesHint": "These came from an import or an earlier version. They count in the pay; remove any you don't need.",
+  "removeEntry": "Remove {{what}}",
+  "tplDefault": {
+    "default-morning": "Morning shift",
+    "default-evening": "Evening shift",
+    "default-night": "Night shift"
+  },
   "type": "Entry type",
   "templates": "Shift templates",
   "start": "Start",

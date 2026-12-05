@@ -4,11 +4,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../store/useAppStore';
-import { fmtHours, fmtMoney, fmtRange, minutesToHours, parseDecimal } from '../lib/format';
+import { fmtHours, fmtMoney, minutesToHours, parseDecimal } from '../lib/format';
 import { saveIncomeBeforePeriod } from '../model/actions';
 import { usePaneeli } from '../model/PaneeliContext';
 import { makeLabelFn } from './PanelLabels';
 import { deductionBasis, lineBasis } from './PanelModel';
+import { PeriodNav } from './PeriodNav';
 
 export function PeriodTab() {
   const { t, i18n } = useTranslation();
@@ -20,17 +21,15 @@ export function PeriodTab() {
   const units = { d: t('ui.panel.units.d'), month: t('ui.panel.units.month') };
 
   const heading = (
-    <div className="pn-row pn-row-wrap">
-      <h2 className="pn-h2">
-        {t('ui.panel.period')} {fmtRange(period.start, period.end, locale)}
-      </h2>
+    <>
+      <PeriodNav />
       {payslip && (
         <span className="mono pn-sub">
           {t('ui.panel.worked')} {fmtHours(minutesToHours(payslip.workedMinutes), locale)} h · {t('ui.panel.paidHrs')}{' '}
           {fmtHours(result.paidHours, locale)} h
         </span>
       )}
-    </div>
+    </>
   );
   if (!payslip) {
     return (

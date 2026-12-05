@@ -36,7 +36,7 @@ describe('getFinnishPublicHolidays', () => {
       allSaints: '2025-11-01',
       independenceDay: '2025-12-06',
       christmasDay: '2025-12-25',
-      stPhilipsDay: '2025-12-26',
+      stStephensDay: '2025-12-26',
     });
   });
 
@@ -54,7 +54,7 @@ describe('getFinnishPublicHolidays', () => {
       allSaints: '2026-10-31',
       independenceDay: '2026-12-06',
       christmasDay: '2026-12-25',
-      stPhilipsDay: '2026-12-26',
+      stStephensDay: '2026-12-26',
     });
   });
 
@@ -72,7 +72,7 @@ describe('getFinnishPublicHolidays', () => {
       allSaints: '2027-11-06',
       independenceDay: '2027-12-06',
       christmasDay: '2027-12-25',
-      stPhilipsDay: '2027-12-26',
+      stStephensDay: '2027-12-26',
     });
   });
 

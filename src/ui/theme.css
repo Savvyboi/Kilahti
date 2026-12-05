@@ -56,7 +56,7 @@ a{color:#7A3304}a:hover{color:#1C1A17}
 .s-su{background:repeating-linear-gradient(90deg,#1C1A17 0 1px,transparent 1px 3px),#BDB29D}
 .sw{display:inline-block;width:22px;height:10px;border:1px solid #1C1A17;border-radius:1px;vertical-align:middle}
 /* panel */
-.panel{border:1px solid #1C1A17;border-radius:4px;background:#FBF9F4;display:flex;flex-direction:column;height:560px;overflow:hidden}
+.panel{border:1px solid #1C1A17;border-radius:4px;background:#FBF9F4;display:flex;flex-direction:column;min-height:480px;max-height:max(560px,calc(100vh - 140px));overflow:hidden}
 .ptabs{display:flex;gap:0;border-bottom:1px solid #1C1A17;padding:0 12px}
 .ptab{min-height:44px;padding:0 12px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;font-size:14px;font-weight:600;color:#3A352E;display:inline-flex;align-items:center;gap:6px;margin-bottom:-1px}
 .ptab[aria-selected="true"]{border-bottom-color:#1C1A17;color:#1C1A17}

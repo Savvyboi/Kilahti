@@ -13,7 +13,9 @@ function Layout() {
   const { ready } = usePaneeli();
   return (
     <div className="k app-wrap">
+      <a className="skip-link" href="#main">{t('app.skipToContent')}</a>
       <Header />
+      <main id="main" tabIndex={-1}>
       {ready ? (
         <div className="app-main">
           <div className="app-left">
@@ -23,12 +25,13 @@ function Layout() {
           </div>
           <div className="app-right">
             <DataPanel />
-            <p style={{ margin: 0, fontSize: 12, color: '#5F5A52', lineHeight: 1.5, maxWidth: '52ch' }}>{t('app.disclaimer')}</p>
+            <p className="app-disclaimer">{t('app.disclaimer')}</p>
           </div>
         </div>
       ) : (
         <p role="status">{t('common.loading')}</p>
       )}
+      </main>
       <Footer />
       {ready && <ProfileSheet />}
     </div>

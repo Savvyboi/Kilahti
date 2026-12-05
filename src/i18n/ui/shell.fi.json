@@ -1,4 +1,5 @@
 {
+  "close": "Sulje",
   "tagline": "vuorotyön palkkalaskuri ja palkkalaskelman tarkistin",
   "local": "Tiedot pysyvät tällä laitteella",
   "localLong": "Vuorot ja profiili tallentuvat vain tämän selaimen muistiin. Mitään ei lähetetä palvelimelle. Ota varmuuskopio JSON-tiedostona.",

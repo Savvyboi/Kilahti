@@ -80,7 +80,13 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
   const today = todayInHelsinki();
   const focusDate =
     selectedDate ?? (today.slice(0, 7) === selectedMonth ? today : `${selectedMonth}-01`);
-  const period = useMemo(() => periodFor(focusDate, periodConfig), [focusDate, periodConfig]);
+  const rawPeriod = periodFor(focusDate, periodConfig);
+  // Keep the same object while the focus moves inside one period, so the engine
+  // does not recompute on every arrow key.
+  const period = useMemo<DateRange>(
+    () => ({ start: rawPeriod.start, end: rawPeriod.end }),
+    [rawPeriod.start, rawPeriod.end],
+  );
   const weeks = useMemo(() => monthGrid(selectedMonth), [selectedMonth]);
   const rangeStart = weeks[0][0] < period.start ? weeks[0][0] : period.start;
   const lastWeek = weeks[weeks.length - 1];

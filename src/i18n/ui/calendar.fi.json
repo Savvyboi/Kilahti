@@ -25,6 +25,8 @@
     "Y": "Yö",
     "S": "Sairaus",
     "V": "Loma",
+    "P": "Palkallinen poissaolo",
+    "0": "Palkaton",
     "flag": "Ero palkkalaskelmassa"
   }
 }
