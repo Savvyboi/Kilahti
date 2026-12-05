@@ -58,6 +58,8 @@
   "responsibilityBonus": "Responsibility bonus {{unit}}",
   "override": "Own wage {{unit}}",
   "startDate": "Employment start date",
+  "jaksoStart": "Work period (jakso) start date",
+  "jaksoStartHint": "The first day of any one work period. Left empty, periods follow the two-week pay period.",
   "taxToggle": "Calculate tax and net pay",
   "taxBase": "Base rate %",
   "taxAdditional": "Additional rate %",

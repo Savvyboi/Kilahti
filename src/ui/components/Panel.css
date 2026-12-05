@@ -82,7 +82,10 @@
   .pn-sum>div{padding:6px 8px}
   .pn-sumv{font-size:13px}
   .pn-chk-scroll{margin:0 -12px;padding:0 12px}
-  .pn-chk{min-width:380px}
-  .pn-chk td{font-size:12px}
-  .pn .einp{width:76px;height:40px}
+  /* Fit the four columns on a 360–390 px phone so the difference column stays visible;
+     very narrow screens still scroll. */
+  .pn-chk{min-width:340px}
+  .pn-chk-label{hyphens:auto;overflow-wrap:anywhere}
+  .pn-chk td,.pn-chk th{font-size:12px;padding-left:4px;padding-right:4px}
+  .pn .einp{width:68px;height:40px}
 }

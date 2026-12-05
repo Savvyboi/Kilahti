@@ -31,6 +31,7 @@
   "sameStartEnd": "Alku ja loppu eivät voi olla samat",
   "invalidHours": "Anna tunnit väliltä 0–24",
   "invalidBreak": "Anna tauko minuutteina",
+  "breakTooLong": "Tauko ei voi olla yhtä pitkä kuin vuoro",
   "types": {
     "WORK_SHIFT": "Työvuoro",
     "SICK_LEAVE": "Sairaus",

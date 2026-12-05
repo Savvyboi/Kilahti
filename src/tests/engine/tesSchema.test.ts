@@ -108,6 +108,8 @@ describe('bundled TES data files', () => {
     expect(path.endsWith(`/${result.data.id}.json`)).toBe(true);
     expect(result.data.sourceNote).toMatch(/https:\/\//);
     expect(result.data.lomarahaRate).toBe(0.5);
+    // Työaikalaki § 34: Sunday / church holiday work is paid at least +100 %.
+    expect(result.data.sundayMultiplier).toBeGreaterThanOrEqual(1);
   });
 
   it('listTes is sorted by Finnish name', () => {

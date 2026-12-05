@@ -155,6 +155,7 @@ export function TextField({
   disabled,
   placeholder,
   sans,
+  hint,
 }: {
   label: ReactNode;
   value: string;
@@ -165,9 +166,13 @@ export function TextField({
   disabled?: boolean;
   placeholder?: string;
   sans?: boolean;
+  /** Short help text under the field. */
+  hint?: string;
 }) {
   const id = useId();
   const errId = `${id}-err`;
+  const hintId = `${id}-hint`;
+  const describedBy = [error ? errId : '', hint ? hintId : ''].filter(Boolean).join(' ') || undefined;
   return (
     <div className="fld">
       <label htmlFor={id}>{label}</label>
@@ -181,9 +186,14 @@ export function TextField({
         disabled={disabled}
         placeholder={placeholder}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errId : undefined}
+        aria-describedby={describedBy}
         onChange={(e) => onChange(e.target.value)}
       />
+      {hint && (
+        <span id={hintId} className="profile-hint">
+          {hint}
+        </span>
+      )}
       <FieldErrorText id={errId} error={error} dateField={type === 'date'} />
     </div>
   );

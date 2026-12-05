@@ -7,7 +7,9 @@ import type { CalendarEntry, CalendarEntryType, Payslip, TesSchema, UserProfile 
 // calling the engine. Money is rounded half-up to cents per line.
 
 const kaupan = getTes('kaupan-tes-2026')!;
-const sote = getTes('sote-tes-2026')!;
+// The bundled SOTE file expired on 2026-09-30; these tests use its figures in late 2026,
+// so widen its validity to keep the warning list focused on what each test checks.
+const sote = { ...getTes('sote-tes-2026')!, validTo: '2027-12-31' };
 
 // Kaupan, pay group B (myyjä), 0 years, PKS -> 13.66 €/h.
 // Bonuses PKS: evening 4.18 €/h (Mon–Fri, Sun 18–24), night 6.28 €/h (Mon–Sat 00–06),
@@ -186,13 +188,13 @@ describe('calculatePayslip: HOURLY work shifts (Kaupan)', () => {
     expect(p.grossPay).toBe(121.04);
   });
 
-  it('unpaid break reduces bonus minutes proportionally', () => {
-    // Mon 14–22, 60 min break: net 420 of gross 480. Evening overlap 240 * 420/480 = 210 min.
-    // base 7 * 13.66 = 95.62; evening 3.5 * 4.18 = 14.63; total 110.25
+  it('unpaid break is taken outside the bonus window and keeps the full evening bonus', () => {
+    // Mon 14–22, 60 min break: net 420 min. The break fits in 14–18, so the evening bonus keeps 4 h.
+    // base 7 * 13.66 = 95.62; evening 4 * 4.18 = 16.72; total 112.34
     const p = calc([day('2026-11-02', '14:00', '22:00', { unpaidBreakMinutes: 60 })]);
     expect(line(p, 'base')!.amount).toBe(95.62);
-    expect(line(p, 'bonus.evening')).toMatchObject({ quantity: 3.5, amount: 14.63 });
-    expect(p.grossPay).toBe(110.25);
+    expect(line(p, 'bonus.evening')).toMatchObject({ quantity: 4, amount: 16.72 });
+    expect(p.grossPay).toBe(112.34);
   });
 
   it('weekday night shift Mon 22 -> Tue 06: evening + night', () => {
@@ -459,6 +461,75 @@ describe('calculatePayslip: overtime', () => {
     expect(line(p, 'overtime.50')).toMatchObject({ quantity: 12, rate: 10, amount: 120 });
     expect(line(p, 'overtime.100')).toMatchObject({ quantity: 8, rate: 20, amount: 160 });
     expect(p.grossPay).toBe(3080);
+  });
+});
+
+describe('calculatePayslip: TES validity', () => {
+  it('warns when the pay period is not fully inside the TES validity', () => {
+    const tes = fixtureTes({ validFrom: '2026-11-15', validTo: '2027-04-30' });
+    const p = calc([], { tes, profile: fixtureHourly() });
+    expect(codes(p)).toContain('tesNotValid');
+    const ok = calc([], { tes, profile: fixtureHourly(), periodStart: '2026-12-01', periodEnd: '2026-12-31' });
+    expect(codes(ok)).not.toContain('tesNotValid');
+  });
+});
+
+describe('calculatePayslip: overtime across pay period boundaries', () => {
+  // Fixture 20 €/h. Week Mon 2026-11-30 – Sun 2026-12-06: Mon–Sat 7.5 h = 45 h -> weekly OT 5 h @ +50 %.
+  const week = () =>
+    ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05'].map((d) =>
+      day(d, '08:00', '15:30'),
+    );
+  const opts = (periodStart: string, periodEnd: string): CalcOpts => ({
+    tes: fixtureTes(),
+    profile: fixtureHourly(),
+    periodStart,
+    periodEnd,
+  });
+
+  it('weekly overtime of a straddling week is paid in the period containing its Sunday', () => {
+    const dec = calc(week(), opts('2026-12-01', '2026-12-31'));
+    expect(dec.workedMinutes).toBe(5 * 450);
+    expect(line(dec, 'overtime.50')).toMatchObject({ quantity: 5, rate: 10, amount: 50 });
+    const nov = calc(week(), opts('2026-11-01', '2026-11-30'));
+    expect(nov.workedMinutes).toBe(450);
+    expect(line(nov, 'overtime.50')).toBeUndefined();
+  });
+
+  it('a week whose Sunday falls after the period is deferred, even without later entries', () => {
+    // Half-month 1–15.11: week 9–15.11 ends on the 15th (paid), week 16–22.11 not in period.
+    const entries = ['2026-11-09', '2026-11-10', '2026-11-11', '2026-11-12', '2026-11-13', '2026-11-14'].map((d) =>
+      day(d, '08:00', '15:30'),
+    );
+    expect(line(calc(entries, opts('2026-11-01', '2026-11-15')), 'overtime.50')).toMatchObject({ quantity: 5 });
+    expect(line(calc(entries, opts('2026-11-01', '2026-11-13')), 'overtime.50')).toBeUndefined();
+  });
+
+  it('daily overtime of a shift outside the period is not paid again', () => {
+    const entries = [day('2026-11-30', '06:00', '18:00'), day('2026-12-01', '08:00', '16:00')];
+    const dec = calc(entries, opts('2026-12-01', '2026-12-31'));
+    expect(line(dec, 'overtime.50')).toBeUndefined();
+    expect(line(dec, 'overtime.100')).toBeUndefined();
+  });
+
+  it('jaksotyö overtime belongs to the pay period containing the jakso end, counting earlier shifts', () => {
+    // PERIOD_3W anchored 2026-11-02 (jakso 2.–22.11.), 14 weekdays × 10 h = 140 h -> 20 h over.
+    // Two-week pay periods 2.–15.11. and 16.–29.11.: all OT is paid in the second one.
+    const entries: CalendarEntry[] = [];
+    for (const d of [2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 16, 17, 18, 19]) {
+      entries.push(day(`2026-11-${String(d).padStart(2, '0')}`, '08:00', '18:00'));
+    }
+    const o = (ps: string, pe: string): CalcOpts => ({
+      ...opts(ps, pe),
+      profile: fixtureHourly({ workingTimeModel: 'PERIOD_3W' }),
+      options: { periodAnchorDate: '2026-11-02' },
+    });
+    const first = calc(entries, o('2026-11-02', '2026-11-15'));
+    expect(line(first, 'overtime.50')).toBeUndefined();
+    const second = calc(entries, o('2026-11-16', '2026-11-29'));
+    expect(second.workedMinutes).toBe(4 * 600);
+    expect(line(second, 'overtime.50')).toMatchObject({ quantity: 12, amount: 120 });
+    expect(line(second, 'overtime.100')).toMatchObject({ quantity: 8, amount: 160 });
   });
 });
 
