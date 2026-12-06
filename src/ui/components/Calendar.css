@@ -12,7 +12,7 @@
 .cal-narrow{display:none}
 .cell .gmini{display:none}
 .cal-flag-mini{display:none}
-.cal-holname{font-size:11px;color:#1C1A17;line-height:1.25;overflow-wrap:anywhere}
+.cal-holname{font-size:11px;color:#1C1A17;line-height:1.25;overflow-wrap:break-word;hyphens:auto}
 .cal-amt{margin-top:auto}
 .cell.cal-today .dnum{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .cell .pill + .pill{margin-top:-2px}

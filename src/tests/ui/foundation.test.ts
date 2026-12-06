@@ -124,6 +124,33 @@ describe('compute', () => {
     expect([...r.flaggedDates]).toEqual(['2026-11-17']);
   });
 
+  it('day results of sick days follow their sick run like the period does', () => {
+    // Employment under a month: the run's first day is a waiting day (0 €), later days are paid
+    // at 50 %. Each day must agree with the period, also for a run that started before the grid.
+    const newHire = { ...profile, employmentStartDate: '2026-11-01' };
+    const sick: CalendarEntry[] = ['2026-11-12', '2026-11-13', '2026-11-16', '2026-11-17'].map((date, i) => ({
+      id: `s${i}`,
+      date,
+      type: 'SICK_LEAVE',
+      paidHoursOverride: 7.5,
+    }));
+    const days = computeDays(newHire, tes, sick, period);
+    expect(days.get('2026-11-16')!.amount).toBeGreaterThan(0);
+    const p = computePeriod(newHire, tes, sick, period, [], days).payslip!;
+    const sum = (days.get('2026-11-16')!.amount + days.get('2026-11-17')!.amount);
+    expect(sum).toBeCloseTo(p.lines.find((l) => l.key === 'sick')!.amount, 2);
+    const fresh = computeDays(newHire, tes, sick.slice(2), period);
+    expect(fresh.get('2026-11-16')!.amount).toBe(0); // a new run: waiting day
+  });
+
+  it('an unpaid sick day of a monthly employee is a deduction, not paid hours', () => {
+    const monthly = { ...profile, employmentType: 'MONTHLY' as const, employmentStartDate: '2026-11-10' };
+    const days = computeDays(monthly, tes, [{ id: 's', date: '2026-11-19', type: 'SICK_LEAVE', paidHoursOverride: 7.5 }], period);
+    const d = days.get('2026-11-19')!;
+    expect(d.amount).toBeLessThan(0);
+    expect(d.paidHours).toBe(0);
+  });
+
   it('returns empty results without a profile', () => {
     expect(computeDays(null, undefined, entries, period).get('2026-11-17')!.amount).toBe(0);
     expect(computePeriod(null, undefined, entries, period, [], new Map()).payslip).toBeNull();

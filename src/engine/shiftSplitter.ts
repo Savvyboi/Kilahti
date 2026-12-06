@@ -206,7 +206,8 @@ function isEligible(rule: BonusRule, seg: ShiftSegment): boolean {
  * Break handling: the unpaid break is assumed to be taken outside the rule's
  * window where the shift allows it, as payroll normally does. So for each shift
  * and rule the bonus minutes are the window overlap, capped at the shift's net
- * (paid) minutes; the cap is used up segment by segment in time order. Example:
+ * (paid) minutes, shared by the rules with the same nameKey; the cap is used up
+ * segment by segment in time order. Example:
  * 14–22 with a 30 min break still earns 4 h of an 18–24 evening bonus.
  * The rule value for `region` is found with `resolveRegionValue` (aliases and the
  * single-region fallback, as for the pay table); pass the TES's `regions` as
@@ -238,12 +239,15 @@ export function allocateBonuses(
       .sort((a, b) => a.start - b.start);
     const net = timed.reduce((a, x) => a + Math.max(0, x.seg.minutes), 0);
     if (net <= 0) continue;
+    // The cap is shared by all rules with the same nameKey: a window split over two
+    // rules (night 22–24 and 00–07) is still one bonus and cannot exceed paid time.
+    const remainingByName = new Map<string, number>();
 
     for (const rule of rules) {
       const value = resolveRegionValue(rule.valueByRegion, region, tesRegions);
       if (value === undefined) continue;
       const ratePerHour = rule.type === 'FIXED_EUR' ? dec(value) : dec(value).times(baseHourlyRate);
-      let remaining = net;
+      let remaining = remainingByName.get(rule.nameKey) ?? net;
       for (const { seg, start, end } of timed) {
         if (remaining <= 0) break;
         if (!isEligible(rule, seg)) continue;
@@ -264,6 +268,7 @@ export function allocateBonuses(
           amount: rateTimesMinutes(ratePerHour, minutes),
         });
       }
+      remainingByName.set(rule.nameKey, remaining);
     }
   }
   return out;

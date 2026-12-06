@@ -17,8 +17,11 @@
  *   base + premium, and unpaid leave is deducted at the hourly rate.
  *   A MONTHLY salary is prorated to the pay period by calendar days (see
  *   `monthFraction`): a 2-week period pays 14/30 or 14/31 of a month.
- * - Sick-leave full-pay day limits are counted within this period only. Length of
- *   employment is taken at the onset of each sick run (consecutive calendar dates).
+ * - Sick leave: a sick run (one illness) is a series of sick days with nothing else
+ *   logged between them and at most 4 days off in a row (see `sameSickRun`); sick
+ *   days in `entries` before the period continue a run. TES full-pay days are calendar
+ *   days from the onset of the run. Length of employment is taken at the onset.
+ *   A relapse of the same illness after a working day is not linked to the earlier run.
  * - TES waiting day (employment shorter than `waitingDayIfEmploymentUnderMonths`):
  *   the first day of a sick run is unpaid; then the TES full-pay days apply.
  * - Where the TES gives no full-pay days for the length of employment (or, for
@@ -69,6 +72,12 @@ export interface CalculatePayslipInput {
      * this off: a monthly salary is not earned by a single day.
      */
     monthlySalaryLines?: boolean;
+    /**
+     * Let shifts in `entries` outside the period count towards weekly / jakso overtime.
+     * Default true. Per-day views turn this off and pass earlier entries only so that
+     * a sick day knows its sick run.
+     */
+    overtimeContext?: boolean;
   };
 }
 
@@ -110,6 +119,19 @@ function nthArkipaivaAfter(date: string, n: number): string {
     if (isArkipaiva(d)) count += 1;
   }
   return d;
+}
+
+/** Longest stretch of days without entries that still continues a sick run (a weekend plus a holiday). */
+const SICK_RUN_MAX_GAP_DAYS = 4;
+
+/**
+ * Two sick days belong to the same sick run (one illness) when nothing else is logged
+ * between them and the gap is at most SICK_RUN_MAX_GAP_DAYS days off: sick days are
+ * logged on scheduled working days, so Mon–Fri, weekend, Mon–Fri is one illness.
+ */
+function sameSickRun(prev: string, date: string, otherEntryDates: string[]): boolean {
+  if (date > addDays(prev, SICK_RUN_MAX_GAP_DAYS + 1)) return false;
+  return !otherEntryDates.some((d) => d > prev && d < date);
 }
 
 function daysInMonthOf(date: string): number {
@@ -271,7 +293,7 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
 
   // Shifts outside the pay period only feed weekly / jakso overtime thresholds.
   const contextMinutesByDate: Record<string, number> = { ...minutesByShiftDate };
-  for (const entry of input.entries) {
+  for (const entry of options.overtimeContext === false ? [] : input.entries) {
     if (entry.type !== 'WORK_SHIFT' || (entry.date >= periodStart && entry.date <= periodEnd)) continue;
     if (!entry.startIso || !entry.endIso) continue;
     try {
@@ -378,26 +400,37 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
     const rules = tes?.sickLeave;
     let paidMinutes = 0;
     let halfMinutes = 0;
-    let paidDays = 0;
+    let onset = '';
     let prevDate: string | null = null;
     let statutoryUntil = '';
     let employedMonths: number | null = null;
-    for (const entry of sick) {
+    // Sick days before the period (in `input.entries`) only set the run state: the
+    // onset, the waiting day and how much of the full-pay time is already used.
+    const allSick = input.entries
+      .filter((e) => e.type === 'SICK_LEAVE' && e.date <= periodEnd)
+      .sort((a, b) => a.date.localeCompare(b.date));
+    const otherDates = input.entries.filter((e) => e.type !== 'SICK_LEAVE').map((e) => e.date);
+    for (const entry of allSick) {
+      const inPeriod = entry.date >= periodStart;
       const minutes = absenceMinutes(entry);
-      const firstOfRun = prevDate === null || addDays(prevDate, 1) !== entry.date;
+      const firstOfRun = prevDate === null || !sameSickRun(prevDate, entry.date, otherDates);
       if (firstOfRun) {
         // Tenure is counted at the onset of each sick run, not at the period start.
+        onset = entry.date;
         employedMonths = profile.employmentStartDate ? monthsBetween(profile.employmentStartDate, entry.date) : null;
         statutoryUntil = nthArkipaivaAfter(entry.date, 9);
       }
       prevDate = entry.date;
+      const report = (code: string) => {
+        if (inPeriod) warnings.push(warn(code, entry));
+      };
       if (minutes === null) {
-        warnings.push(warn('missingShiftTimes', entry));
+        report('missingShiftTimes');
         continue;
       }
       // TES waiting day (karenssipäivä): the first day of the run is unpaid.
       if (firstOfRun && rules && employedMonths !== null && employedMonths < rules.waitingDayIfEmploymentUnderMonths) {
-        warnings.push(warn('waitingDay', entry));
+        report('waitingDay');
         continue;
       }
       const tableDays =
@@ -408,17 +441,18 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
       if (tableDays === 0 || (tableDays === null && shortEmployment)) {
         // Statutory minimum (Työsopimuslaki 2:11): pay until the end of the 9th
         // arkipäivä after the onset; 50 % when employment has lasted under a month.
-        if (entry.date > statutoryUntil) warnings.push(warn('sickPayLimitExceeded', entry));
+        if (entry.date > statutoryUntil) report('sickPayLimitExceeded');
+        else if (!inPeriod) continue;
         else if (shortEmployment) halfMinutes += minutes;
         else paidMinutes += minutes;
         continue;
       }
-      if (paidDays >= (tableDays ?? Infinity)) {
-        warnings.push(warn('sickPayLimitExceeded', entry));
+      // TES full-pay days are calendar days from the onset (days off included).
+      if (tableDays !== null && entry.date >= addDays(onset, tableDays)) {
+        report('sickPayLimitExceeded');
         continue;
       }
-      paidDays += 1;
-      paidMinutes += minutes;
+      if (inPeriod) paidMinutes += minutes;
     }
     if (isMonthly) {
       // Monthly salary continues during paid sick days; only unpaid portions are deducted.

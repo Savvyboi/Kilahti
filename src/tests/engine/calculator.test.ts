@@ -615,6 +615,12 @@ describe('calculatePayslip: MONTHLY employee (SOTE)', () => {
     expect(p.grossPay).toBe(2918.86);
   });
 
+  it('a bonus split over two rules with the same name is capped at the paid minutes', () => {
+    // 22:00–06:00 with a 30 min break = 7.5 paid h: night-late 2 h + night-early 6 h would be 8 h.
+    const p = calc([shift('2026-11-02T22:00:00+02:00', '2026-11-03T06:00:00+02:00', { unpaidBreakMinutes: 30 })], { tes: sote, profile: nurse() });
+    expect(line(p, 'bonus.night')).toMatchObject({ quantity: 7.5 });
+  });
+
   it('unpaid leave is deducted at the hourly rate', () => {
     // 8 h * 17.36 = 138.88 -> 2830.32 - 138.88 = 2691.44
     const p = calc([absence('UNPAID_LEAVE', '2026-11-02', { paidHoursOverride: 8 })], { tes: sote, profile: nurse() });
@@ -736,12 +742,51 @@ describe('calculatePayslip: sick leave (HOURLY, Kaupan)', () => {
     expect(p.grossPay).toBe(0);
   });
 
-  it('a gap starts a new sick run with a new waiting day', () => {
-    // Nov 2 (waiting), Nov 3 (50 %: 7.5 * 6.83 = 51.225 -> 51.23), Nov 5 (new run: waiting)
-    const entries = [...absenceRun('SICK_LEAVE', '2026-11-02', 2, 7.5), absence('SICK_LEAVE', '2026-11-05', { paidHoursOverride: 7.5 })];
+  it('a working day between sick days starts a new sick run with a new waiting day', () => {
+    // Nov 2 (waiting), Nov 3 (50 %: 7.5 * 6.83 = 51.225 -> 51.23), Nov 4 worked, Nov 5 (new run: waiting)
+    const entries = [
+      ...absenceRun('SICK_LEAVE', '2026-11-02', 2, 7.5),
+      shift('2026-11-04T08:00:00+02:00', '2026-11-04T12:00:00+02:00'),
+      absence('SICK_LEAVE', '2026-11-05', { paidHoursOverride: 7.5 }),
+    ];
     const p = calc(entries, { profile: profile({ employmentStartDate: '2026-10-20' }) });
     expect(line(p, 'sick')).toMatchObject({ quantity: 7.5, amount: 51.23 });
     expect(codes(p)).toEqual(['waitingDay', 'waitingDay']);
+  });
+
+  it('days off between sick days (a weekend) continue the same sick run', () => {
+    // Fri Nov 6 (waiting), weekend not logged, Mon Nov 9 and Tue Nov 10 at 50 %: 15 h * 6.83 = 102.45
+    const entries = [
+      absence('SICK_LEAVE', '2026-11-06', { paidHoursOverride: 7.5 }),
+      ...absenceRun('SICK_LEAVE', '2026-11-09', 2, 7.5),
+    ];
+    const p = calc(entries, { profile: profile({ employmentStartDate: '2026-10-20' }) });
+    expect(line(p, 'sick')).toMatchObject({ quantity: 15, amount: 102.45 });
+    expect(codes(p)).toEqual(['waitingDay']);
+  });
+
+  it('a gap of more than 4 days off starts a new sick run', () => {
+    const entries = [absence('SICK_LEAVE', '2026-11-02', { paidHoursOverride: 7.5 }), absence('SICK_LEAVE', '2026-11-08', { paidHoursOverride: 7.5 })];
+    const p = calc(entries, { profile: profile({ employmentStartDate: '2026-10-20' }) });
+    expect(line(p, 'sick')).toBeUndefined();
+    expect(codes(p)).toEqual(['waitingDay', 'waitingDay']);
+  });
+
+  it('full-pay days are calendar days from the onset, also when only working days are logged', () => {
+    // start 2026-09-15 -> 1 month -> 10 days: onset Mon Nov 2, paid through Wed Nov 11.
+    // Logged Mon–Fri Nov 2–6 and Nov 9–13: Nov 2–6, 9–11 paid = 8 days * 7.5 h = 60 h * 13.66 = 819.60
+    const entries = [...absenceRun('SICK_LEAVE', '2026-11-02', 5, 7.5), ...absenceRun('SICK_LEAVE', '2026-11-09', 5, 7.5)];
+    const p = calc(entries, { profile: profile({ employmentStartDate: '2026-09-15' }) });
+    expect(line(p, 'sick')).toMatchObject({ quantity: 60, amount: 819.6 });
+    expect(p.warnings.map((w) => w.date)).toEqual(['2026-11-12', '2026-11-13']);
+  });
+
+  it('sick days before the period continue the run but are not paid in this period', () => {
+    // Run from Oct 26 (1 month -> 10 days through Nov 4). Period Nov: Nov 1–4 paid (30 h), Nov 5 over the limit.
+    const entries = absenceRun('SICK_LEAVE', '2026-10-26', 11, 7.5);
+    const p = calc(entries, { profile: profile({ employmentStartDate: '2026-09-15' }) });
+    expect(line(p, 'sick')).toMatchObject({ quantity: 30 });
+    expect(p.warnings.map((w) => `${w.code} ${w.date}`)).toEqual(['sickPayLimitExceeded 2026-11-05']);
   });
 
   it('50 % pay ends after the 9th arkipäivä following onset (TSL 2:11)', () => {
