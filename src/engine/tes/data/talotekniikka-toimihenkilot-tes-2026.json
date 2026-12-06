@@ -1,0 +1,295 @@
+{
+  "id": "talotekniikka-toimihenkilot-tes-2026",
+  "name": {
+    "fi": "Talotekniikka-alan toimihenkilöiden työehtosopimus 2025-2028",
+    "en": "Building services sector salaried employees collective agreement 2025-2028"
+  },
+  "union": "Pro",
+  "industry": "building services (HVAC)",
+  "validFrom": "2026-07-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Agreement 17.4.2025-29.2.2028 (Talotekniikkaliitto - Pro), https://proliitto.fi/talotekniikka-tes . Job-grade pay PR 1-10 from 1.7.2026 (PR 1 and 2 share one rate). Shift supplements from 1.7.2026 (§18): evening 2.67 EUR/h, night 4.88 EUR/h; evening work 18-23, night work 23-06. Regular time 8 h/day, 40 h/week in production (7.5/37.5 h otherwise) (§4). Overtime daily first 2 h +50 % then +100 %, weekly first 8 h +50 % then +100 % (§16); divisor 160 (158 for 37.5 h). Sunday: extra single hourly pay (§17). Lomaraha 50 % (§25). Sick pay 1 week (under 1 month), 4 weeks (1 month - 5 years), 3 months (5+ years). NOT MODELLED: Saturday overtime +100 %; table 1.7.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "1-2",
+      "label": {
+        "fi": "Palkkaryhmä 1-2",
+        "en": "Pay grade 1-2"
+      },
+      "jobTitles": [
+        {
+          "id": "1-2-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 1-2",
+          "en": "Salaried employee, pay grade 1-2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1977
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": {
+        "fi": "Palkkaryhmä 3",
+        "en": "Pay grade 3"
+      },
+      "jobTitles": [
+        {
+          "id": "3-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 3",
+          "en": "Salaried employee, pay grade 3"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2179
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": {
+        "fi": "Palkkaryhmä 4",
+        "en": "Pay grade 4"
+      },
+      "jobTitles": [
+        {
+          "id": "4-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 4",
+          "en": "Salaried employee, pay grade 4"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2448
+          }
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": {
+        "fi": "Palkkaryhmä 5",
+        "en": "Pay grade 5"
+      },
+      "jobTitles": [
+        {
+          "id": "5-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 5",
+          "en": "Salaried employee, pay grade 5"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2744
+          }
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": {
+        "fi": "Palkkaryhmä 6",
+        "en": "Pay grade 6"
+      },
+      "jobTitles": [
+        {
+          "id": "6-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 6",
+          "en": "Salaried employee, pay grade 6"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3106
+          }
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "label": {
+        "fi": "Palkkaryhmä 7",
+        "en": "Pay grade 7"
+      },
+      "jobTitles": [
+        {
+          "id": "7-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 7",
+          "en": "Salaried employee, pay grade 7"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3414
+          }
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "label": {
+        "fi": "Palkkaryhmä 8",
+        "en": "Pay grade 8"
+      },
+      "jobTitles": [
+        {
+          "id": "8-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 8",
+          "en": "Salaried employee, pay grade 8"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3759
+          }
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "label": {
+        "fi": "Palkkaryhmä 9",
+        "en": "Pay grade 9"
+      },
+      "jobTitles": [
+        {
+          "id": "9-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 9",
+          "en": "Salaried employee, pay grade 9"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4103
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "label": {
+        "fi": "Palkkaryhmä 10",
+        "en": "Pay grade 10"
+      },
+      "jobTitles": [
+        {
+          "id": "10-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 10",
+          "en": "Salaried employee, pay grade 10"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4445
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "23:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.67
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "23:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 4.88
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 7
+      },
+      {
+        "minMonths": 1,
+        "days": 28
+      },
+      {
+        "minMonths": 60,
+        "days": 90
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 0
+  },
+  "lomarahaRate": 0.5
+}

@@ -1,0 +1,341 @@
+{
+  "id": "kojamo-toimihenkilot-tes-2026",
+  "name": {
+    "fi": "Kojamo Oyj:n työehtosopimus 2025-2027",
+    "en": "Kojamo collective agreement 2025-2027"
+  },
+  "union": "Pro",
+  "industry": "property",
+  "validFrom": "2026-04-01",
+  "validTo": "2027-12-31",
+  "sourceNote": "Company agreement 13.3.2025-31.12.2027 (Kojamo Oyj - Pro), https://proliitto.fi/kojamo-tes . Minimum of the pay range for Hay grades 9-20 from 1.4.2026, PKS / muu Suomi (§14); ranges have no fixed experience steps. Regular time 7 h 15 min/day, 36 h 15 min/week (37.5 h possible for contracts from 1.3.2020) (§5). Overtime daily first 2 h +50 % then +100 %, weekly first 7 h +50 % then +100 % (§11); divisor 153 (158 for 7.5 h days). Sunday and holiday work +100 % (§10). Lomaraha 50 % (§25). Sick pay 5 weeks (1 month - 1 year), 6 weeks (1-5 years), 4 months (5+ years) (§17). No evening, night or shift supplements appear in the agreement text; Saturday is a fixed day off (§7). NOT MODELLED: holiday-eve overtime +100 %; overtime thresholds 8 h/40 h are an assumption; termination option 31.12.2026 (status unchecked); table 1.4.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 36.25,
+  "monthlyToHourlyDivisor": 153,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "9",
+      "label": {
+        "fi": "Hay-taso 9",
+        "en": "Hay grade 9"
+      },
+      "jobTitles": [
+        {
+          "id": "9-toimihenkilo",
+          "fi": "Toimihenkilö, hay-taso 9",
+          "en": "Salaried employee, hay grade 9"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2391,
+            "MUU_SUOMI": 2280
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "label": {
+        "fi": "Hay-taso 10",
+        "en": "Hay grade 10"
+      },
+      "jobTitles": [
+        {
+          "id": "10-toimihenkilo",
+          "fi": "Toimihenkilö, hay-taso 10",
+          "en": "Salaried employee, hay grade 10"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2533,
+            "MUU_SUOMI": 2417
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "label": {
+        "fi": "Hay-taso 11",
+        "en": "Hay grade 11"
+      },
+      "jobTitles": [
+        {
+          "id": "11-toimihenkilo",
+          "fi": "Toimihenkilö, hay-taso 11",
+          "en": "Salaried employee, hay grade 11"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2607,
+            "MUU_SUOMI": 2487
+          }
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "label": {
+        "fi": "Hay-taso 12",
+        "en": "Hay grade 12"
+      },
+      "jobTitles": [
+        {
+          "id": "12-toimihenkilo",
+          "fi": "Toimihenkilö, hay-taso 12",
+          "en": "Salaried employee, hay grade 12"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2818,
+            "MUU_SUOMI": 2689
+          }
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "label": {
+        "fi": "Hay-taso 13",
+        "en": "Hay grade 13"
+      },
+      "jobTitles": [
+        {
+          "id": "13-toimihenkilo",
+          "fi": "Toimihenkilö, hay-taso 13",
+          "en": "Salaried employee, hay grade 13"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3162,
+            "MUU_SUOMI": 3013
+          }
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "label": {
+        "fi": "Hay-taso 14",
+        "en": "Hay grade 14"
+      },
+      "jobTitles": [
+        {
+          "id": "14-toimihenkilo",
+          "fi": "Toimihenkilö, hay-taso 14",
+          "en": "Salaried employee, hay grade 14"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3404,
+            "MUU_SUOMI": 3243
+          }
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "label": {
+        "fi": "Hay-taso 15",
+        "en": "Hay grade 15"
+      },
+      "jobTitles": [
+        {
+          "id": "15-toimihenkilo",
+          "fi": "Toimihenkilö, hay-taso 15",
+          "en": "Salaried employee, hay grade 15"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3790,
+            "MUU_SUOMI": 3602
+          }
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "label": {
+        "fi": "Hay-taso 16",
+        "en": "Hay grade 16"
+      },
+      "jobTitles": [
+        {
+          "id": "16-toimihenkilo",
+          "fi": "Toimihenkilö, hay-taso 16",
+          "en": "Salaried employee, hay grade 16"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 4298,
+            "MUU_SUOMI": 4085
+          }
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "label": {
+        "fi": "Hay-taso 17",
+        "en": "Hay grade 17"
+      },
+      "jobTitles": [
+        {
+          "id": "17-toimihenkilo",
+          "fi": "Toimihenkilö, hay-taso 17",
+          "en": "Salaried employee, hay grade 17"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 5089,
+            "MUU_SUOMI": 4835
+          }
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "label": {
+        "fi": "Hay-taso 18",
+        "en": "Hay grade 18"
+      },
+      "jobTitles": [
+        {
+          "id": "18-toimihenkilo",
+          "fi": "Toimihenkilö, hay-taso 18",
+          "en": "Salaried employee, hay grade 18"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 5821,
+            "MUU_SUOMI": 5530
+          }
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "label": {
+        "fi": "Hay-taso 19",
+        "en": "Hay grade 19"
+      },
+      "jobTitles": [
+        {
+          "id": "19-toimihenkilo",
+          "fi": "Toimihenkilö, hay-taso 19",
+          "en": "Salaried employee, hay grade 19"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 6669,
+            "MUU_SUOMI": 6337
+          }
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "label": {
+        "fi": "Hay-taso 20",
+        "en": "Hay grade 20"
+      },
+      "jobTitles": [
+        {
+          "id": "20-toimihenkilo",
+          "fi": "Toimihenkilö, hay-taso 20",
+          "en": "Salaried employee, hay grade 20"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 8085,
+            "MUU_SUOMI": 7681
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 35
+      },
+      {
+        "minMonths": 12,
+        "days": 42
+      },
+      {
+        "minMonths": 60,
+        "days": 120
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 1
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
+}

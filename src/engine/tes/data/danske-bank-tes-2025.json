@@ -1,0 +1,172 @@
+{
+  "id": "danske-bank-tes-2025",
+  "name": {
+    "fi": "Danske Bankin työehtosopimus 2025-2028",
+    "en": "Danske Bank collective agreement 2025-2028"
+  },
+  "union": "Pro",
+  "industry": "finance",
+  "validFrom": "2025-04-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Company agreement 25.3.2025-29.2.2028 (Danske Bank - Pro), https://proliitto.fi/danske-bank-tes . Only the 1.4.2025 minimum pay table (Liite 1, job groups 60, 70 and 80; PKS = Helsinki, Espoo, Vantaa, Kauniainen) was on the page; later raises are not applied, so the rates are likely low for 2026. Evening 18-21 +22 %, night 21-06 +30 % of the simple hourly pay (§17); Saturday work +50 % (00-24, §18); Sunday +100 % (§12). Regular time 7.5 h/day, 37.5 h/week (§5). Overtime daily first 2 h +50 % then +100 %, weekly first 8 h +50 % then +100 % (§10). Divisor 156 for hourly pay (152 for overtime). Lomaraha 50 % of the holiday day pay. Full fixed pay for up to 60 days of illness, then 75 % (§27). NOT MODELLED: groups 30-50 (minimums not on the page); trainee pay 90 %; overtime 21-06 +100 %; holiday-eve +100 % and holiday +150 % premiums; termination option 28.2.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 156,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "60",
+      "label": {
+        "fi": "Tehtäväryhmä 60",
+        "en": "Job group 60"
+      },
+      "jobTitles": [
+        {
+          "id": "60-toimihenkilo",
+          "fi": "Toimihenkilö, tehtäväryhmä 60",
+          "en": "Salaried employee, job group 60"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2475,
+            "MUU_SUOMI": 2388
+          }
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "label": {
+        "fi": "Tehtäväryhmä 70",
+        "en": "Job group 70"
+      },
+      "jobTitles": [
+        {
+          "id": "70-toimihenkilo",
+          "fi": "Toimihenkilö, tehtäväryhmä 70",
+          "en": "Salaried employee, job group 70"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2619,
+            "MUU_SUOMI": 2519
+          }
+        }
+      ]
+    },
+    {
+      "id": "80",
+      "label": {
+        "fi": "Tehtäväryhmä 80",
+        "en": "Job group 80"
+      },
+      "jobTitles": [
+        {
+          "id": "80-toimihenkilo",
+          "fi": "Toimihenkilö, tehtäväryhmä 80",
+          "en": "Salaried employee, job group 80"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2896,
+            "MUU_SUOMI": 2763
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.22,
+        "MUU_SUOMI": 0.22
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "21:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "00:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.5,
+        "MUU_SUOMI": 0.5
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 37.5,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 60
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 0
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
+}

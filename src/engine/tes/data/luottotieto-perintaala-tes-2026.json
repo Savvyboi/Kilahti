@@ -1,0 +1,513 @@
+{
+  "id": "luottotieto-perintaala-tes-2026",
+  "name": {
+    "fi": "Luottotieto- ja perintäalan työehtosopimus 2025-2028",
+    "en": "Credit information and debt collection sector collective agreement 2025-2028"
+  },
+  "union": "Pro",
+  "industry": "finance",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Agreement 3.4.2025-29.2.2028 (Palvelualojen työnantajat PALTA - Pro), https://proliitto.fi/luottotieto-ja-perinta-ala-tes . Monthly minimum pay from 1.6.2026 by level 1-5.2 and experience class (columns printed as 1.-2., 3.-4., 5.-7., 8.-11., 12.-15. and 16.; read as experience years, so tiers start at 0, 2, 4, 7, 11 and 15 years); PKS = Helsinki/Espoo/Vantaa/Kauniainen. NOT VERIFIED: the page has the 2025-2028 protocol but the articles of the expired 2023-2025 text, so these rules come from that text: evening supplement 20 % (regular hours 17.30-23), night 30 % (23-07), shift supplements the same; regular time 8 h/day, 40 h/week; overtime weekdays first 2 h +50 % then +100 % (Sunday +150/200 % not modelled); divisor 156; lomaraha 50 %; sick pay 4 weeks (under 3 years), 5 weeks (3-5 years), 6 weeks (over 5 years), 8 weeks (over 10 years). Not modelled: Saturday +50 % (old Liite 3, applies to a subset of staff), hourly-paid minimums, table 1.6.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 156,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "1",
+      "label": {
+        "fi": "Vaativuustaso 1",
+        "en": "Job level 1"
+      },
+      "jobTitles": [
+        {
+          "id": "1-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuustaso 1",
+          "en": "Salaried employee, job level 1"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2026,
+            "MUU_SUOMI": 1958
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 2068,
+            "MUU_SUOMI": 2004
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 2115,
+            "MUU_SUOMI": 2051
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 2167,
+            "MUU_SUOMI": 2089
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 2220,
+            "MUU_SUOMI": 2147
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "PKS": 2267,
+            "MUU_SUOMI": 2187
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "label": {
+        "fi": "Vaativuustaso 2",
+        "en": "Job level 2"
+      },
+      "jobTitles": [
+        {
+          "id": "2-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuustaso 2",
+          "en": "Salaried employee, job level 2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2238,
+            "MUU_SUOMI": 2184
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 2291,
+            "MUU_SUOMI": 2236
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 2328,
+            "MUU_SUOMI": 2283
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 2414,
+            "MUU_SUOMI": 2337
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 2490,
+            "MUU_SUOMI": 2394
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "PKS": 2593,
+            "MUU_SUOMI": 2482
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": {
+        "fi": "Vaativuustaso 3",
+        "en": "Job level 3"
+      },
+      "jobTitles": [
+        {
+          "id": "3-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuustaso 3",
+          "en": "Salaried employee, job level 3"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2375,
+            "MUU_SUOMI": 2308
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 2420,
+            "MUU_SUOMI": 2356
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 2505,
+            "MUU_SUOMI": 2413
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 2590,
+            "MUU_SUOMI": 2489
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 2686,
+            "MUU_SUOMI": 2569
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "PKS": 2812,
+            "MUU_SUOMI": 2684
+          }
+        }
+      ]
+    },
+    {
+      "id": "4.1",
+      "label": {
+        "fi": "Vaativuustaso 4.1",
+        "en": "Job level 4.1"
+      },
+      "jobTitles": [
+        {
+          "id": "4-1-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuustaso 4.1",
+          "en": "Salaried employee, job level 4.1"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2480,
+            "MUU_SUOMI": 2390
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 2561,
+            "MUU_SUOMI": 2464
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 2666,
+            "MUU_SUOMI": 2558
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 2766,
+            "MUU_SUOMI": 2654
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 2879,
+            "MUU_SUOMI": 2748
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "PKS": 3007,
+            "MUU_SUOMI": 2868
+          }
+        }
+      ]
+    },
+    {
+      "id": "4.2",
+      "label": {
+        "fi": "Vaativuustaso 4.2",
+        "en": "Job level 4.2"
+      },
+      "jobTitles": [
+        {
+          "id": "4-2-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuustaso 4.2",
+          "en": "Salaried employee, job level 4.2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2606,
+            "MUU_SUOMI": 2515
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 2691,
+            "MUU_SUOMI": 2595
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 2811,
+            "MUU_SUOMI": 2691
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 2915,
+            "MUU_SUOMI": 2796
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 3018,
+            "MUU_SUOMI": 2900
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "PKS": 3158,
+            "MUU_SUOMI": 3028
+          }
+        }
+      ]
+    },
+    {
+      "id": "5.1",
+      "label": {
+        "fi": "Vaativuustaso 5.1",
+        "en": "Job level 5.1"
+      },
+      "jobTitles": [
+        {
+          "id": "5-1-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuustaso 5.1",
+          "en": "Salaried employee, job level 5.1"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2832,
+            "MUU_SUOMI": 2720
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 2951,
+            "MUU_SUOMI": 2820
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 3071,
+            "MUU_SUOMI": 2946
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 3206,
+            "MUU_SUOMI": 3060
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 3335,
+            "MUU_SUOMI": 3181
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "PKS": 3496,
+            "MUU_SUOMI": 3337
+          }
+        }
+      ]
+    },
+    {
+      "id": "5.2",
+      "label": {
+        "fi": "Vaativuustaso 5.2",
+        "en": "Job level 5.2"
+      },
+      "jobTitles": [
+        {
+          "id": "5-2-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuustaso 5.2",
+          "en": "Salaried employee, job level 5.2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3243,
+            "MUU_SUOMI": 3121
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "PKS": 3399,
+            "MUU_SUOMI": 3243
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "PKS": 3536,
+            "MUU_SUOMI": 3382
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "PKS": 3678,
+            "MUU_SUOMI": 3524
+          }
+        },
+        {
+          "minYears": 11,
+          "ratesByRegion": {
+            "PKS": 3835,
+            "MUU_SUOMI": 3664
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "PKS": 4028,
+            "MUU_SUOMI": 3837
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "17:30",
+      "endTime": "23:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.2,
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "23:00",
+      "endTime": "07:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      },
+      {
+        "minMonths": 120,
+        "days": 56
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 1
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
+}

@@ -1,0 +1,434 @@
+{
+  "id": "kiinteistoala-toimihenkilot-tes-2026",
+  "name": {
+    "fi": "Kiinteistöalan toimihenkilöitä koskeva työehtosopimus 2025-2028",
+    "en": "Property sector salaried employees collective agreement 2025-2028"
+  },
+  "union": "Pro",
+  "industry": "property",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Agreement 1.3.2025-29.2.2028 (Kiinteistötyönantajat - Pro), https://proliitto.fi/kiinteistoala-tes . Minimum monthly pay by pay group 2-16 from 1.6.2026 (Liite 1). Evening supplement 18-23 and night supplement 23-06 use the 1.7.2025 amounts (2.56 / 4.60 EUR/h) because the 1.6.2026 amounts were not in the page text (1.6.2027: 2.62 / 4.71), so they are slightly low. Regular time 7.5 h/day, 37.5 h/week (§6.1). Extra work +50 % (§12), daily overtime first 2 h +50 % then +100 %, weekly first 8 h +50 % then +100 %, so overtime is modelled from 7.5 h/day (first 2.5 h +50 %) and 37.5 h/week. Sunday: single pay on top (§14). Divisor 158 (§20.3). Lomaraha 50 % (§28.1). Sick pay 28 calendar days (1 month - 5 years), 90 calendar days (5+ years) (§21.4). NOT MODELLED: Saturday overtime +100 %, holiday compensation for hourly workers, termination option 28.2.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 158,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "2",
+      "label": {
+        "fi": "Palkkausryhmä 2",
+        "en": "Pay group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "2-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 2",
+          "en": "Salaried employee, pay group 2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1878
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": {
+        "fi": "Palkkausryhmä 3",
+        "en": "Pay group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "3-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 3",
+          "en": "Salaried employee, pay group 3"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1974
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": {
+        "fi": "Palkkausryhmä 4",
+        "en": "Pay group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "4-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 4",
+          "en": "Salaried employee, pay group 4"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2078
+          }
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": {
+        "fi": "Palkkausryhmä 5",
+        "en": "Pay group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "5-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 5",
+          "en": "Salaried employee, pay group 5"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2187
+          }
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": {
+        "fi": "Palkkausryhmä 6",
+        "en": "Pay group 6"
+      },
+      "jobTitles": [
+        {
+          "id": "6-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 6",
+          "en": "Salaried employee, pay group 6"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2303
+          }
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "label": {
+        "fi": "Palkkausryhmä 7",
+        "en": "Pay group 7"
+      },
+      "jobTitles": [
+        {
+          "id": "7-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 7",
+          "en": "Salaried employee, pay group 7"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2426
+          }
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "label": {
+        "fi": "Palkkausryhmä 8",
+        "en": "Pay group 8"
+      },
+      "jobTitles": [
+        {
+          "id": "8-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 8",
+          "en": "Salaried employee, pay group 8"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2556
+          }
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "label": {
+        "fi": "Palkkausryhmä 9",
+        "en": "Pay group 9"
+      },
+      "jobTitles": [
+        {
+          "id": "9-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 9",
+          "en": "Salaried employee, pay group 9"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2695
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "label": {
+        "fi": "Palkkausryhmä 10",
+        "en": "Pay group 10"
+      },
+      "jobTitles": [
+        {
+          "id": "10-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 10",
+          "en": "Salaried employee, pay group 10"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2838
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "label": {
+        "fi": "Palkkausryhmä 11",
+        "en": "Pay group 11"
+      },
+      "jobTitles": [
+        {
+          "id": "11-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 11",
+          "en": "Salaried employee, pay group 11"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2997
+          }
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "label": {
+        "fi": "Palkkausryhmä 12",
+        "en": "Pay group 12"
+      },
+      "jobTitles": [
+        {
+          "id": "12-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 12",
+          "en": "Salaried employee, pay group 12"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3166
+          }
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "label": {
+        "fi": "Palkkausryhmä 13",
+        "en": "Pay group 13"
+      },
+      "jobTitles": [
+        {
+          "id": "13-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 13",
+          "en": "Salaried employee, pay group 13"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3344
+          }
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "label": {
+        "fi": "Palkkausryhmä 14",
+        "en": "Pay group 14"
+      },
+      "jobTitles": [
+        {
+          "id": "14-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 14",
+          "en": "Salaried employee, pay group 14"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3537
+          }
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "label": {
+        "fi": "Palkkausryhmä 15",
+        "en": "Pay group 15"
+      },
+      "jobTitles": [
+        {
+          "id": "15-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 15",
+          "en": "Salaried employee, pay group 15"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3736
+          }
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "label": {
+        "fi": "Palkkausryhmä 16",
+        "en": "Pay group 16"
+      },
+      "jobTitles": [
+        {
+          "id": "16-toimihenkilo",
+          "fi": "Toimihenkilö, palkkausryhmä 16",
+          "en": "Salaried employee, pay group 16"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3951
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "23:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.56
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "23:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 4.6
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 7.5,
+    "dailyFirstTierHours": 2.5,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 37.5,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 28
+      },
+      {
+        "minMonths": 60,
+        "days": 90
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 1
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
+}

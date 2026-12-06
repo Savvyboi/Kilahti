@@ -1,0 +1,164 @@
+{
+  "id": "puusepanteollisuus-toimihenkilot-tes-2026",
+  "name": {
+    "fi": "Puusepänteollisuuden toimihenkilöiden työehtosopimus 2025-2028",
+    "en": "Joinery industry salaried employees collective agreement 2025-2028"
+  },
+  "union": "Pro",
+  "industry": "manufacturing",
+  "validFrom": "2026-07-01",
+  "validTo": "2028-04-30",
+  "sourceNote": "Agreement 1.4.2025-30.4.2028 (Pro), https://proliitto.fi/puusepanteollisuus-tes . Minimum monthly pay levels A-D from 1.7.2026. Shift supplements from 1.7.2026 depend on the monthly salary (11 bands); the band 1998-2098 EUR (evening 1.97, night 3.74 EUR/h), which holds level A, is used for every level, so levels B-D are understated (top band 2.53 / 4.67 EUR/h). Evening work 18-22, night work 22-06. Regular time 8 h/day, 40 h/week in production (7.5/37.5 h otherwise). Overtime daily first 2 h +50 % then +100 %, weekly first 8 h +50 % then +100 %; night overtime 22-06 +100 %. Sunday: extra single base pay (§12). Divisor 159 (40 h). NOT VERIFIED / NOT MODELLED: Saturday supplement 1.63 EUR/h (no clock hours given); Saturday/holiday-eve overtime +100 %; lomaraha (50 % assumed) and sick pay not in the page text; the divisor table was garbled in the text; termination option 30.4.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 159,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "A",
+      "label": {
+        "fi": "Taso A",
+        "en": "Level A"
+      },
+      "jobTitles": [
+        {
+          "id": "a-toimihenkilo",
+          "fi": "Toimihenkilö, taso a",
+          "en": "Salaried employee, level a"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2001
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "label": {
+        "fi": "Taso B",
+        "en": "Level B"
+      },
+      "jobTitles": [
+        {
+          "id": "b-toimihenkilo",
+          "fi": "Toimihenkilö, taso b",
+          "en": "Salaried employee, level b"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2378
+          }
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "label": {
+        "fi": "Taso C",
+        "en": "Level C"
+      },
+      "jobTitles": [
+        {
+          "id": "c-toimihenkilo",
+          "fi": "Toimihenkilö, taso c",
+          "en": "Salaried employee, level c"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2878
+          }
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "label": {
+        "fi": "Taso D",
+        "en": "Level D"
+      },
+      "jobTitles": [
+        {
+          "id": "d-toimihenkilo",
+          "fi": "Toimihenkilö, taso d",
+          "en": "Salaried employee, level d"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3216
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 1.97
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 3.74
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
+}

@@ -1,0 +1,617 @@
+{
+  "id": "fiskars-toimihenkilot-tes-2026",
+  "name": {
+    "fi": "Fiskars Finland Oy Ab:n toimihenkilöiden työehtosopimus 2025-2027",
+    "en": "Fiskars Finland salaried employees collective agreement 2025-2027"
+  },
+  "union": "Pro",
+  "industry": "manufacturing",
+  "validFrom": "2026-04-01",
+  "validTo": "2027-12-31",
+  "sourceNote": "Company agreement 26.2.2025-31.12.2027 (Fiskars Finland Oy Ab - Pro), https://proliitto.fi/fiskars-tes . Job-grade pay VLP 1-10 from 1.4.2026; service supplement from 1.4.2026 added as tiers (5-9 y 55, 10-14 y 68, 15-19 y 96, 20-24 y 120, 25+ y 148 EUR/month). Shift supplements from 1.4.2026: evening 2.50 EUR/h, night 4.61 EUR/h; non-shift evening 18-22 and night 22-06. Store Saturday supplement (Iittala stores/outlets) 2.11 EUR/h after 13.00 from 1.4.2026. Sunday: single base pay on top. Divisor 157 (stores, §11). NOT VERIFIED / NOT MODELLED: regular time is 8/40 h or 7.5/37.5 h depending on the workplace (37.5 h used); overtime (§26), lomaraha and sick pay not in the page text (overtime 50/100 % and lomaraha 50 % assumed); continuous shift Saturday supplement 1.50 EUR/h and 5.5 % three-shift supplement; table 1.4.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 157,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "1",
+      "label": {
+        "fi": "Vaativuusluokka 1",
+        "en": "Job grade 1"
+      },
+      "jobTitles": [
+        {
+          "id": "1-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 1",
+          "en": "Salaried employee, job grade 1"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1978
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2033
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2046
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2074
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2098
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2126
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "label": {
+        "fi": "Vaativuusluokka 2",
+        "en": "Job grade 2"
+      },
+      "jobTitles": [
+        {
+          "id": "2-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 2",
+          "en": "Salaried employee, job grade 2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2090
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2145
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2158
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2186
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2210
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2238
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": {
+        "fi": "Vaativuusluokka 3",
+        "en": "Job grade 3"
+      },
+      "jobTitles": [
+        {
+          "id": "3-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 3",
+          "en": "Salaried employee, job grade 3"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2222
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2277
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2290
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2318
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2342
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2370
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": {
+        "fi": "Vaativuusluokka 4",
+        "en": "Job grade 4"
+      },
+      "jobTitles": [
+        {
+          "id": "4-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 4",
+          "en": "Salaried employee, job grade 4"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2405
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2460
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2473
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2501
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2525
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2553
+          }
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": {
+        "fi": "Vaativuusluokka 5",
+        "en": "Job grade 5"
+      },
+      "jobTitles": [
+        {
+          "id": "5-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 5",
+          "en": "Salaried employee, job grade 5"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2622
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2677
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2690
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2718
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2742
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2770
+          }
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": {
+        "fi": "Vaativuusluokka 6",
+        "en": "Job grade 6"
+      },
+      "jobTitles": [
+        {
+          "id": "6-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 6",
+          "en": "Salaried employee, job grade 6"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2853
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2908
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2921
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2949
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2973
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3001
+          }
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "label": {
+        "fi": "Vaativuusluokka 7",
+        "en": "Job grade 7"
+      },
+      "jobTitles": [
+        {
+          "id": "7-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 7",
+          "en": "Salaried employee, job grade 7"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3146
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3201
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3214
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3242
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3266
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3294
+          }
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "label": {
+        "fi": "Vaativuusluokka 8",
+        "en": "Job grade 8"
+      },
+      "jobTitles": [
+        {
+          "id": "8-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 8",
+          "en": "Salaried employee, job grade 8"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3451
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3506
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3519
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3547
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3571
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3599
+          }
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "label": {
+        "fi": "Vaativuusluokka 9",
+        "en": "Job grade 9"
+      },
+      "jobTitles": [
+        {
+          "id": "9-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 9",
+          "en": "Salaried employee, job grade 9"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3833
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3888
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3901
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3929
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3953
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3981
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "label": {
+        "fi": "Vaativuusluokka 10",
+        "en": "Job grade 10"
+      },
+      "jobTitles": [
+        {
+          "id": "10-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 10",
+          "en": "Salaried employee, job grade 10"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4106
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4161
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4174
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4202
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4226
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4254
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.5
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 4.61
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "saturday-store",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "13:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.11
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 37.5,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
+}

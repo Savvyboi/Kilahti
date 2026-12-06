@@ -1,0 +1,296 @@
+{
+  "id": "finnair-toimihenkilot-tes-2026",
+  "name": {
+    "fi": "Finnairin toimihenkilöiden työehtosopimus 2025-2027",
+    "en": "Finnair salaried employees collective agreement 2025-2027"
+  },
+  "union": "Pro",
+  "industry": "transport",
+  "validFrom": "2026-05-01",
+  "validTo": "2027-01-31",
+  "sourceNote": "Company agreement 1.2.2025-31.1.2027 (Finnair - Pro), https://proliitto.fi/finnair-tes . Salaried employees (toimihenkilöt) pay grades C-J from 1.5.2026 (§22). Shift supplements from 1.5.2026: evening shift (15-23) 2.82 EUR/h, night shift (23-07) 5.12 EUR/h; on Saturdays and holiday eves work after 15.00 gets three times the shift supplement (8.46 / 15.36 EUR/h). Regular time 7 h/day, 35 h/week (§32); divisor 148 for 35-36 h weeks (§28.7). NOT VERIFIED / NOT MODELLED: technical staff (own pay table not in the page text, higher supplements 3.25 / 5.43 EUR/h); salaried-staff overtime and Sunday rules not in the page text (overtime 50/100 % from 8 h/40 h and Sunday +100 % per Työaikalaki 872/2019 § 20 assumed); triple supplement on holiday eves; seniority increases; lomaraha (50 % assumed) and sick pay not in the page text; the agreement renews yearly after 31.1.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 35,
+  "monthlyToHourlyDivisor": 148,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "C",
+      "label": {
+        "fi": "Palkkaryhmä C",
+        "en": "Pay grade C"
+      },
+      "jobTitles": [
+        {
+          "id": "c-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä c",
+          "en": "Salaried employee, pay grade c"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2390.57
+          }
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "label": {
+        "fi": "Palkkaryhmä D",
+        "en": "Pay grade D"
+      },
+      "jobTitles": [
+        {
+          "id": "d-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä d",
+          "en": "Salaried employee, pay grade d"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2562.34
+          }
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "label": {
+        "fi": "Palkkaryhmä E",
+        "en": "Pay grade E"
+      },
+      "jobTitles": [
+        {
+          "id": "e-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä e",
+          "en": "Salaried employee, pay grade e"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2794.33
+          }
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "label": {
+        "fi": "Palkkaryhmä F",
+        "en": "Pay grade F"
+      },
+      "jobTitles": [
+        {
+          "id": "f-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä f",
+          "en": "Salaried employee, pay grade f"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3055.82
+          }
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "label": {
+        "fi": "Palkkaryhmä G",
+        "en": "Pay grade G"
+      },
+      "jobTitles": [
+        {
+          "id": "g-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä g",
+          "en": "Salaried employee, pay grade g"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3258.36
+          }
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "label": {
+        "fi": "Palkkaryhmä H",
+        "en": "Pay grade H"
+      },
+      "jobTitles": [
+        {
+          "id": "h-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä h",
+          "en": "Salaried employee, pay grade h"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3446.63
+          }
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "label": {
+        "fi": "Palkkaryhmä I",
+        "en": "Pay grade I"
+      },
+      "jobTitles": [
+        {
+          "id": "i-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä i",
+          "en": "Salaried employee, pay grade i"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3754.42
+          }
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "label": {
+        "fi": "Palkkaryhmä J",
+        "en": "Pay grade J"
+      },
+      "jobTitles": [
+        {
+          "id": "j-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä j",
+          "en": "Salaried employee, pay grade j"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4050.52
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "startTime": "15:00",
+      "endTime": "23:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.82
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "evening-saturday",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "15:00",
+      "endTime": "23:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 8.46
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "startTime": "23:00",
+      "endTime": "07:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 5.12
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night-saturday-early",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "00:00",
+      "endTime": "07:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 5.12
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night-saturday-late",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "23:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 15.36
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
+}
