@@ -64,7 +64,7 @@
 .pn-composer{display:flex;flex-direction:column;gap:8px;border-top:1px solid #1C1A17;padding-top:12px}
 
 @media (max-width: 720px){
-  .panel.pn{height:auto;overflow:visible}
+  .panel.pn{height:auto;max-height:none;overflow:visible}
   .pn .pbody{overflow:visible;padding:12px}
   .pn .fig{padding:8px 10px}
   .pn .fig b{font-size:15px}

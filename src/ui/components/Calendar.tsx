@@ -85,7 +85,7 @@ function DayCell(p: CellProps) {
   const cls =
     'cell' +
     (inMonth ? ' nov' : '') +
-    (p.inPeriod ? ' inp' : '') +
+    (p.inPeriod ? ' in-per' : '') +
     (p.selected ? ' sel' : '') +
     (p.isToday ? ' cal-today' : '');
 
