@@ -1,15 +1,18 @@
 import { describe, it, expect } from 'vitest';
 import { calculatePayslip, monthsBetween, type CalculatePayslipInput } from '../../engine/calculator';
 import { getTes } from '../../engine/tes/registry';
+import { parseTes } from '../../engine/tes/schema';
+import soteLegacy from '../fixtures/sote-legacy.json';
 import type { CalendarEntry, CalendarEntryType, Payslip, TesSchema, UserProfile } from '../../engine/types';
 
 // All expected values below are computed by hand from the TES tables, not by
 // calling the engine. Money is rounded half-up to cents per line.
 
 const kaupan = getTes('kaupan-tes-2026')!;
-// The bundled SOTE file expired on 2026-09-30; these tests use its figures in late 2026,
-// so widen its validity to keep the warning list focused on what each test checks.
-const sote = { ...getTes('sote-tes-2026')!, validTo: '2027-12-31' };
+// Engine fixture: the pre-2026-10 SOTE data (single level per group, 2830.32 €/month nurse).
+// The bundled file now holds the tasopalkka tables; these hand-computed cases keep the old
+// figures, with validity widened so the warning list stays focused on what each test checks.
+const sote = { ...parseTes(soteLegacy), validTo: '2027-12-31' };
 
 // Kaupan, pay group B (myyjä), 0 years, PKS -> 13.66 €/h.
 // Bonuses PKS: evening 4.18 €/h (Mon–Fri, Sun 18–24), night 6.28 €/h (Mon–Sat 00–06),

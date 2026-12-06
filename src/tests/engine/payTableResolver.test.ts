@@ -1,10 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { resolveBaseRate, DEFAULT_MONTHLY_TO_HOURLY_DIVISOR } from '../../engine/payTableResolver';
 import { getTes } from '../../engine/tes/registry';
+import { parseTes } from '../../engine/tes/schema';
+import soteLegacy from '../fixtures/sote-legacy.json';
 import type { TesSchema, UserProfile } from '../../engine/types';
 
 const kaupan = getTes('kaupan-tes-2026')!;
-const sote = getTes('sote-tes-2026')!;
+// Engine fixture with the pre-2026-10 SOTE figures (2830.32 €/month nurse).
+const sote = parseTes(soteLegacy);
 const mara = getTes('mara-tes-2026')!;
 const vartiointi = getTes('vartiointi-tes-2026')!;
 

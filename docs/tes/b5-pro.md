@@ -1,4 +1,4 @@
-# Batch 4: Ammattiliitto Pro agreements
+# Batch 5: Ammattiliitto Pro agreements
 
 Pro's own agreement list (https://proliitto.fi/fi/tyo-ja-virkaehtosopimukset and its nine sector pages) was read on 2026-12-06. Every figure below comes from the text of Pro's per-agreement page (https://proliitto.fi/{agreement}-tes, sometimes the English version), read through a text converter. Those pages hold the agreement text, but some leave out annexes or stop part way through, so gaps are called out in each file's `sourceNote` and most files carry `dataQuality: "partial"`. Check every figure against the official PDF before release.
 

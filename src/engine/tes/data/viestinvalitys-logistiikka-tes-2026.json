@@ -1,0 +1,519 @@
+{
+  "id": "viestinvalitys-logistiikka-tes-2026",
+  "name": {
+    "fi": "Viestinvälitys- ja logistiikka-alan työehtosopimus (Posti)",
+    "en": "Communications and logistics collective agreement (Posti)",
+    "sv": "Kollektivavtal för förmedlings- och logistikbranschen (Posti)"
+  },
+  "union": "PAU",
+  "industry": "logistics",
+  "validFrom": "2026-02-01",
+  "validTo": "2027-01-31",
+  "sourceNote": "Agreement Palta / PAU 1.11.2025-31.10.2028 (generally binding, Finlex https://www.finlex.fi/api/media/collective-agreement-general-applicability-decision/911497/collectiveAgreement/Viestinvalityslogistiikka2511.pdf ; text also https://www.palta.fi/wp-content/uploads/2026/08/Viestinvalitys-ja-logistikka-alan-TES-2025-2028-Final.pdf). Pay tables 1.2.2026 (+2.9 %) from PAU: palkkaliite P https://www.pau.fi/media/tessit/vvl-p-viestinvalitys-ja-kuljetustyo-1.2.2026.pdf , N https://www.pau.fi/media/tessit/vvl-n-asiakastoimipaikkatyo-1.2.2026.pdf , M https://www.pau.fi/media/tessit/vvl-m-varastotyo-1.2.2026.pdf . Next raise 1.2.2027. The PDFs were read as text: the left column is taken as muu Suomi and the right as PKS (labels garbled; the right column is always higher). Monthly pay; the tables' hourly column equals monthly / 160, so the divisor is 160 (TES 21.2 § gives 163 for 38 h 15 min weeks). Group-to-job mapping is inferred: P1 = perustehtävä, P2 = ammattitehtävä (in the order of the PDF headings); kuljetustehtävä A/B/C mapped to van / truck / articulated vehicle by pay order, not stated in the source. Experience steps: P1/P2/N under 2, 2-5, 6-9, 10-15, 16+ years; A/B/C under 6, 6-9, 10-15, 16+; M 101/103/105/108 under 2, 2-3, 4-6, 7+. Not included: palkkaliite D (newspaper delivery, piece rates), C (white-collar) and Y (sales), M supervisor 400. Supplements (TES 17-19 §): evening 18-21 20 %, night 21-06 30 %, weekday Saturday 06-18 25 %, Sundays/church holidays +100 % and the eve before from 18-24 (modelled as Saturday 18-24). Warehouse work instead gets Saturday 13-24 6.63 PKS / 6.41 muu Suomi EUR/h and no eve rule; not modelled. Aattopäivänlisä (Easter Saturday, Midsummer Eve, Christmas Eve 00-18 +100 %) not modelled. Regular time 7 h 39 min/day, 38 h 15 min/week (TES 5 §). Overtime: past the shift first 2 h +50 %, then +100 % (modelled with the 7.65 h regular day); weekly overtime on a day off first 8 h +50 %. Sick pay and lomaraha sections were not readable (lomarahaRate 0.5 assumed, sick pay not modelled).",
+  "standardWeeklyHours": 38.25,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "P1",
+      "label": {
+        "fi": "Palkkaliite P, perustehtävä (101-105)",
+        "en": "Annex P, basic tasks (101-105)"
+      },
+      "jobTitles": [
+        {
+          "id": "postinjakaja",
+          "fi": "Postinjakaja (perustehtävä)",
+          "en": "Mail carrier (basic task)",
+          "sv": "Postbud"
+        },
+        {
+          "id": "lajittelija",
+          "fi": "Lajittelija",
+          "en": "Mail sorter"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2102.81,
+            "PKS": 2163.05
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2190.85,
+            "PKS": 2254.59
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2283.55,
+            "PKS": 2349.57
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2379.71,
+            "PKS": 2448.06
+          }
+        },
+        {
+          "minYears": 16,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2481.67,
+            "PKS": 2553.47
+          }
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "label": {
+        "fi": "Palkkaliite P, ammattitehtävä (201-205)",
+        "en": "Annex P, professional tasks (201-205)"
+      },
+      "jobTitles": [
+        {
+          "id": "postinjakaja-ammatti",
+          "fi": "Postinjakaja (ammattitehtävä)",
+          "en": "Mail carrier (professional task)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2200.14,
+            "PKS": 2263.84
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2291.64,
+            "PKS": 2357.69
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2387.83,
+            "PKS": 2457.33
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2488.6,
+            "PKS": 2560.44
+          }
+        },
+        {
+          "minYears": 16,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2596.34,
+            "PKS": 2671.65
+          }
+        }
+      ]
+    },
+    {
+      "id": "PA",
+      "label": {
+        "fi": "Palkkaliite P, kuljetustehtävä A (A01-A04)",
+        "en": "Annex P, driving tasks A (A01-A04)"
+      },
+      "jobTitles": [
+        {
+          "id": "pakettiauton-kuljettaja",
+          "fi": "Pakettiauton kuljettaja",
+          "en": "Van driver"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2252.26,
+            "PKS": 2317.13
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2348.4,
+            "PKS": 2416.78
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2446.9,
+            "PKS": 2517.56
+          }
+        },
+        {
+          "minYears": 16,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2550.0,
+            "PKS": 2624.18
+          }
+        }
+      ]
+    },
+    {
+      "id": "PB",
+      "label": {
+        "fi": "Palkkaliite P, kuljetustehtävä B (B01-B04)",
+        "en": "Annex P, driving tasks B (B01-B04)"
+      },
+      "jobTitles": [
+        {
+          "id": "kuorma-auton-kuljettaja-posti",
+          "fi": "Kuorma-auton kuljettaja",
+          "en": "Truck driver"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2314.83,
+            "PKS": 2382.01
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2408.68,
+            "PKS": 2478.19
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2508.3,
+            "PKS": 2581.28
+          }
+        },
+        {
+          "minYears": 16,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2614.88,
+            "PKS": 2691.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "PC",
+      "label": {
+        "fi": "Palkkaliite P, kuljetustehtävä C (C01-C04)",
+        "en": "Annex P, driving tasks C (C01-C04)"
+      },
+      "jobTitles": [
+        {
+          "id": "yhdistelmaajoneuvon-kuljettaja",
+          "fi": "Yhdistelmäajoneuvon kuljettaja",
+          "en": "Articulated vehicle driver"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2375.08,
+            "PKS": 2443.42
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2472.38,
+            "PKS": 2544.22
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2570.87,
+            "PKS": 2645.0
+          }
+        },
+        {
+          "minYears": 16,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2675.13,
+            "PKS": 2752.76
+          }
+        }
+      ]
+    },
+    {
+      "id": "N",
+      "label": {
+        "fi": "Palkkaliite N, asiakastoimipaikkatyö (001-005)",
+        "en": "Annex N, customer service point work (001-005)"
+      },
+      "jobTitles": [
+        {
+          "id": "asiakaspalvelija-posti",
+          "fi": "Asiakaspalvelija (postin palvelupiste)",
+          "en": "Customer service agent (post office)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2284.7,
+            "PKS": 2350.75
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2363.48,
+            "PKS": 2431.84
+          }
+        },
+        {
+          "minYears": 6,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2443.42,
+            "PKS": 2514.1
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2548.85,
+            "PKS": 2622.99
+          }
+        },
+        {
+          "minYears": 16,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2653.12,
+            "PKS": 2730.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "label": {
+        "fi": "Palkkaliite M, varastotyöntekijät (101-108)",
+        "en": "Annex M, warehouse workers (101-108)"
+      },
+      "jobTitles": [
+        {
+          "id": "varastotyontekija-posti",
+          "fi": "Varastotyöntekijä",
+          "en": "Warehouse worker"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2019.41,
+            "PKS": 2135.25
+          }
+        },
+        {
+          "minYears": 2,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2072.68,
+            "PKS": 2192.04
+          }
+        },
+        {
+          "minYears": 4,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2192.04,
+            "PKS": 2327.58
+          }
+        },
+        {
+          "minYears": 7,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2281.23,
+            "PKS": 2428.37
+          }
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "label": {
+        "fi": "Palkkaliite M, kouluttaja (200)",
+        "en": "Annex M, trainer (200)"
+      },
+      "jobTitles": [
+        {
+          "id": "varastokouluttaja",
+          "fi": "Varaston kouluttaja",
+          "en": "Warehouse trainer"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2376.23,
+            "PKS": 2533.79
+          }
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "label": {
+        "fi": "Palkkaliite M, tiimin vetäjä (300)",
+        "en": "Annex M, team leader (300)"
+      },
+      "jobTitles": [
+        {
+          "id": "varaston-tiiminvetaja",
+          "fi": "Tiimin vetäjä (varasto)",
+          "en": "Team leader (warehouse)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2474.7,
+            "PKS": 2639.22
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.2,
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-late",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "21:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-early",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "00:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "06:00",
+      "endTime": "18:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.25,
+        "MUU_SUOMI": 0.25
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    },
+    {
+      "id": "saturday-evening",
+      "nameKey": "bonus.saturdayEveningSundayRate",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 1.0,
+        "MUU_SUOMI": 1.0
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 7.65,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 38.25,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
+}
