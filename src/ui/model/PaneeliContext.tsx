@@ -92,8 +92,9 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
   const lastWeek = weeks[weeks.length - 1];
   const rangeEnd = lastWeek[6] > period.end ? lastWeek[6] : period.end;
   // Weekly / jakso overtime for a week or jakso ending in this period also counts the
-  // shifts before the period start (up to a 3-week jakso), so load those too.
-  const contextStart = addDays(period.start, -21);
+  // shifts before the period start (up to a 3-week jakso), and a sick day needs the
+  // start of its sick run (full-pay days run up to 56+ days), so load 90 days back.
+  const contextStart = addDays(rangeStart < period.start ? rangeStart : period.start, -90);
   const loadStart = contextStart < rangeStart ? contextStart : rangeStart;
   // Jaksot start on the profile's jakso start date, else follow the two-week pay period anchor.
   const jaksoAnchor =
@@ -125,8 +126,8 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
 
   const tes = profile ? getTes(profile.tesId) : undefined;
   const days = useMemo(
-    () => computeDays(profile, tes, entries, { start: spillStart, end: rangeEnd }),
-    [profile, tes, entries, spillStart, rangeEnd],
+    () => computeDays(profile, tes, loaded, { start: spillStart, end: rangeEnd }),
+    [profile, tes, loaded, spillStart, rangeEnd],
   );
   const weekTotals = useMemo(() => computeWeekTotals(weeks, days, isoWeekNumber), [weeks, days]);
   const periodEntries = useMemo(

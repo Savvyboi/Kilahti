@@ -48,7 +48,8 @@ function round2(n: number): number {
 
 function paidHoursOf(lines: PayslipLine[], workedMinutes: number): number {
   const absence = lines
-    .filter((l) => (l.category === 'SICK' || l.category === 'HOLIDAY' || l.category === 'PAID_ABSENCE') && l.unit === 'h')
+    // A negative line is a deduction (a MONTHLY employee's unpaid sick time): not paid hours.
+    .filter((l) => (l.category === 'SICK' || l.category === 'HOLIDAY' || l.category === 'PAID_ABSENCE') && l.unit === 'h' && l.amount > 0)
     .reduce((s, l) => s + (l.quantity ?? 0), 0);
   return round2(workedMinutes / 60 + absence);
 }
@@ -72,17 +73,22 @@ export function computeDays(
     byDate.set(e.date, list);
   }
   const out = new Map<string, DayResult>();
+  // A sick day's pay depends on its sick run (waiting day, full-pay days), so each
+  // day also sees the earlier entries; they add nothing else to the day.
+  const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date));
   for (const [date, dayEntries] of byDate) {
+    const hasSick = dayEntries.some((e) => e.type === 'SICK_LEAVE');
+    const context = hasSick ? [...sorted.filter((e) => e.date < date), ...dayEntries] : dayEntries;
     let payslip: Payslip | null = null;
     if (profile) {
       try {
         payslip = calculatePayslip({
           profile,
           tes,
-          entries: dayEntries,
+          entries: context,
           periodStart: date,
           periodEnd: date,
-          options: { includeDeductions: false, periodAnchorDate: date, monthlySalaryLines: false },
+          options: { includeDeductions: false, periodAnchorDate: date, monthlySalaryLines: false, overtimeContext: false },
         });
       } catch (err) {
         console.error('[kilahti] day calculation failed', date, err);
