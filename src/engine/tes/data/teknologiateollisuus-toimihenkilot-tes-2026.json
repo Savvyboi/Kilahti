@@ -1,0 +1,261 @@
+{
+  "id": "teknologiateollisuus-toimihenkilot-tes-2026",
+  "name": {
+    "fi": "Teknologiateollisuuden toimihenkilöiden työehtosopimus 2025-2027",
+    "en": "Technology industry salaried employees collective agreement 2025-2027"
+  },
+  "union": "Pro",
+  "industry": "manufacturing",
+  "validFrom": "2026-03-01",
+  "validTo": "2027-11-30",
+  "sourceNote": "Agreement 24.2.2025-30.11.2027 (Teknologiateollisuus ry - Pro), https://proliitto.fi/fi/teknologiateollisuuden-tyoehtosopimus-2025-2027 (PDF: https://proliitto.fi/sites/default/files/2025-02/tyoehtosopimus-teknologiateollisuuden-toimihenkilot-2025-2027.pdf). Job-grade pay (vaativuusluokkapalkat, §4) from 1.3.2026, 37.5 h/week column (40 h column is 15-32 EUR higher); next table 1.3.2027 not used. Regular time 7.5 h/day, 37.5 h/week (§6.1). NOT VERIFIED / NOT MODELLED: the minimum is the grade pay plus a personal share of at least 5 % (§4.1, §4.9), which is not included in the rates; service-year supplement (§4.14, formula 0.15-0.60 x months/12) not modelled; shift, evening, night and Sunday rules (§13, §14) were not in the page text, so bonusRules is empty and Sunday +100 % is taken from Työaikalaki 872/2019 § 20; overtime 50/100 %, divisor 158 and lomaraha 50 % are assumptions (sections 12 and 18 not in the page text); the agreement may be terminated to end 30.11.2026 (status unchecked). Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 158,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "1",
+      "label": {
+        "fi": "Vaativuusluokka 1",
+        "en": "Job grade 1"
+      },
+      "jobTitles": [
+        {
+          "id": "1-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 1",
+          "en": "Salaried employee, job grade 1"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1819
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "label": {
+        "fi": "Vaativuusluokka 2",
+        "en": "Job grade 2"
+      },
+      "jobTitles": [
+        {
+          "id": "2-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 2",
+          "en": "Salaried employee, job grade 2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1979
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": {
+        "fi": "Vaativuusluokka 3",
+        "en": "Job grade 3"
+      },
+      "jobTitles": [
+        {
+          "id": "3-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 3",
+          "en": "Salaried employee, job grade 3"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2153
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": {
+        "fi": "Vaativuusluokka 4",
+        "en": "Job grade 4"
+      },
+      "jobTitles": [
+        {
+          "id": "4-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 4",
+          "en": "Salaried employee, job grade 4"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2343
+          }
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": {
+        "fi": "Vaativuusluokka 5",
+        "en": "Job grade 5"
+      },
+      "jobTitles": [
+        {
+          "id": "5-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 5",
+          "en": "Salaried employee, job grade 5"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2549
+          }
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": {
+        "fi": "Vaativuusluokka 6",
+        "en": "Job grade 6"
+      },
+      "jobTitles": [
+        {
+          "id": "6-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 6",
+          "en": "Salaried employee, job grade 6"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2773
+          }
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "label": {
+        "fi": "Vaativuusluokka 7",
+        "en": "Job grade 7"
+      },
+      "jobTitles": [
+        {
+          "id": "7-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 7",
+          "en": "Salaried employee, job grade 7"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3017
+          }
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "label": {
+        "fi": "Vaativuusluokka 8",
+        "en": "Job grade 8"
+      },
+      "jobTitles": [
+        {
+          "id": "8-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 8",
+          "en": "Salaried employee, job grade 8"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3283
+          }
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "label": {
+        "fi": "Vaativuusluokka 9",
+        "en": "Job grade 9"
+      },
+      "jobTitles": [
+        {
+          "id": "9-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 9",
+          "en": "Salaried employee, job grade 9"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3572
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "label": {
+        "fi": "Vaativuusluokka 10",
+        "en": "Job grade 10"
+      },
+      "jobTitles": [
+        {
+          "id": "10-toimihenkilo",
+          "fi": "Toimihenkilö, vaativuusluokka 10",
+          "en": "Salaried employee, job grade 10"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3886
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 37.5,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
+}

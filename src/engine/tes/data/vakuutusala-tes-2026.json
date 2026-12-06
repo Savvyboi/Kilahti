@@ -1,0 +1,210 @@
+{
+  "id": "vakuutusala-tes-2026",
+  "name": {
+    "fi": "Vakuutusalan työehtosopimus 2025-2028",
+    "en": "Insurance sector collective agreement 2025-2028"
+  },
+  "union": "Pro",
+  "industry": "insurance",
+  "validFrom": "2026-01-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Agreement 1.2.2025-31.1.2028 (Finanssiala ry - Pro), https://proliitto.fi/vakuutusala-tes ; office staff minimum pay (Liite 3, groups C-G and \"over\") and supplements from the English page https://proliitto.fi/vakuutusala-en , table from 1.1.2026 (PKS = Helsinki metropolitan area). Evening supplement at least 20 % (18-23) and night at least 30 % (23-07) of hourly pay (pay agreement §11-12). Regular-hours Saturday work +50 %, Sunday work +100 %. Regular time max 7 h 36 min/day, 38 h/week. Overtime daily first 2 h +50 % then +100 %, weekly first 8 h +50 % then +100 % (§10); divisor 4 x 38 = 152 (§10.6). Lomaraha 50 %. NOT MODELLED: field staff (kenttämiehet, Liite 8); group B (removed); Sunday/holiday overtime +150/200 %; on-call pay; sick pay (not in the page text); table 1.2.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 38,
+  "monthlyToHourlyDivisor": 152,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "C",
+      "label": {
+        "fi": "Ryhmä C",
+        "en": "Group C"
+      },
+      "jobTitles": [
+        {
+          "id": "c-toimihenkilo",
+          "fi": "Toimihenkilö, ryhmä c",
+          "en": "Salaried employee, group c"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2312,
+            "MUU_SUOMI": 2237
+          }
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "label": {
+        "fi": "Ryhmä D",
+        "en": "Group D"
+      },
+      "jobTitles": [
+        {
+          "id": "d-toimihenkilo",
+          "fi": "Toimihenkilö, ryhmä d",
+          "en": "Salaried employee, group d"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2469,
+            "MUU_SUOMI": 2384
+          }
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "label": {
+        "fi": "Ryhmä F",
+        "en": "Group F"
+      },
+      "jobTitles": [
+        {
+          "id": "f-toimihenkilo",
+          "fi": "Toimihenkilö, ryhmä f",
+          "en": "Salaried employee, group f"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2638,
+            "MUU_SUOMI": 2550
+          }
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "label": {
+        "fi": "Ryhmä G",
+        "en": "Group G"
+      },
+      "jobTitles": [
+        {
+          "id": "g-toimihenkilo",
+          "fi": "Toimihenkilö, ryhmä g",
+          "en": "Salaried employee, group g"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2824,
+            "MUU_SUOMI": 2725
+          }
+        }
+      ]
+    },
+    {
+      "id": "yli",
+      "label": {
+        "fi": "Ryhmä yli",
+        "en": "Group yli"
+      },
+      "jobTitles": [
+        {
+          "id": "yli-toimihenkilo",
+          "fi": "Toimihenkilö, ryhmä yli",
+          "en": "Salaried employee, group yli"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2880,
+            "MUU_SUOMI": 2781
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "23:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.2,
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "23:00",
+      "endTime": "07:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "00:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.5,
+        "MUU_SUOMI": 0.5
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 38,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5
+}

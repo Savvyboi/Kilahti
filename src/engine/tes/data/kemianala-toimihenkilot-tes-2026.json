@@ -1,0 +1,496 @@
+{
+  "id": "kemianala-toimihenkilot-tes-2026",
+  "name": {
+    "fi": "Kemianalan toimihenkilösopimus 2025-2027",
+    "en": "Chemical industry salaried employees collective agreement 2025-2027"
+  },
+  "union": "Pro",
+  "industry": "manufacturing",
+  "validFrom": "2026-04-01",
+  "validTo": "2027-12-31",
+  "sourceNote": "Agreement 24.2.2025-31.12.2027 (Kemianteollisuus ry - Pro), https://proliitto.fi/kemianala-tes . TVL 1-8 monthly pay from 1.4.2026 (§6); service-year supplement from 1.4.2026 added as tiers (5-9 y 49, 10-14 y 66, 15-19 y 96, 20-24 y 120, 25+ y 148 EUR/month). Shift supplements from 1.4.2026: evening 2.49 EUR/h, night 4.56 EUR/h; the same amounts for non-shift work 18-22 / 22-06, so those clock hours are used for all work. Regular time 8 h/day, 40 h/week (7.5/37.5 h if agreed). Sunday work: an extra single base pay (+100 %). NOT VERIFIED / NOT MODELLED: overtime section §22 not in the page text (50/100 % assumed; divisor 160 assumed, the page gives only 155 / 148 for three-shift work); lomaraha and sick pay sections not in the page text (lomaraha 50 % assumed); holiday-eve and church-holiday premiums (+100 % / +200 %), apprentice laboratory rates and the next table 1.4.2027 not modelled. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 160,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "1",
+      "label": {
+        "fi": "TVL 1",
+        "en": "Job grade 1"
+      },
+      "jobTitles": [
+        {
+          "id": "1-toimihenkilo",
+          "fi": "Toimihenkilö, tvl 1",
+          "en": "Salaried employee, job grade 1"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2042
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2091
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2108
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2138
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2162
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2190
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "label": {
+        "fi": "TVL 2",
+        "en": "Job grade 2"
+      },
+      "jobTitles": [
+        {
+          "id": "2-toimihenkilo",
+          "fi": "Toimihenkilö, tvl 2",
+          "en": "Salaried employee, job grade 2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2202
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2251
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2268
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2298
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2322
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2350
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": {
+        "fi": "TVL 3",
+        "en": "Job grade 3"
+      },
+      "jobTitles": [
+        {
+          "id": "3-toimihenkilo",
+          "fi": "Toimihenkilö, tvl 3",
+          "en": "Salaried employee, job grade 3"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2382
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2431
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2448
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2478
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2502
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2530
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": {
+        "fi": "TVL 4",
+        "en": "Job grade 4"
+      },
+      "jobTitles": [
+        {
+          "id": "4-toimihenkilo",
+          "fi": "Toimihenkilö, tvl 4",
+          "en": "Salaried employee, job grade 4"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2650
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2699
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2716
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2746
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2770
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2798
+          }
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": {
+        "fi": "TVL 5",
+        "en": "Job grade 5"
+      },
+      "jobTitles": [
+        {
+          "id": "5-toimihenkilo",
+          "fi": "Toimihenkilö, tvl 5",
+          "en": "Salaried employee, job grade 5"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2967
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3016
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3033
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3063
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3087
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3115
+          }
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": {
+        "fi": "TVL 6",
+        "en": "Job grade 6"
+      },
+      "jobTitles": [
+        {
+          "id": "6-toimihenkilo",
+          "fi": "Toimihenkilö, tvl 6",
+          "en": "Salaried employee, job grade 6"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3362
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3411
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3428
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3458
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3482
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3510
+          }
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "label": {
+        "fi": "TVL 7",
+        "en": "Job grade 7"
+      },
+      "jobTitles": [
+        {
+          "id": "7-toimihenkilo",
+          "fi": "Toimihenkilö, tvl 7",
+          "en": "Salaried employee, job grade 7"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3833
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3882
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3899
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3929
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3953
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3981
+          }
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "label": {
+        "fi": "TVL 8",
+        "en": "Job grade 8"
+      },
+      "jobTitles": [
+        {
+          "id": "8-toimihenkilo",
+          "fi": "Toimihenkilö, tvl 8",
+          "en": "Salaried employee, job grade 8"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4364
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4413
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4430
+          }
+        },
+        {
+          "minYears": 15,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4460
+          }
+        },
+        {
+          "minYears": 20,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4484
+          }
+        },
+        {
+          "minYears": 25,
+          "ratesByRegion": {
+            "MUU_SUOMI": 4512
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 2.49
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 4.56
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
+}

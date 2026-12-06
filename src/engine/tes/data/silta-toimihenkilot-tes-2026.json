@@ -1,0 +1,249 @@
+{
+  "id": "silta-toimihenkilot-tes-2026",
+  "name": {
+    "fi": "Silta Oy:n toimihenkilöiden työehtosopimus 2025-2028",
+    "en": "Silta salaried employees collective agreement 2025-2028"
+  },
+  "union": "Pro",
+  "industry": "business services",
+  "validFrom": "2026-05-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Company agreement 10.4.2025-31.1.2028 (Silta Oy - Pro), https://proliitto.fi/silta-tes . Pay ranges (haarukkapalkat) from 1.5.2026; the lower end of each range is used as the minimum (no fixed experience steps; seasonal workers and trainees may be paid 50-90 %). Evening supplement 18.30-23 +15 %, night 23-07 +25 %, Saturday +20 % of the simple hourly pay (§8). Regular time 7.5 h/day, 37.5 h/week (§4). Overtime daily first 2 h +50 % then +100 %, weekly first 8 h +50 % then +100 % (§4). Divisor 157 (§7). Lomaraha 50 % (§14). Sick pay 1 week (under 1 month), 2 weeks (1-4 months), 4 weeks (4 months - 1 year), 5 weeks (1-5 years), 3 months (5+ years) (§16.3). NOT VERIFIED / NOT MODELLED: Saturday supplement clock hours not given (whole day used); Sunday pay \"per the Working Hours Act\" (+100 %); Sunday/holiday overtime +150/200 %; on-call and call-out pay; table 1.5.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 157,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "toimistotyontekija",
+      "label": {
+        "fi": "Toimistotyöntekijä / toimistoassistentti",
+        "en": "Office worker / office assistant"
+      },
+      "jobTitles": [
+        {
+          "id": "toimistotyontekija",
+          "fi": "Toimihenkilö, toimistotyöntekijä / toimistoassistentti",
+          "en": "Salaried employee, office worker / office assistant"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1868
+          }
+        }
+      ]
+    },
+    {
+      "id": "palkanlaskenta-assistentti",
+      "label": {
+        "fi": "Palkanlaskenta-assistentti",
+        "en": "Payroll assistant"
+      },
+      "jobTitles": [
+        {
+          "id": "palkanlaskenta-assistentti",
+          "fi": "Toimihenkilö, palkanlaskenta-assistentti",
+          "en": "Salaried employee, payroll assistant"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2091
+          }
+        }
+      ]
+    },
+    {
+      "id": "palkanlaskija",
+      "label": {
+        "fi": "Palkanlaskennan asiantuntija",
+        "en": "Payroll specialist"
+      },
+      "jobTitles": [
+        {
+          "id": "palkanlaskija",
+          "fi": "Toimihenkilö, palkanlaskennan asiantuntija",
+          "en": "Salaried employee, payroll specialist"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2304
+          }
+        }
+      ]
+    },
+    {
+      "id": "it-konsultti",
+      "label": {
+        "fi": "IT, konsultti, erityisasiantuntija",
+        "en": "IT, consultant, specialist expert"
+      },
+      "jobTitles": [
+        {
+          "id": "it-konsultti",
+          "fi": "Toimihenkilö, it, konsultti, erityisasiantuntija",
+          "en": "Salaried employee, it, consultant, specialist expert"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2304
+          }
+        }
+      ]
+    },
+    {
+      "id": "vanhempi-palkanlaskija",
+      "label": {
+        "fi": "Vanhempi palkanlaskennan asiantuntija",
+        "en": "Senior payroll specialist"
+      },
+      "jobTitles": [
+        {
+          "id": "vanhempi-palkanlaskija",
+          "fi": "Toimihenkilö, vanhempi palkanlaskennan asiantuntija",
+          "en": "Salaried employee, senior payroll specialist"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2673
+          }
+        }
+      ]
+    },
+    {
+      "id": "jarjestelmaasiantuntija",
+      "label": {
+        "fi": "Järjestelmäasiantuntija",
+        "en": "Systems specialist"
+      },
+      "jobTitles": [
+        {
+          "id": "jarjestelmaasiantuntija",
+          "fi": "Toimihenkilö, järjestelmäasiantuntija",
+          "en": "Salaried employee, systems specialist"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2673
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:30",
+      "endTime": "23:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "23:00",
+      "endTime": "07:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.25
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "00:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 37.5,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 7
+      },
+      {
+        "minMonths": 1,
+        "days": 14
+      },
+      {
+        "minMonths": 4,
+        "days": 28
+      },
+      {
+        "minMonths": 12,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 90
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 0
+  },
+  "lomarahaRate": 0.5
+}

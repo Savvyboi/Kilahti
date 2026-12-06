@@ -1,0 +1,335 @@
+{
+  "id": "ict-ala-toimihenkilot-tes-2026",
+  "name": {
+    "fi": "ICT-alan työehtosopimus toimihenkilöille 2025-2028",
+    "en": "ICT sector collective agreement for salaried employees 2025-2028"
+  },
+  "union": "Pro",
+  "industry": "ict",
+  "validFrom": "2026-07-01",
+  "validTo": "2028-03-31",
+  "sourceNote": "Agreement 30.5.2025-31.3.2028 (Palvelualojen työnantajat PALTA - Pro), https://proliitto.fi/ict-ala-tes , pay table from the English page https://proliitto.fi/ict-ala-tes-eng (ICT-alan palkkausjärjestelmä, minimum salary from 1.7.2026, salary groups 1-10; PKS = Helsinki Metropolitan Area column, MUU_SUOMI = location category I-II column). Shift supplement evening 15 %, night 30 % of the simple hourly pay; evening work 18-22, night work 22-06. Regular time 7.5 h/day, 37.5 h/week (8/40 h where applied). Overtime daily first 2 h +50 % then +100 %, weekly first 8 h +50 % then +100 %; divisor 158 (160 for 40 h). Sunday: single hourly pay on top. Lomaraha 50 % (monthly pay / 25 per day). Sick pay 1 week (under 1 month), 4 weeks (1 month - 1 year), 5 weeks (1-5 years), 3 months (5+ years). NOT MODELLED: experience levels +3 % and +5 % (the years that qualify were not in the page text); the Tietoala pay table; 12-year service supplement 119.37 EUR from 1.7.2026; Saturday overtime +100 %; table 1.7.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 158,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "1",
+      "label": {
+        "fi": "Palkkaryhmä 1",
+        "en": "Salary group 1"
+      },
+      "jobTitles": [
+        {
+          "id": "1-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 1",
+          "en": "Salaried employee, salary group 1"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 1781,
+            "MUU_SUOMI": 1667
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "label": {
+        "fi": "Palkkaryhmä 2",
+        "en": "Salary group 2"
+      },
+      "jobTitles": [
+        {
+          "id": "2-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 2",
+          "en": "Salaried employee, salary group 2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2145,
+            "MUU_SUOMI": 2007
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": {
+        "fi": "Palkkaryhmä 3",
+        "en": "Salary group 3"
+      },
+      "jobTitles": [
+        {
+          "id": "3-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 3",
+          "en": "Salaried employee, salary group 3"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2325,
+            "MUU_SUOMI": 2174
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": {
+        "fi": "Palkkaryhmä 4",
+        "en": "Salary group 4"
+      },
+      "jobTitles": [
+        {
+          "id": "4-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 4",
+          "en": "Salaried employee, salary group 4"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2521,
+            "MUU_SUOMI": 2357
+          }
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": {
+        "fi": "Palkkaryhmä 5",
+        "en": "Salary group 5"
+      },
+      "jobTitles": [
+        {
+          "id": "5-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 5",
+          "en": "Salaried employee, salary group 5"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2812,
+            "MUU_SUOMI": 2632
+          }
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": {
+        "fi": "Palkkaryhmä 6",
+        "en": "Salary group 6"
+      },
+      "jobTitles": [
+        {
+          "id": "6-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 6",
+          "en": "Salaried employee, salary group 6"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3201,
+            "MUU_SUOMI": 2994
+          }
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "label": {
+        "fi": "Palkkaryhmä 7",
+        "en": "Salary group 7"
+      },
+      "jobTitles": [
+        {
+          "id": "7-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 7",
+          "en": "Salaried employee, salary group 7"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3491,
+            "MUU_SUOMI": 3268
+          }
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "label": {
+        "fi": "Palkkaryhmä 8",
+        "en": "Salary group 8"
+      },
+      "jobTitles": [
+        {
+          "id": "8-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 8",
+          "en": "Salaried employee, salary group 8"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3893,
+            "MUU_SUOMI": 3648
+          }
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "label": {
+        "fi": "Palkkaryhmä 9",
+        "en": "Salary group 9"
+      },
+      "jobTitles": [
+        {
+          "id": "9-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 9",
+          "en": "Salaried employee, salary group 9"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 4383,
+            "MUU_SUOMI": 4104
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "label": {
+        "fi": "Palkkaryhmä 10",
+        "en": "Salary group 10"
+      },
+      "jobTitles": [
+        {
+          "id": "10-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 10",
+          "en": "Salaried employee, salary group 10"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 4949,
+            "MUU_SUOMI": 4636
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.15,
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "night",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "06:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": false
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 37.5,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 7
+      },
+      {
+        "minMonths": 1,
+        "days": 28
+      },
+      {
+        "minMonths": 12,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 90
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 0
+  },
+  "lomarahaRate": 0.5
+}

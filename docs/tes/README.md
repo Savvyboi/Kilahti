@@ -14,3 +14,7 @@ Adds 17 agreements (34 TES files in total): logistics (2), health and care (5), 
 ## Batch 3
 
 Adds the agreements earlier batches skipped, using secondary sources where needed (marked "secondary" or "computed" in each `sourceNote`). Notes per file: `b3-*.md`. Items still without data are listed there with the reason.
+
+## Batch 4
+
+Adds 32 agreements negotiated by Ammattiliitto Pro (87 TES files in total): 13 industry white-collar agreements, 11 service and finance agreements and 8 company agreements. Notes, duplicates and the agreements left out are in `b4-pro.md`.

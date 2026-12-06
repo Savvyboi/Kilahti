@@ -1,0 +1,154 @@
+{
+  "id": "alko-toimihenkilot-tes-2026",
+  "name": {
+    "fi": "Alko Oy:n toimihenkilöiden työehtosopimus 2025-2028",
+    "en": "Alko salaried employees collective agreement 2025-2028"
+  },
+  "union": "Pro",
+  "industry": "retail",
+  "validFrom": "2026-06-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Company agreement 1.3.2025-29.2.2028 (Alko Oy - Pro), https://proliitto.fi/alko-tes . Minimum monthly pay from 1.6.2026 for permanent employment (probation rates are 19-29 EUR lower). Store supplements from 1.6.2026: evening 4.62 EUR/h for 18-06 except Saturday 18-24 and Sunday 00-06; Saturday 6.63 EUR/h for 13-24; only one of them is paid for the same time. Regular time 37.5 h/week on average (stores up to 9 h/day, 45 h/week, averaged over 26 weeks). Overtime +50 % (stores over 9 h/day or the averaging total; offices over 7.5 h/day or 37.5 h/week), modelled as +50 % from 7.5 h/day and 37.5 h/week. Divisor 159. Lomaraha 50 %. Sunday +100 % per Työaikalaki 872/2019 § 20. NOT VERIFIED / NOT MODELLED: store group supervisors (Liite 1 figures not in the page text); holiday-eve evening supplement 6.63 EUR/h; sick pay follows the law for employees hired after 1.3.1998 (not modelled); termination option 28.2.2027; table 1.6.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 37.5,
+  "monthlyToHourlyDivisor": 159,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "avustava",
+      "label": {
+        "fi": "Avustavat toimistotehtävät",
+        "en": "Assistive office tasks"
+      },
+      "jobTitles": [
+        {
+          "id": "avustava-toimistotyo",
+          "fi": "Toimihenkilö, avustavat toimistotehtävät",
+          "en": "Salaried employee, assistive office tasks"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2029
+          }
+        }
+      ]
+    },
+    {
+      "id": "ensimmainen-vuosi",
+      "label": {
+        "fi": "Toimistotehtävät, ensimmäinen vuosi / harjoittelija",
+        "en": "Office tasks, first year / trainee"
+      },
+      "jobTitles": [
+        {
+          "id": "toimisto-ensimmainen-vuosi",
+          "fi": "Toimihenkilö, toimistotehtävät, ensimmäinen vuosi / harjoittelija",
+          "en": "Salaried employee, office tasks, first year / trainee"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2084
+          }
+        }
+      ]
+    },
+    {
+      "id": "muut",
+      "label": {
+        "fi": "Muut toimistotehtävät",
+        "en": "Other office tasks"
+      },
+      "jobTitles": [
+        {
+          "id": "toimisto-muut",
+          "fi": "Toimihenkilö, muut toimistotehtävät",
+          "en": "Salaried employee, other office tasks"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2189
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening-late",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 4.62
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "evening-early",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "startTime": "00:00",
+      "endTime": "06:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 4.62
+      },
+      "appliesOnPublicHoliday": false
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "13:00",
+      "endTime": "24:00",
+      "type": "FIXED_EUR",
+      "valueByRegion": {
+        "MUU_SUOMI": 6.63
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 7.5,
+    "dailyFirstTierHours": 24,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 0.5,
+    "weeklyThresholdHours": 37.5,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
+}

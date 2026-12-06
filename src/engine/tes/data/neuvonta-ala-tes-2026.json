@@ -1,0 +1,405 @@
+{
+  "id": "neuvonta-ala-tes-2026",
+  "name": {
+    "fi": "Neuvonta-alan runkosopimus 2025-2028",
+    "en": "Advisory sector framework collective agreement 2025-2028"
+  },
+  "union": "Pro",
+  "industry": "advisory-organisations",
+  "validFrom": "2026-05-01",
+  "validTo": "2028-01-31",
+  "sourceNote": "Agreement 11.4.2025-31.1.2028 (Pro), https://proliitto.fi/neuvonta-ala-tes . Minimum base pay from 1.5.2026 for the general (Y1-Y3), advisory (N1-N4), craft and applied arts (A-E) and building design (R1-R3) classifications; the top grades Y4, N5 and R4 have no fixed minimum. Regular time max 8 h/day and 38 h 15 min/week on average (37.5 h in office work) (§6). Overtime daily first 2 h +50 % then +100 % (§8.2), weekly first 8 h +50 % then +100 % (§8.3). Sunday: single pay on top (§10). Divisor 163 (160 for 37.5 h) (§13.3). Lomaltapaluuraha 50 % (§16). Sick pay: day of illness + 9 weekdays (1-4 months), 4 weeks (4 months), 5 weeks (3 years), 6 weeks (5 years), 8 weeks (10 years) (§17). NOT VERIFIED / NOT MODELLED: no evening, night or shift supplements were in the page text (bonusRules empty); Saturday work rules (§7a); personal pay component; table 1.5.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 38.25,
+  "monthlyToHourlyDivisor": 163,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "Y1",
+      "label": {
+        "fi": "Yleinen Y1",
+        "en": "General Y1"
+      },
+      "jobTitles": [
+        {
+          "id": "y1-toimihenkilo",
+          "fi": "Toimihenkilö, yleinen y1",
+          "en": "Salaried employee, general y1"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1762.85
+          }
+        }
+      ]
+    },
+    {
+      "id": "Y2",
+      "label": {
+        "fi": "Yleinen Y2",
+        "en": "General Y2"
+      },
+      "jobTitles": [
+        {
+          "id": "y2-toimihenkilo",
+          "fi": "Toimihenkilö, yleinen y2",
+          "en": "Salaried employee, general y2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1888.47
+          }
+        }
+      ]
+    },
+    {
+      "id": "Y3",
+      "label": {
+        "fi": "Yleinen Y3",
+        "en": "General Y3"
+      },
+      "jobTitles": [
+        {
+          "id": "y3-toimihenkilo",
+          "fi": "Toimihenkilö, yleinen y3",
+          "en": "Salaried employee, general y3"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2116.79
+          }
+        }
+      ]
+    },
+    {
+      "id": "N1",
+      "label": {
+        "fi": "Neuvonta N1",
+        "en": "Advisory N1"
+      },
+      "jobTitles": [
+        {
+          "id": "n1-toimihenkilo",
+          "fi": "Toimihenkilö, neuvonta n1",
+          "en": "Salaried employee, advisory n1"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1854.27
+          }
+        }
+      ]
+    },
+    {
+      "id": "N2",
+      "label": {
+        "fi": "Neuvonta N2",
+        "en": "Advisory N2"
+      },
+      "jobTitles": [
+        {
+          "id": "n2-toimihenkilo",
+          "fi": "Toimihenkilö, neuvonta n2",
+          "en": "Salaried employee, advisory n2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2002.63
+          }
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "label": {
+        "fi": "Neuvonta N3",
+        "en": "Advisory N3"
+      },
+      "jobTitles": [
+        {
+          "id": "n3-toimihenkilo",
+          "fi": "Toimihenkilö, neuvonta n3",
+          "en": "Salaried employee, advisory n3"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2208.15
+          }
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "label": {
+        "fi": "Neuvonta N4",
+        "en": "Advisory N4"
+      },
+      "jobTitles": [
+        {
+          "id": "n4-toimihenkilo",
+          "fi": "Toimihenkilö, neuvonta n4",
+          "en": "Salaried employee, advisory n4"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2494.21
+          }
+        }
+      ]
+    },
+    {
+      "id": "A",
+      "label": {
+        "fi": "Käsi- ja taideteollisuus A",
+        "en": "Craft and applied arts A"
+      },
+      "jobTitles": [
+        {
+          "id": "a-toimihenkilo",
+          "fi": "Toimihenkilö, käsi- ja taideteollisuus a",
+          "en": "Salaried employee, craft and applied arts a"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1809.73
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "label": {
+        "fi": "Käsi- ja taideteollisuus B",
+        "en": "Craft and applied arts B"
+      },
+      "jobTitles": [
+        {
+          "id": "b-toimihenkilo",
+          "fi": "Toimihenkilö, käsi- ja taideteollisuus b",
+          "en": "Salaried employee, craft and applied arts b"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1861.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "label": {
+        "fi": "Käsi- ja taideteollisuus C",
+        "en": "Craft and applied arts C"
+      },
+      "jobTitles": [
+        {
+          "id": "c-toimihenkilo",
+          "fi": "Toimihenkilö, käsi- ja taideteollisuus c",
+          "en": "Salaried employee, craft and applied arts c"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2007.96
+          }
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "label": {
+        "fi": "Käsi- ja taideteollisuus D",
+        "en": "Craft and applied arts D"
+      },
+      "jobTitles": [
+        {
+          "id": "d-toimihenkilo",
+          "fi": "Toimihenkilö, käsi- ja taideteollisuus d",
+          "en": "Salaried employee, craft and applied arts d"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2101.05
+          }
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "label": {
+        "fi": "Käsi- ja taideteollisuus E",
+        "en": "Craft and applied arts E"
+      },
+      "jobTitles": [
+        {
+          "id": "e-toimihenkilo",
+          "fi": "Toimihenkilö, käsi- ja taideteollisuus e",
+          "en": "Salaried employee, craft and applied arts e"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2337.87
+          }
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "label": {
+        "fi": "Rakennussuunnittelu R1",
+        "en": "Building design R1"
+      },
+      "jobTitles": [
+        {
+          "id": "r1-toimihenkilo",
+          "fi": "Toimihenkilö, rakennussuunnittelu r1",
+          "en": "Salaried employee, building design r1"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 1736.46
+          }
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "label": {
+        "fi": "Rakennussuunnittelu R2",
+        "en": "Building design R2"
+      },
+      "jobTitles": [
+        {
+          "id": "r2-toimihenkilo",
+          "fi": "Toimihenkilö, rakennussuunnittelu r2",
+          "en": "Salaried employee, building design r2"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2088.46
+          }
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "label": {
+        "fi": "Rakennussuunnittelu R3",
+        "en": "Building design R3"
+      },
+      "jobTitles": [
+        {
+          "id": "r3-toimihenkilo",
+          "fi": "Toimihenkilö, rakennussuunnittelu r3",
+          "en": "Salaried employee, building design r3"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2496.68
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 38.25,
+    "weeklyMultiplier": 0.5
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 10
+      },
+      {
+        "minMonths": 4,
+        "days": 28
+      },
+      {
+        "minMonths": 36,
+        "days": 35
+      },
+      {
+        "minMonths": 60,
+        "days": 42
+      },
+      {
+        "minMonths": 120,
+        "days": 56
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 1
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
+}

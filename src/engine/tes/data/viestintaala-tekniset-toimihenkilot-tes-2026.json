@@ -1,0 +1,123 @@
+{
+  "id": "viestintaala-tekniset-toimihenkilot-tes-2026",
+  "name": {
+    "fi": "Viestintäalan teknisten toimihenkilöiden työehtosopimus 2025-2028",
+    "en": "Communications sector technical salaried employees collective agreement 2025-2028"
+  },
+  "union": "Pro",
+  "industry": "media",
+  "validFrom": "2026-11-01",
+  "validTo": "2028-02-29",
+  "sourceNote": "Agreement 1.3.2025-29.2.2028 (Medialiitto - Pro), https://proliitto.fi/viestinta-ala-tekniset-tes . Minimum pay by pay group (§4.4, column 1.11.2026; groups named by points 154-292). Regular time 8 h/day, 40 h/week in production (7.5/37.5 h in office-type work) (§3.1). Overtime daily first 2 h +50 % then +100 %, weekly +50 % (§3.7); divisor 162 (40 h day work; 164 shift work, 158 for 37.5 h). Sunday: extra single base pay (§3.8). NOT VERIFIED / NOT MODELLED: the four group rates read the same as the matching groups of the Viestintäalan toimihenkilöt table, so check that the right table was read; shift, evening and night supplements (§4.9) were not in the page text, so bonusRules is empty; night call-out 21-06 +100 %; Sunday overtime; lomaraha (50 % assumed), Christmas bonus and sick pay not in the page text; table 1.5.2027. Read from the union page text through a converter; verify every figure against the official TES before release.",
+  "standardWeeklyHours": 40,
+  "monthlyToHourlyDivisor": 162,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "154",
+      "label": {
+        "fi": "Palkkaryhmä 154",
+        "en": "Pay group 154"
+      },
+      "jobTitles": [
+        {
+          "id": "154-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 154",
+          "en": "Salaried employee, pay group 154"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2557
+          }
+        }
+      ]
+    },
+    {
+      "id": "191",
+      "label": {
+        "fi": "Palkkaryhmä 191",
+        "en": "Pay group 191"
+      },
+      "jobTitles": [
+        {
+          "id": "191-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 191",
+          "en": "Salaried employee, pay group 191"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 2838
+          }
+        }
+      ]
+    },
+    {
+      "id": "236",
+      "label": {
+        "fi": "Palkkaryhmä 236",
+        "en": "Pay group 236"
+      },
+      "jobTitles": [
+        {
+          "id": "236-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 236",
+          "en": "Salaried employee, pay group 236"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3150
+          }
+        }
+      ]
+    },
+    {
+      "id": "292",
+      "label": {
+        "fi": "Palkkaryhmä 292",
+        "en": "Pay group 292"
+      },
+      "jobTitles": [
+        {
+          "id": "292-toimihenkilo",
+          "fi": "Toimihenkilö, palkkaryhmä 292",
+          "en": "Salaried employee, pay group 292"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "MUU_SUOMI": 3525
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 40,
+    "weeklyMultiplier": 0.5
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial"
+}
