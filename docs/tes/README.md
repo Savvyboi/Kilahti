@@ -14,3 +14,7 @@ Adds 17 agreements (34 TES files in total): logistics (2), health and care (5), 
 ## Batch 3
 
 Adds the agreements earlier batches skipped, using secondary sources where needed (marked "secondary" or "computed" in each `sourceNote`). Notes per file: `b3-*.md`. Items still without data are listed there with the reason.
+
+## Batch 4: public sector and Posti
+
+Adds KVTES (`kvtes-2026`) and the Posti agreement (`viestinvalitys-logistiikka-tes-2026`), and replaces the outdated SOTE-sopimus figures with the level pay (tasopalkka) tables of 1.10.2026. Notes are in `b4-public-posti.md`. The old SOTE file is kept as an engine test fixture in `src/tests/fixtures/sote-legacy.json`, because the calculator tests are computed by hand from its figures.

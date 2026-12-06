@@ -138,6 +138,30 @@ describe('bundled TES data files', () => {
     expect(s.vaativuustasot.every((v) => v.unit === 'MONTHLY')).toBe(true);
     expect(s.overtime.period3wThresholdHours).toBe(114.75);
   });
+
+  it('SOTE carries the tasopalkka tables of 1.10.2026 (level A is the job title default)', () => {
+    const s = getTes('sote-tes-2026')!;
+    expect(findJobTitle(s, 'sairaanhoitaja')?.vaativuustaso.id).toBe('S3TAT1-A1');
+    expect(findJobTitle(s, 'katilo')?.vaativuustaso.id).toBe('S3TVA1-A1');
+    const byId = Object.fromEntries(s.vaativuustasot.map((v) => [v.id, v]));
+    expect(byId['S3TAT1-A1'].tiers.map((t) => t.ratesByRegion.MUU_SUOMI)).toEqual([2915, 3002.45, 3148.2]);
+    expect(byId['S4TAM1-C1'].tiers[0].ratesByRegion.PKS).toBe(2645);
+    expect(byId['S1ESI1-D1'].tiers[0].ratesByRegion.PKS).toBe(4100);
+  });
+
+  it('KVTES uses the level pay of 1.8.2026', () => {
+    const k = getTes('kvtes-2026')!;
+    expect(findJobTitle(k, 'lastenhoitaja')?.vaativuustaso.tiers[0].ratesByRegion.PKS).toBe(2439.91);
+    expect(findJobTitle(k, 'kokki-kunta')?.vaativuustaso.id).toBe('4RUO60-A1');
+    expect(k.monthlyToHourlyDivisor).toBe(163);
+  });
+
+  it('Posti TES has regional tables of 1.2.2026', () => {
+    const p = getTes('viestinvalitys-logistiikka-tes-2026')!;
+    const p1 = findJobTitle(p, 'postinjakaja')!.vaativuustaso;
+    expect(p1.tiers[0].ratesByRegion).toEqual({ MUU_SUOMI: 2102.81, PKS: 2163.05 });
+    expect(p1.tiers.map((t) => t.minYears)).toEqual([0, 2, 6, 10, 16]);
+  });
 });
 
 describe('registry helpers', () => {
