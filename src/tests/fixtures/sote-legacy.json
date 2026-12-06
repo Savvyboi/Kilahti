@@ -1,0 +1,361 @@
+{
+  "id": "sote-tes-2026",
+  "name": {
+    "fi": "SOTE-sopimus (hyvinvointialueet)",
+    "en": "SOTE agreement (wellbeing services counties)",
+    "sv": "SOTE-avtalet (välfärdsområden)"
+  },
+  "union": "Tehy / SuPer / JHL",
+  "industry": "healthcare",
+  "validFrom": "2025-10-01",
+  "validTo": "2026-09-30",
+  "sourceNote": "ESTIMATED / OUTDATED: minimum basic monthly pay (peruspalkka) valid from 2025-10-01 per palkkaryhmä (S3TAT100 2830.32, S3SAT100 2830.32, S4TAM100 2463.43, S5LAI100 2253.78, S1ESI100 3595.56 €/month). Source: SuPer, SOTE-sopimuksen peruspalkat 1.10.2025 https://www.superliitto.fi/wp-content/uploads/2025/05/SOTE-sopimuksen-peruspalkat-1.10.2025.pdf. A new level-based pay system (tasopalkkajärjestelmä, levels A–D) had to be in use by 2026-10-01 (KT yleiskirje 2/2026); its euro amounts were not found, so these figures may be below current minimums. Job-title-to-group mapping is inferred from group names (not stated in the source). Experience steps +5 % after 5 years and +10 % after 10 years (työkokemuslisä) are an ESTIMATE. No regional pay difference: PKS and MUU_SUOMI identical. Supplements (period work, SuPer https://www.superliitto.fi/en/working-life/employment/pay/hour-specific-increments/): evening 18–22 +15 %, night 22–07 +40 %, Saturday 06–18 +20 %, Saturday 18–24 +100 % (Sunday rate), Sunday & public holidays +100 % (sundayMultiplier). Eve rules not modelled. Jaksotyö 114.75 h / 3 weeks (76.5 h / 2 weeks), overtime beyond it: first 12 h +50 %, then +100 % (additional-work distinction not modelled). Monthly divisor 163 (KVTES-style, estimate). Sick pay 60 days full pay after 1 month (ESTIMATE).",
+  "standardWeeklyHours": 38.25,
+  "monthlyToHourlyDivisor": 163,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "S3TAT",
+      "label": {
+        "fi": "Terveydenhuollon asiantuntijatehtävät (S3TAT1)",
+        "en": "Healthcare expert tasks (S3TAT1)"
+      },
+      "jobTitles": [
+        {
+          "id": "sairaanhoitaja",
+          "fi": "Sairaanhoitaja",
+          "en": "Registered nurse",
+          "sv": "Sjukskötare"
+        },
+        {
+          "id": "terveydenhoitaja",
+          "fi": "Terveydenhoitaja",
+          "en": "Public health nurse",
+          "sv": "Hälsovårdare"
+        },
+        {
+          "id": "katilo",
+          "fi": "Kätilö",
+          "en": "Midwife",
+          "sv": "Barnmorska"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2830.32,
+            "MUU_SUOMI": 2830.32
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2971.84,
+            "MUU_SUOMI": 2971.84
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3113.35,
+            "MUU_SUOMI": 3113.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "S3SAT",
+      "label": {
+        "fi": "Sosiaalihuollon asiantuntijatehtävät (S3SAT1)",
+        "en": "Social care expert tasks (S3SAT1)"
+      },
+      "jobTitles": [
+        {
+          "id": "sosiaaliohjaaja",
+          "fi": "Sosiaaliohjaaja",
+          "en": "Social counsellor",
+          "sv": "Socialhandledare"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2830.32,
+            "MUU_SUOMI": 2830.32
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2971.84,
+            "MUU_SUOMI": 2971.84
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3113.35,
+            "MUU_SUOMI": 3113.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4TAM",
+      "label": {
+        "fi": "Terveydenhuollon ammattitehtävät (S4TAM1)",
+        "en": "Healthcare professional tasks (S4TAM1)"
+      },
+      "jobTitles": [
+        {
+          "id": "lahihoitaja",
+          "fi": "Lähihoitaja",
+          "en": "Practical nurse",
+          "sv": "Närvårdare"
+        },
+        {
+          "id": "perushoitaja",
+          "fi": "Perushoitaja",
+          "en": "Enrolled nurse",
+          "sv": "Primärskötare"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2463.43,
+            "MUU_SUOMI": 2463.43
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2586.6,
+            "MUU_SUOMI": 2586.6
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2709.77,
+            "MUU_SUOMI": 2709.77
+          }
+        }
+      ]
+    },
+    {
+      "id": "S5LAI",
+      "label": {
+        "fi": "Laitoshuoltotehtävät (S5LAI1)",
+        "en": "Institutional housekeeping (S5LAI1)"
+      },
+      "jobTitles": [
+        {
+          "id": "laitoshuoltaja",
+          "fi": "Laitoshuoltaja",
+          "en": "Hospital housekeeper",
+          "sv": "Anstaltsvårdare"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2253.78,
+            "MUU_SUOMI": 2253.78
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2366.47,
+            "MUU_SUOMI": 2366.47
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2479.16,
+            "MUU_SUOMI": 2479.16
+          }
+        }
+      ]
+    },
+    {
+      "id": "S1ESI",
+      "label": {
+        "fi": "Esihenkilötehtävät (S1ESI1)",
+        "en": "Supervisory tasks (S1ESI1)"
+      },
+      "jobTitles": [
+        {
+          "id": "osastonhoitaja",
+          "fi": "Osastonhoitaja",
+          "en": "Ward manager (head nurse)",
+          "sv": "Avdelningsskötare"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3595.56,
+            "MUU_SUOMI": 3595.56
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3775.34,
+            "MUU_SUOMI": 3775.34
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3955.12,
+            "MUU_SUOMI": 3955.12
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.15,
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-late",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.4,
+        "MUU_SUOMI": 0.4
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-early",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "00:00",
+      "endTime": "07:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.4,
+        "MUU_SUOMI": 0.4
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "06:00",
+      "endTime": "18:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.2,
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    },
+    {
+      "id": "saturday-evening",
+      "nameKey": "bonus.saturdayEveningSundayRate",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 1.0,
+        "MUU_SUOMI": 1.0
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 38.25,
+    "weeklyMultiplier": 0.5,
+    "period2wThresholdHours": 76.5,
+    "period3wThresholdHours": 114.75,
+    "periodFirstTierHours": 12,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 0
+      },
+      {
+        "minMonths": 1,
+        "days": 60
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 1
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "estimated",
+  "defaultWorkingTimeModel": "PERIOD_3W"
+}

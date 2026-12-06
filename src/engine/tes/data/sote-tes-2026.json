@@ -7,9 +7,9 @@
   },
   "union": "Tehy / SuPer / JHL",
   "industry": "healthcare",
-  "validFrom": "2025-10-01",
-  "validTo": "2026-09-30",
-  "sourceNote": "ESTIMATED / OUTDATED: minimum basic monthly pay (peruspalkka) valid from 2025-10-01 per palkkaryhmä (S3TAT100 2830.32, S3SAT100 2830.32, S4TAM100 2463.43, S5LAI100 2253.78, S1ESI100 3595.56 €/month). Source: SuPer, SOTE-sopimuksen peruspalkat 1.10.2025 https://www.superliitto.fi/wp-content/uploads/2025/05/SOTE-sopimuksen-peruspalkat-1.10.2025.pdf. A new level-based pay system (tasopalkkajärjestelmä, levels A–D) had to be in use by 2026-10-01 (KT yleiskirje 2/2026); its euro amounts were not found, so these figures may be below current minimums. Job-title-to-group mapping is inferred from group names (not stated in the source). Experience steps +5 % after 5 years and +10 % after 10 years (työkokemuslisä) are an ESTIMATE. No regional pay difference: PKS and MUU_SUOMI identical. Supplements (period work, SuPer https://www.superliitto.fi/en/working-life/employment/pay/hour-specific-increments/): evening 18–22 +15 %, night 22–07 +40 %, Saturday 06–18 +20 %, Saturday 18–24 +100 % (Sunday rate), Sunday & public holidays +100 % (sundayMultiplier). Eve rules not modelled. Jaksotyö 114.75 h / 3 weeks (76.5 h / 2 weeks), overtime beyond it: first 12 h +50 %, then +100 % (additional-work distinction not modelled). Monthly divisor 163 (KVTES-style, estimate). Sick pay 60 days full pay after 1 month (ESTIMATE).",
+  "validFrom": "2026-10-01",
+  "validTo": "2027-03-31",
+  "sourceNote": "Official: KT, SOTE-sopimus 2025-2028 tasopalkkamääräykset (agreement 1.5.2025-29.2.2028). Level pay (tasopalkka) valid from 2026-10-01, next general raise 2027-04-01. Tables: liite 1 https://www.kt.fi/sopimukset/sote/2026-2028/johto-ja-esihenkilotehtavat , liite 3 https://www.kt.fi/sopimukset/sote/2026-2028/asiantuntijatehtavat , liite 4 https://www.kt.fi/sopimukset/sote/2026-2028/ammattitehtavat , liite 5 https://www.kt.fi/sopimukset/sote/2026-2028/muut-ammattitehtavat-ja-peruspalvelutehtavat (cross-checked with Tehy-lehti 10/2026 tasopalkat). Each pay group is split into its levels A-D (one entry per level); job titles are attached to level A, the national minimum. One met level criterion lifts a task to at least B (II luku 8 § 4 mom.); C/D placement is local. Liite 2 (erityisasiantuntijatehtävät, S2) is not included. Työkokemuslisä (II luku 15 §, https://www.kt.fi/sopimukset/sote/2026-2028/palkkaus/palkkausjarjestelma): 3 % after 5 years, 8 % after 10 years of the level pay (computed tiers). Working time compensations (III luku 18-19 §, https://www.kt.fi/sopimukset/sote/2026-2028/tyoaika/saannollisen-tyoajan-ylittaminen-ja-tyoaikakorvaukset): evening 18-22 15 %, night 22-07 30 % (40 % in jaksotyö, used here because jaksotyö is the default), weekday Saturday 06-18 20 %, Saturday 18-24 and Sundays/church holidays +100 %. Aattokorvaus (Easter Saturday, Midsummer Eve, Christmas Eve 00-18) not modelled. Overtime: jaksotyö 76.5 h / 2 wk (first 12 h +50 %) and 114.75 h / 3 wk (first 18 h +50 %), then +100 %; general working time 8 h/day (first 2 h +50 %) and 38.25 h/week (first 5 h +50 %, then +100 %; the engine applies +50 % to all weekly overtime). Hourly divisor 163 (III luku 23 §; 152 for office hours). Sick pay per HYVTES/KVTES V luku 2 §: 60 calendar days full pay when employment has lasted 60 days, otherwise 14 days (modelled as 2 months). Lomaraha in the public sector is a percentage of monthly pay, not 50 % of holiday pay; 0.5 kept as the app default.",
   "standardWeeklyHours": 38.25,
   "monthlyToHourlyDivisor": 163,
   "sundayMultiplier": 1.0,
@@ -19,10 +19,10 @@
   ],
   "vaativuustasot": [
     {
-      "id": "S3TAT",
+      "id": "S3TAT1-A1",
       "label": {
-        "fi": "Terveydenhuollon asiantuntijatehtävät (S3TAT1)",
-        "en": "Healthcare expert tasks (S3TAT1)"
+        "fi": "Terveydenhuollon asiantuntijatehtävät, taso A (S3TAT1A1)",
+        "en": "Healthcare expert tasks, level A (S3TAT1A1)"
       },
       "jobTitles": [
         {
@@ -32,16 +32,22 @@
           "sv": "Sjukskötare"
         },
         {
-          "id": "terveydenhoitaja",
-          "fi": "Terveydenhoitaja",
-          "en": "Public health nurse",
-          "sv": "Hälsovårdare"
+          "id": "rontgenhoitaja",
+          "fi": "Röntgenhoitaja",
+          "en": "Radiographer",
+          "sv": "Röntgenskötare"
         },
         {
-          "id": "katilo",
-          "fi": "Kätilö",
-          "en": "Midwife",
-          "sv": "Barnmorska"
+          "id": "laboratoriohoitaja",
+          "fi": "Laboratoriohoitaja",
+          "en": "Biomedical laboratory scientist",
+          "sv": "Laboratorieskötare"
+        },
+        {
+          "id": "fysioterapeutti",
+          "fi": "Fysioterapeutti",
+          "en": "Physiotherapist",
+          "sv": "Fysioterapeut"
         }
       ],
       "unit": "MONTHLY",
@@ -49,31 +55,209 @@
         {
           "minYears": 0,
           "ratesByRegion": {
-            "PKS": 2830.32,
-            "MUU_SUOMI": 2830.32
+            "PKS": 2915,
+            "MUU_SUOMI": 2915
           }
         },
         {
           "minYears": 5,
           "ratesByRegion": {
-            "PKS": 2971.84,
-            "MUU_SUOMI": 2971.84
+            "PKS": 3002.45,
+            "MUU_SUOMI": 3002.45
           }
         },
         {
           "minYears": 10,
           "ratesByRegion": {
-            "PKS": 3113.35,
-            "MUU_SUOMI": 3113.35
+            "PKS": 3148.2,
+            "MUU_SUOMI": 3148.2
           }
         }
       ]
     },
     {
-      "id": "S3SAT",
+      "id": "S3TAT1-B1",
       "label": {
-        "fi": "Sosiaalihuollon asiantuntijatehtävät (S3SAT1)",
-        "en": "Social care expert tasks (S3SAT1)"
+        "fi": "Terveydenhuollon asiantuntijatehtävät, taso B (S3TAT1B1)",
+        "en": "Healthcare expert tasks, level B (S3TAT1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2970,
+            "MUU_SUOMI": 2970
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3059.1,
+            "MUU_SUOMI": 3059.1
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3207.6,
+            "MUU_SUOMI": 3207.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "S3TAT1-C1",
+      "label": {
+        "fi": "Terveydenhuollon asiantuntijatehtävät, taso C (S3TAT1C1)",
+        "en": "Healthcare expert tasks, level C (S3TAT1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3030,
+            "MUU_SUOMI": 3030
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3120.9,
+            "MUU_SUOMI": 3120.9
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3272.4,
+            "MUU_SUOMI": 3272.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "S3TVA1-A1",
+      "label": {
+        "fi": "Terveydenhuollon vaativat asiantuntijatehtävät, taso A (S3TVA1A1)",
+        "en": "Demanding healthcare expert tasks, level A (S3TVA1A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "katilo",
+          "fi": "Kätilö",
+          "en": "Midwife",
+          "sv": "Barnmorska"
+        },
+        {
+          "id": "terveydenhoitaja",
+          "fi": "Terveydenhoitaja",
+          "en": "Public health nurse",
+          "sv": "Hälsovårdare"
+        },
+        {
+          "id": "kotihoidon-sairaanhoitaja",
+          "fi": "Kotihoidon sairaanhoitaja",
+          "en": "Home care nurse"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3080,
+            "MUU_SUOMI": 3080
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3172.4,
+            "MUU_SUOMI": 3172.4
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3326.4,
+            "MUU_SUOMI": 3326.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "S3TVA1-B1",
+      "label": {
+        "fi": "Terveydenhuollon vaativat asiantuntijatehtävät, taso B (S3TVA1B1)",
+        "en": "Demanding healthcare expert tasks, level B (S3TVA1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3140,
+            "MUU_SUOMI": 3140
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3234.2,
+            "MUU_SUOMI": 3234.2
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3391.2,
+            "MUU_SUOMI": 3391.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "S3TVA1-C1",
+      "label": {
+        "fi": "Terveydenhuollon vaativat asiantuntijatehtävät, taso C (S3TVA1C1)",
+        "en": "Demanding healthcare expert tasks, level C (S3TVA1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3205,
+            "MUU_SUOMI": 3205
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3301.15,
+            "MUU_SUOMI": 3301.15
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3461.4,
+            "MUU_SUOMI": 3461.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "S3SAT1-A1",
+      "label": {
+        "fi": "Sosiaalihuollon asiantuntijatehtävät, taso A (S3SAT1A1)",
+        "en": "Social care expert tasks, level A (S3SAT1A1)"
       },
       "jobTitles": [
         {
@@ -81,6 +265,16 @@
           "fi": "Sosiaaliohjaaja",
           "en": "Social counsellor",
           "sv": "Socialhandledare"
+        },
+        {
+          "id": "sosionomi",
+          "fi": "Sosionomi",
+          "en": "Social services professional (Bachelor)"
+        },
+        {
+          "id": "geronomi",
+          "fi": "Geronomi",
+          "en": "Gerontology professional (Bachelor)"
         }
       ],
       "unit": "MONTHLY",
@@ -88,31 +282,197 @@
         {
           "minYears": 0,
           "ratesByRegion": {
-            "PKS": 2830.32,
-            "MUU_SUOMI": 2830.32
+            "PKS": 2915,
+            "MUU_SUOMI": 2915
           }
         },
         {
           "minYears": 5,
           "ratesByRegion": {
-            "PKS": 2971.84,
-            "MUU_SUOMI": 2971.84
+            "PKS": 3002.45,
+            "MUU_SUOMI": 3002.45
           }
         },
         {
           "minYears": 10,
           "ratesByRegion": {
-            "PKS": 3113.35,
-            "MUU_SUOMI": 3113.35
+            "PKS": 3148.2,
+            "MUU_SUOMI": 3148.2
           }
         }
       ]
     },
     {
-      "id": "S4TAM",
+      "id": "S3SAT1-B1",
       "label": {
-        "fi": "Terveydenhuollon ammattitehtävät (S4TAM1)",
-        "en": "Healthcare professional tasks (S4TAM1)"
+        "fi": "Sosiaalihuollon asiantuntijatehtävät, taso B (S3SAT1B1)",
+        "en": "Social care expert tasks, level B (S3SAT1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2970,
+            "MUU_SUOMI": 2970
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3059.1,
+            "MUU_SUOMI": 3059.1
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3207.6,
+            "MUU_SUOMI": 3207.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "S3SAT1-C1",
+      "label": {
+        "fi": "Sosiaalihuollon asiantuntijatehtävät, taso C (S3SAT1C1)",
+        "en": "Social care expert tasks, level C (S3SAT1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3030,
+            "MUU_SUOMI": 3030
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3120.9,
+            "MUU_SUOMI": 3120.9
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3272.4,
+            "MUU_SUOMI": 3272.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "S3SVA1-A1",
+      "label": {
+        "fi": "Sosiaalihuollon vaativat asiantuntijatehtävät, taso A (S3SVA1A1)",
+        "en": "Demanding social care expert tasks, level A (S3SVA1A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "kuraattori",
+          "fi": "Kuraattori",
+          "en": "School social worker (kuraattori)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3080,
+            "MUU_SUOMI": 3080
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3172.4,
+            "MUU_SUOMI": 3172.4
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3326.4,
+            "MUU_SUOMI": 3326.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "S3SVA1-B1",
+      "label": {
+        "fi": "Sosiaalihuollon vaativat asiantuntijatehtävät, taso B (S3SVA1B1)",
+        "en": "Demanding social care expert tasks, level B (S3SVA1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3140,
+            "MUU_SUOMI": 3140
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3234.2,
+            "MUU_SUOMI": 3234.2
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3391.2,
+            "MUU_SUOMI": 3391.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "S3SVA1-C1",
+      "label": {
+        "fi": "Sosiaalihuollon vaativat asiantuntijatehtävät, taso C (S3SVA1C1)",
+        "en": "Demanding social care expert tasks, level C (S3SVA1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3205,
+            "MUU_SUOMI": 3205
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3301.15,
+            "MUU_SUOMI": 3301.15
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3461.4,
+            "MUU_SUOMI": 3461.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4TAM1-A1",
+      "label": {
+        "fi": "Terveydenhuollon ammattitehtävät, taso A (S4TAM1A1)",
+        "en": "Healthcare professional tasks, level A (S4TAM1A1)"
       },
       "jobTitles": [
         {
@@ -133,31 +493,674 @@
         {
           "minYears": 0,
           "ratesByRegion": {
-            "PKS": 2463.43,
-            "MUU_SUOMI": 2463.43
+            "PKS": 2535,
+            "MUU_SUOMI": 2535
           }
         },
         {
           "minYears": 5,
           "ratesByRegion": {
-            "PKS": 2586.6,
-            "MUU_SUOMI": 2586.6
+            "PKS": 2611.05,
+            "MUU_SUOMI": 2611.05
           }
         },
         {
           "minYears": 10,
           "ratesByRegion": {
-            "PKS": 2709.77,
-            "MUU_SUOMI": 2709.77
+            "PKS": 2737.8,
+            "MUU_SUOMI": 2737.8
           }
         }
       ]
     },
     {
-      "id": "S5LAI",
+      "id": "S4TAM1-B1",
       "label": {
-        "fi": "Laitoshuoltotehtävät (S5LAI1)",
-        "en": "Institutional housekeeping (S5LAI1)"
+        "fi": "Terveydenhuollon ammattitehtävät, taso B (S4TAM1B1)",
+        "en": "Healthcare professional tasks, level B (S4TAM1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2590,
+            "MUU_SUOMI": 2590
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2667.7,
+            "MUU_SUOMI": 2667.7
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2797.2,
+            "MUU_SUOMI": 2797.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4TAM1-C1",
+      "label": {
+        "fi": "Terveydenhuollon ammattitehtävät, taso C (S4TAM1C1)",
+        "en": "Healthcare professional tasks, level C (S4TAM1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2645,
+            "MUU_SUOMI": 2645
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2724.35,
+            "MUU_SUOMI": 2724.35
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2856.6,
+            "MUU_SUOMI": 2856.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4TVM1-A1",
+      "label": {
+        "fi": "Terveydenhuollon vaativat ammattitehtävät, taso A (S4TVM1A1)",
+        "en": "Demanding healthcare professional tasks, level A (S4TVM1A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "dialyysihoitaja",
+          "fi": "Dialyysihoitaja",
+          "en": "Dialysis nurse (practical nurse)"
+        },
+        {
+          "id": "kipsimestari",
+          "fi": "Kipsimestari",
+          "en": "Plaster technician"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2700,
+            "MUU_SUOMI": 2700
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2781.0,
+            "MUU_SUOMI": 2781.0
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2916.0,
+            "MUU_SUOMI": 2916.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4TVM1-B1",
+      "label": {
+        "fi": "Terveydenhuollon vaativat ammattitehtävät, taso B (S4TVM1B1)",
+        "en": "Demanding healthcare professional tasks, level B (S4TVM1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2755,
+            "MUU_SUOMI": 2755
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2837.65,
+            "MUU_SUOMI": 2837.65
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2975.4,
+            "MUU_SUOMI": 2975.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4TVM1-C1",
+      "label": {
+        "fi": "Terveydenhuollon vaativat ammattitehtävät, taso C (S4TVM1C1)",
+        "en": "Demanding healthcare professional tasks, level C (S4TVM1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2810,
+            "MUU_SUOMI": 2810
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2894.3,
+            "MUU_SUOMI": 2894.3
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3034.8,
+            "MUU_SUOMI": 3034.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4TVM1-D1",
+      "label": {
+        "fi": "Terveydenhuollon vaativat ammattitehtävät, taso D (S4TVM1D1)",
+        "en": "Demanding healthcare professional tasks, level D (S4TVM1D1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2865,
+            "MUU_SUOMI": 2865
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2950.95,
+            "MUU_SUOMI": 2950.95
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3094.2,
+            "MUU_SUOMI": 3094.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4SAM1-A1",
+      "label": {
+        "fi": "Sosiaalihuollon ammattitehtävät, taso A (S4SAM1A1)",
+        "en": "Social care professional tasks, level A (S4SAM1A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "lahihoitaja-sosiaalihuolto",
+          "fi": "Lähihoitaja (sosiaalihuolto)",
+          "en": "Practical nurse (social care)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2535,
+            "MUU_SUOMI": 2535
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2611.05,
+            "MUU_SUOMI": 2611.05
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2737.8,
+            "MUU_SUOMI": 2737.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4SAM1-B1",
+      "label": {
+        "fi": "Sosiaalihuollon ammattitehtävät, taso B (S4SAM1B1)",
+        "en": "Social care professional tasks, level B (S4SAM1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2590,
+            "MUU_SUOMI": 2590
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2667.7,
+            "MUU_SUOMI": 2667.7
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2797.2,
+            "MUU_SUOMI": 2797.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4SAM1-C1",
+      "label": {
+        "fi": "Sosiaalihuollon ammattitehtävät, taso C (S4SAM1C1)",
+        "en": "Social care professional tasks, level C (S4SAM1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2645,
+            "MUU_SUOMI": 2645
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2724.35,
+            "MUU_SUOMI": 2724.35
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2856.6,
+            "MUU_SUOMI": 2856.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4SVM1-A1",
+      "label": {
+        "fi": "Sosiaalihuollon vaativat ammattitehtävät, taso A (S4SVM1A1)",
+        "en": "Demanding social care professional tasks, level A (S4SVM1A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "muistihoitaja",
+          "fi": "Muistihoitaja",
+          "en": "Memory care nurse"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2700,
+            "MUU_SUOMI": 2700
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2781.0,
+            "MUU_SUOMI": 2781.0
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2916.0,
+            "MUU_SUOMI": 2916.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4SVM1-B1",
+      "label": {
+        "fi": "Sosiaalihuollon vaativat ammattitehtävät, taso B (S4SVM1B1)",
+        "en": "Demanding social care professional tasks, level B (S4SVM1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2755,
+            "MUU_SUOMI": 2755
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2837.65,
+            "MUU_SUOMI": 2837.65
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2975.4,
+            "MUU_SUOMI": 2975.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4SVM1-C1",
+      "label": {
+        "fi": "Sosiaalihuollon vaativat ammattitehtävät, taso C (S4SVM1C1)",
+        "en": "Demanding social care professional tasks, level C (S4SVM1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2810,
+            "MUU_SUOMI": 2810
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2894.3,
+            "MUU_SUOMI": 2894.3
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3034.8,
+            "MUU_SUOMI": 3034.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4SVM1-D1",
+      "label": {
+        "fi": "Sosiaalihuollon vaativat ammattitehtävät, taso D (S4SVM1D1)",
+        "en": "Demanding social care professional tasks, level D (S4SVM1D1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2865,
+            "MUU_SUOMI": 2865
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2950.95,
+            "MUU_SUOMI": 2950.95
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3094.2,
+            "MUU_SUOMI": 3094.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4OSI1-A1",
+      "label": {
+        "fi": "Osastonsihteerit, taso A (S4OSI1A1)",
+        "en": "Ward secretaries, level A (S4OSI1A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "osastonsihteeri",
+          "fi": "Osastonsihteeri",
+          "en": "Ward secretary"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2535,
+            "MUU_SUOMI": 2535
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2611.05,
+            "MUU_SUOMI": 2611.05
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2737.8,
+            "MUU_SUOMI": 2737.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4OSI1-B1",
+      "label": {
+        "fi": "Osastonsihteerit, taso B (S4OSI1B1)",
+        "en": "Ward secretaries, level B (S4OSI1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2590,
+            "MUU_SUOMI": 2590
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2667.7,
+            "MUU_SUOMI": 2667.7
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2797.2,
+            "MUU_SUOMI": 2797.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4OSI1-C1",
+      "label": {
+        "fi": "Osastonsihteerit, taso C (S4OSI1C1)",
+        "en": "Ward secretaries, level C (S4OSI1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2645,
+            "MUU_SUOMI": 2645
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2724.35,
+            "MUU_SUOMI": 2724.35
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2856.6,
+            "MUU_SUOMI": 2856.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "S5VAL1-A1",
+      "label": {
+        "fi": "Välinehuoltajat, taso A (S5VÄL1A1)",
+        "en": "Sterile supply workers, level A (S5VÄL1A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "valinehuoltaja",
+          "fi": "Välinehuoltaja",
+          "en": "Sterile supply worker"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2475,
+            "MUU_SUOMI": 2475
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2549.25,
+            "MUU_SUOMI": 2549.25
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2673.0,
+            "MUU_SUOMI": 2673.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "S5VAL1-B1",
+      "label": {
+        "fi": "Välinehuoltajat, taso B (S5VÄL1B1)",
+        "en": "Sterile supply workers, level B (S5VÄL1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2530,
+            "MUU_SUOMI": 2530
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2605.9,
+            "MUU_SUOMI": 2605.9
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2732.4,
+            "MUU_SUOMI": 2732.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "S5VAL1-C1",
+      "label": {
+        "fi": "Välinehuoltajat, taso C (S5VÄL1C1)",
+        "en": "Sterile supply workers, level C (S5VÄL1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2585,
+            "MUU_SUOMI": 2585
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2662.55,
+            "MUU_SUOMI": 2662.55
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2791.8,
+            "MUU_SUOMI": 2791.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "S5LAI1-A1",
+      "label": {
+        "fi": "Laitoshuoltajat, taso A (S5LAI1A1)",
+        "en": "Institutional cleaning, level A (S5LAI1A1)"
       },
       "jobTitles": [
         {
@@ -165,6 +1168,11 @@
           "fi": "Laitoshuoltaja",
           "en": "Hospital housekeeper",
           "sv": "Anstaltsvårdare"
+        },
+        {
+          "id": "sairaalahuoltaja",
+          "fi": "Sairaalahuoltaja",
+          "en": "Hospital cleaner"
         }
       ],
       "unit": "MONTHLY",
@@ -172,31 +1180,304 @@
         {
           "minYears": 0,
           "ratesByRegion": {
-            "PKS": 2253.78,
-            "MUU_SUOMI": 2253.78
+            "PKS": 2375,
+            "MUU_SUOMI": 2375
           }
         },
         {
           "minYears": 5,
           "ratesByRegion": {
-            "PKS": 2366.47,
-            "MUU_SUOMI": 2366.47
+            "PKS": 2446.25,
+            "MUU_SUOMI": 2446.25
           }
         },
         {
           "minYears": 10,
           "ratesByRegion": {
-            "PKS": 2479.16,
-            "MUU_SUOMI": 2479.16
+            "PKS": 2565.0,
+            "MUU_SUOMI": 2565.0
           }
         }
       ]
     },
     {
-      "id": "S1ESI",
+      "id": "S5LAI1-B1",
       "label": {
-        "fi": "Esihenkilötehtävät (S1ESI1)",
-        "en": "Supervisory tasks (S1ESI1)"
+        "fi": "Laitoshuoltajat, taso B (S5LAI1B1)",
+        "en": "Institutional cleaning, level B (S5LAI1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2430,
+            "MUU_SUOMI": 2430
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2502.9,
+            "MUU_SUOMI": 2502.9
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2624.4,
+            "MUU_SUOMI": 2624.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "S5LAI1-C1",
+      "label": {
+        "fi": "Laitoshuoltajat, taso C (S5LAI1C1)",
+        "en": "Institutional cleaning, level C (S5LAI1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2485,
+            "MUU_SUOMI": 2485
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2559.55,
+            "MUU_SUOMI": 2559.55
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2683.8,
+            "MUU_SUOMI": 2683.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "S5PER1-A1",
+      "label": {
+        "fi": "Peruspalvelutehtävät, taso A (S5PER1A1)",
+        "en": "Basic service tasks, level A (S5PER1A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "hoiva-avustaja",
+          "fi": "Hoiva-avustaja",
+          "en": "Care assistant"
+        },
+        {
+          "id": "kotiavustaja",
+          "fi": "Kotiavustaja",
+          "en": "Home help assistant"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2225,
+            "MUU_SUOMI": 2225
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2291.75,
+            "MUU_SUOMI": 2291.75
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2403.0,
+            "MUU_SUOMI": 2403.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "S5PER1-B1",
+      "label": {
+        "fi": "Peruspalvelutehtävät, taso B (S5PER1B1)",
+        "en": "Basic service tasks, level B (S5PER1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2280,
+            "MUU_SUOMI": 2280
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2348.4,
+            "MUU_SUOMI": 2348.4
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2462.4,
+            "MUU_SUOMI": 2462.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "S5PER1-C1",
+      "label": {
+        "fi": "Peruspalvelutehtävät, taso C (S5PER1C1)",
+        "en": "Basic service tasks, level C (S5PER1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2335,
+            "MUU_SUOMI": 2335
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2405.05,
+            "MUU_SUOMI": 2405.05
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2521.8,
+            "MUU_SUOMI": 2521.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "S1TYT1-A1",
+      "label": {
+        "fi": "Työnjohdolliset tehtävät, taso A (S1TYT1A1)",
+        "en": "Work supervision tasks, level A (S1TYT1A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "vastaava-sairaanhoitaja",
+          "fi": "Vastaava sairaanhoitaja",
+          "en": "Charge nurse"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3465,
+            "MUU_SUOMI": 3465
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3568.95,
+            "MUU_SUOMI": 3568.95
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3742.2,
+            "MUU_SUOMI": 3742.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "S1TYT1-B1",
+      "label": {
+        "fi": "Työnjohdolliset tehtävät, taso B (S1TYT1B1)",
+        "en": "Work supervision tasks, level B (S1TYT1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3560,
+            "MUU_SUOMI": 3560
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3666.8,
+            "MUU_SUOMI": 3666.8
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3844.8,
+            "MUU_SUOMI": 3844.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "S1TYT1-C1",
+      "label": {
+        "fi": "Työnjohdolliset tehtävät, taso C (S1TYT1C1)",
+        "en": "Work supervision tasks, level C (S1TYT1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3660,
+            "MUU_SUOMI": 3660
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3769.8,
+            "MUU_SUOMI": 3769.8
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3952.8,
+            "MUU_SUOMI": 3952.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "S1ESI1-A1",
+      "label": {
+        "fi": "Esihenkilötehtävät, taso A (S1ESI1A1)",
+        "en": "Supervisory tasks, level A (S1ESI1A1)"
       },
       "jobTitles": [
         {
@@ -204,6 +1485,11 @@
           "fi": "Osastonhoitaja",
           "en": "Ward manager (head nurse)",
           "sv": "Avdelningsskötare"
+        },
+        {
+          "id": "apulaisosastonhoitaja",
+          "fi": "Apulaisosastonhoitaja",
+          "en": "Deputy ward manager"
         }
       ],
       "unit": "MONTHLY",
@@ -211,22 +1497,118 @@
         {
           "minYears": 0,
           "ratesByRegion": {
-            "PKS": 3595.56,
-            "MUU_SUOMI": 3595.56
+            "PKS": 3800,
+            "MUU_SUOMI": 3800
           }
         },
         {
           "minYears": 5,
           "ratesByRegion": {
-            "PKS": 3775.34,
-            "MUU_SUOMI": 3775.34
+            "PKS": 3914.0,
+            "MUU_SUOMI": 3914.0
           }
         },
         {
           "minYears": 10,
           "ratesByRegion": {
-            "PKS": 3955.12,
-            "MUU_SUOMI": 3955.12
+            "PKS": 4104.0,
+            "MUU_SUOMI": 4104.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "S1ESI1-B1",
+      "label": {
+        "fi": "Esihenkilötehtävät, taso B (S1ESI1B1)",
+        "en": "Supervisory tasks, level B (S1ESI1B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 3900,
+            "MUU_SUOMI": 3900
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 4017.0,
+            "MUU_SUOMI": 4017.0
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 4212.0,
+            "MUU_SUOMI": 4212.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "S1ESI1-C1",
+      "label": {
+        "fi": "Esihenkilötehtävät, taso C (S1ESI1C1)",
+        "en": "Supervisory tasks, level C (S1ESI1C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 4000,
+            "MUU_SUOMI": 4000
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 4120.0,
+            "MUU_SUOMI": 4120.0
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 4320.0,
+            "MUU_SUOMI": 4320.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "S1ESI1-D1",
+      "label": {
+        "fi": "Esihenkilötehtävät, taso D (S1ESI1D1)",
+        "en": "Supervisory tasks, level D (S1ESI1D1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 4100,
+            "MUU_SUOMI": 4100
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 4223.0,
+            "MUU_SUOMI": 4223.0
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 4428.0,
+            "MUU_SUOMI": 4428.0
           }
         }
       ]
@@ -338,7 +1720,8 @@
     "weeklyMultiplier": 0.5,
     "period2wThresholdHours": 76.5,
     "period3wThresholdHours": 114.75,
-    "periodFirstTierHours": 12,
+    "period2wFirstTierHours": 12,
+    "period3wFirstTierHours": 18,
     "periodFirstTierMultiplier": 0.5,
     "periodSecondTierMultiplier": 1.0
   },
@@ -346,16 +1729,16 @@
     "fullPayDaysByEmploymentMonths": [
       {
         "minMonths": 0,
-        "days": 0
+        "days": 14
       },
       {
-        "minMonths": 1,
+        "minMonths": 2,
         "days": 60
       }
     ],
-    "waitingDayIfEmploymentUnderMonths": 1
+    "waitingDayIfEmploymentUnderMonths": 0
   },
   "lomarahaRate": 0.5,
-  "dataQuality": "estimated",
+  "dataQuality": "partial",
   "defaultWorkingTimeModel": "PERIOD_3W"
 }

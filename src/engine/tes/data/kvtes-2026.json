@@ -1,0 +1,2379 @@
+{
+  "id": "kvtes-2026",
+  "name": {
+    "fi": "Kunta-alan yleinen virka- ja työehtosopimus (KVTES)",
+    "en": "General collective agreement for municipal personnel (KVTES)",
+    "sv": "Allmänt kommunalt tjänste- och arbetskollektivavtal (AKTA)"
+  },
+  "union": "JHL / SuPer / Tehy / Jyty / Juko",
+  "industry": "public sector",
+  "validFrom": "2026-08-01",
+  "validTo": "2027-03-31",
+  "sourceNote": "Official: KT, KVTES 2025-2028 (in force 1.5.2025, level pay system from 1.10.2025 at the latest). Level pay (tasopalkka) of 1.8.2026, the latest step in the annexes: liite 2 https://www.kt.fi/sopimukset/kvtes/2025-2028/kulttuuri-ja-vapaa-aikapalvelut , liite 4 https://www.kt.fi/sopimukset/kvtes/2025-2028/ruokapalvelut , liite 5 https://www.kt.fi/sopimukset/kvtes/2025-2028/varhaiskasvatuksen-henkilosto-seka-eraat-koulun-ammatti-ja-peruspalvelutehtavat , liite 7 https://www.kt.fi/sopimukset/kvtes/2025-2028/muiden-alojen-palvelut . Only the shift-relevant groups are included (early childhood education, school assistants, food services, cleaning, transport, basic services, sports/leisure, libraries, museums); office, ICT, employment-service and management groups are left out. Varhaiskasvatuksen opettaja with qualification is under OVTES, not KVTES. Each pay group is split into levels A1/B1/C1 (one entry per level); job titles are attached to level A, the national minimum. validTo 2027-03-31 is an assumption: the next general raise date was not checked. Työkokemuslisä (II luku 14 §, https://www.kt.fi/sopimukset/kvtes/2025-2028/palkkaus/palkkausjarjestelma): 3 % after 5 years, 8 % after 10 years (computed tiers). Working time compensations (III luku 18-19 §, https://www.kt.fi/sopimukset/kvtes/2025-2028/tyoaika/saannollisen-tyoajan-ylittaminen-ja-tyoaikakorvaukset): evening 18-22 15 %, night 22-07 30 % (40 % in jaksotyö, not modelled), weekday Saturday 06-18 20 %, Saturday 18-24 and Sundays/church holidays +100 %. Aattokorvaus and the vuorotyölisä of two-shift work not modelled. Overtime: yleistyöaika 8 h/day (first 2 h +50 %), 38.25 h/week (first 5 h +50 %, then +100 %; the engine applies +50 % to all weekly overtime); jaksotyö 76.5 h / 2 wk (first 12 h) and 114.75 h / 3 wk (first 18 h). Hourly divisor 163 (23 §; 152 in toimistotyöaika). Sick pay (V luku 2 §, https://www.kt.fi/sopimukset/kvtes/2025-2028/virka-ja-tyovapaat-seka-perhevapaat/sairauspoissaolo): 60 calendar days full pay once employment has lasted 60 days, otherwise 14 days (modelled as 2 months). Lomaraha in KVTES is a percentage of monthly pay, not 50 % of holiday pay; 0.5 kept as the app default.",
+  "standardWeeklyHours": 38.25,
+  "monthlyToHourlyDivisor": 163,
+  "sundayMultiplier": 1.0,
+  "regions": [
+    "PKS",
+    "MUU_SUOMI"
+  ],
+  "vaativuustasot": [
+    {
+      "id": "5VKA54-A1",
+      "label": {
+        "fi": "Varhaiskasvatuksen lastenhoitaja, taso A (5VKA54A1)",
+        "en": "Early childhood education childcare worker, level A (5VKA54A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "lastenhoitaja",
+          "fi": "Varhaiskasvatuksen lastenhoitaja",
+          "en": "Childcare worker (ECEC)",
+          "sv": "Barnskötare"
+        },
+        {
+          "id": "lahihoitaja-varhaiskasvatus",
+          "fi": "Lähihoitaja (varhaiskasvatus)",
+          "en": "Practical nurse (ECEC)"
+        },
+        {
+          "id": "paivahoitaja",
+          "fi": "Päivähoitaja",
+          "en": "Day care worker"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2439.91,
+            "MUU_SUOMI": 2439.91
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2513.11,
+            "MUU_SUOMI": 2513.11
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2635.1,
+            "MUU_SUOMI": 2635.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA54-B1",
+      "label": {
+        "fi": "Varhaiskasvatuksen lastenhoitaja, taso B (5VKA54B1)",
+        "en": "Early childhood education childcare worker, level B (5VKA54B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2492.32,
+            "MUU_SUOMI": 2492.32
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2567.09,
+            "MUU_SUOMI": 2567.09
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2691.71,
+            "MUU_SUOMI": 2691.71
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA54-C1",
+      "label": {
+        "fi": "Varhaiskasvatuksen lastenhoitaja, taso C (5VKA54C1)",
+        "en": "Early childhood education childcare worker, level C (5VKA54C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2555.22,
+            "MUU_SUOMI": 2555.22
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2631.88,
+            "MUU_SUOMI": 2631.88
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2759.64,
+            "MUU_SUOMI": 2759.64
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA46-A1",
+      "label": {
+        "fi": "Varhaiskasvatuksen sosionomi, taso A (5VKA46A1)",
+        "en": "ECEC social pedagogue, level A (5VKA46A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "varhaiskasvatuksen-sosionomi",
+          "fi": "Varhaiskasvatuksen sosionomi",
+          "en": "ECEC social pedagogue"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2846.42,
+            "MUU_SUOMI": 2846.42
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2931.81,
+            "MUU_SUOMI": 2931.81
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3074.13,
+            "MUU_SUOMI": 3074.13
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA46-B1",
+      "label": {
+        "fi": "Varhaiskasvatuksen sosionomi, taso B (5VKA46B1)",
+        "en": "ECEC social pedagogue, level B (5VKA46B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2898.83,
+            "MUU_SUOMI": 2898.83
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2985.79,
+            "MUU_SUOMI": 2985.79
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3130.74,
+            "MUU_SUOMI": 3130.74
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA46-C1",
+      "label": {
+        "fi": "Varhaiskasvatuksen sosionomi, taso C (5VKA46C1)",
+        "en": "ECEC social pedagogue, level C (5VKA46C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2961.73,
+            "MUU_SUOMI": 2961.73
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3050.58,
+            "MUU_SUOMI": 3050.58
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3198.67,
+            "MUU_SUOMI": 3198.67
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA45-A1",
+      "label": {
+        "fi": "Varhaiskasvatuksen kasvatustehtävät (ei kelpoisuutta), taso A (5VKA45A1)",
+        "en": "ECEC teaching tasks (unqualified), level A (5VKA45A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "vo-ilman-kelpoisuutta",
+          "fi": "Varhaiskasvatuksen opettaja (ilman kelpoisuutta)",
+          "en": "ECEC teacher (without qualification)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2809.37,
+            "MUU_SUOMI": 2809.37
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2893.65,
+            "MUU_SUOMI": 2893.65
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3034.12,
+            "MUU_SUOMI": 3034.12
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA45-B1",
+      "label": {
+        "fi": "Varhaiskasvatuksen kasvatustehtävät (ei kelpoisuutta), taso B (5VKA45B1)",
+        "en": "ECEC teaching tasks (unqualified), level B (5VKA45B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2861.78,
+            "MUU_SUOMI": 2861.78
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2947.63,
+            "MUU_SUOMI": 2947.63
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3090.72,
+            "MUU_SUOMI": 3090.72
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA45-C1",
+      "label": {
+        "fi": "Varhaiskasvatuksen kasvatustehtävät (ei kelpoisuutta), taso C (5VKA45C1)",
+        "en": "ECEC teaching tasks (unqualified), level C (5VKA45C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2924.68,
+            "MUU_SUOMI": 2924.68
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 3012.42,
+            "MUU_SUOMI": 3012.42
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 3158.65,
+            "MUU_SUOMI": 3158.65
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA64-A1",
+      "label": {
+        "fi": "Varhaiskasvatusyksikössä työskentelevät perhepäivähoitajat, taso A (5VKA64A1)",
+        "en": "Family day carers in an ECEC unit, level A (5VKA64A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "ryhmaperhepaivahoitaja",
+          "fi": "Ryhmäperhepäivähoitaja",
+          "en": "Group family day carer"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2182.54,
+            "MUU_SUOMI": 2182.54
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2248.02,
+            "MUU_SUOMI": 2248.02
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2357.14,
+            "MUU_SUOMI": 2357.14
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA64-B1",
+      "label": {
+        "fi": "Varhaiskasvatusyksikössä työskentelevät perhepäivähoitajat, taso B (5VKA64B1)",
+        "en": "Family day carers in an ECEC unit, level B (5VKA64B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2233.97,
+            "MUU_SUOMI": 2233.97
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2300.99,
+            "MUU_SUOMI": 2300.99
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2412.69,
+            "MUU_SUOMI": 2412.69
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA64-C1",
+      "label": {
+        "fi": "Varhaiskasvatusyksikössä työskentelevät perhepäivähoitajat, taso C (5VKA64C1)",
+        "en": "Family day carers in an ECEC unit, level C (5VKA64C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2296.86,
+            "MUU_SUOMI": 2296.86
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2365.77,
+            "MUU_SUOMI": 2365.77
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2480.61,
+            "MUU_SUOMI": 2480.61
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA70-A1",
+      "label": {
+        "fi": "Varhaiskasvatuksen peruspalvelutehtävät, taso A (5VKA70A1)",
+        "en": "ECEC basic service tasks, level A (5VKA70A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "paivakotiavustaja",
+          "fi": "Päiväkotiavustaja",
+          "en": "Day care assistant"
+        },
+        {
+          "id": "ryhmaavustaja",
+          "fi": "Ryhmäavustaja",
+          "en": "Group assistant"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2135.71,
+            "MUU_SUOMI": 2135.71
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2199.78,
+            "MUU_SUOMI": 2199.78
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2306.57,
+            "MUU_SUOMI": 2306.57
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA70-B1",
+      "label": {
+        "fi": "Varhaiskasvatuksen peruspalvelutehtävät, taso B (5VKA70B1)",
+        "en": "ECEC basic service tasks, level B (5VKA70B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2186.85,
+            "MUU_SUOMI": 2186.85
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2252.46,
+            "MUU_SUOMI": 2252.46
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2361.8,
+            "MUU_SUOMI": 2361.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "5VKA70-C1",
+      "label": {
+        "fi": "Varhaiskasvatuksen peruspalvelutehtävät, taso C (5VKA70C1)",
+        "en": "ECEC basic service tasks, level C (5VKA70C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2248.86,
+            "MUU_SUOMI": 2248.86
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2316.33,
+            "MUU_SUOMI": 2316.33
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2428.77,
+            "MUU_SUOMI": 2428.77
+          }
+        }
+      ]
+    },
+    {
+      "id": "5KOU52-A1",
+      "label": {
+        "fi": "Koulun ohjaustyön vaativat ammattitehtävät, taso A (5KOU52A1)",
+        "en": "Demanding school assistant tasks, level A (5KOU52A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "vastaava-koulunkaynninohjaaja",
+          "fi": "Vastaava koulunkäynninohjaaja",
+          "en": "Lead school assistant"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2389.35,
+            "MUU_SUOMI": 2389.35
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2461.03,
+            "MUU_SUOMI": 2461.03
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2580.5,
+            "MUU_SUOMI": 2580.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "5KOU52-B1",
+      "label": {
+        "fi": "Koulun ohjaustyön vaativat ammattitehtävät, taso B (5KOU52B1)",
+        "en": "Demanding school assistant tasks, level B (5KOU52B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2441.77,
+            "MUU_SUOMI": 2441.77
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2515.02,
+            "MUU_SUOMI": 2515.02
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2637.11,
+            "MUU_SUOMI": 2637.11
+          }
+        }
+      ]
+    },
+    {
+      "id": "5KOU52-C1",
+      "label": {
+        "fi": "Koulun ohjaustyön vaativat ammattitehtävät, taso C (5KOU52C1)",
+        "en": "Demanding school assistant tasks, level C (5KOU52C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2504.66,
+            "MUU_SUOMI": 2504.66
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2579.8,
+            "MUU_SUOMI": 2579.8
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2705.03,
+            "MUU_SUOMI": 2705.03
+          }
+        }
+      ]
+    },
+    {
+      "id": "5KOU62-A1",
+      "label": {
+        "fi": "Koulun ohjaustyön ammattitehtävät, taso A (5KOU62A1)",
+        "en": "School assistant tasks, level A (5KOU62A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "koulunkaynninohjaaja",
+          "fi": "Koulunkäynninohjaaja",
+          "en": "School assistant (koulunkäynninohjaaja)"
+        },
+        {
+          "id": "ip-ohjaaja",
+          "fi": "Aamu- ja iltapäivätoiminnan ohjaaja",
+          "en": "Before/after school activity instructor"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2284.53,
+            "MUU_SUOMI": 2284.53
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2353.07,
+            "MUU_SUOMI": 2353.07
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2467.29,
+            "MUU_SUOMI": 2467.29
+          }
+        }
+      ]
+    },
+    {
+      "id": "5KOU62-B1",
+      "label": {
+        "fi": "Koulun ohjaustyön ammattitehtävät, taso B (5KOU62B1)",
+        "en": "School assistant tasks, level B (5KOU62B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2336.94,
+            "MUU_SUOMI": 2336.94
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2407.05,
+            "MUU_SUOMI": 2407.05
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2523.9,
+            "MUU_SUOMI": 2523.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "5KOU62-C1",
+      "label": {
+        "fi": "Koulun ohjaustyön ammattitehtävät, taso C (5KOU62C1)",
+        "en": "School assistant tasks, level C (5KOU62C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2399.84,
+            "MUU_SUOMI": 2399.84
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2471.84,
+            "MUU_SUOMI": 2471.84
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2591.83,
+            "MUU_SUOMI": 2591.83
+          }
+        }
+      ]
+    },
+    {
+      "id": "5KOU70-A1",
+      "label": {
+        "fi": "Koulun peruspalvelutehtävät, taso A (5KOU70A1)",
+        "en": "School basic service tasks, level A (5KOU70A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "kouluavustaja",
+          "fi": "Kouluavustaja",
+          "en": "School aide"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2135.71,
+            "MUU_SUOMI": 2135.71
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2199.78,
+            "MUU_SUOMI": 2199.78
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2306.57,
+            "MUU_SUOMI": 2306.57
+          }
+        }
+      ]
+    },
+    {
+      "id": "5KOU70-B1",
+      "label": {
+        "fi": "Koulun peruspalvelutehtävät, taso B (5KOU70B1)",
+        "en": "School basic service tasks, level B (5KOU70B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2186.85,
+            "MUU_SUOMI": 2186.85
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2252.46,
+            "MUU_SUOMI": 2252.46
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2361.8,
+            "MUU_SUOMI": 2361.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "5KOU70-C1",
+      "label": {
+        "fi": "Koulun peruspalvelutehtävät, taso C (5KOU70C1)",
+        "en": "School basic service tasks, level C (5KOU70C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2248.86,
+            "MUU_SUOMI": 2248.86
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2316.33,
+            "MUU_SUOMI": 2316.33
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2428.77,
+            "MUU_SUOMI": 2428.77
+          }
+        }
+      ]
+    },
+    {
+      "id": "4RUO30-A1",
+      "label": {
+        "fi": "Ruokapalveluiden välitön työnjohto, taso A (4RUO30A1)",
+        "en": "Food service first-line supervision, level A (4RUO30A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "ravitsemistyonjohtaja",
+          "fi": "Ravitsemistyönjohtaja",
+          "en": "Catering supervisor"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2264.43,
+            "MUU_SUOMI": 2264.43
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2332.36,
+            "MUU_SUOMI": 2332.36
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2445.58,
+            "MUU_SUOMI": 2445.58
+          }
+        }
+      ]
+    },
+    {
+      "id": "4RUO30-B1",
+      "label": {
+        "fi": "Ruokapalveluiden välitön työnjohto, taso B (4RUO30B1)",
+        "en": "Food service first-line supervision, level B (4RUO30B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2316.85,
+            "MUU_SUOMI": 2316.85
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2386.36,
+            "MUU_SUOMI": 2386.36
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2502.2,
+            "MUU_SUOMI": 2502.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "4RUO30-C1",
+      "label": {
+        "fi": "Ruokapalveluiden välitön työnjohto, taso C (4RUO30C1)",
+        "en": "Food service first-line supervision, level C (4RUO30C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2379.74,
+            "MUU_SUOMI": 2379.74
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2451.13,
+            "MUU_SUOMI": 2451.13
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2570.12,
+            "MUU_SUOMI": 2570.12
+          }
+        }
+      ]
+    },
+    {
+      "id": "4RUO50-A1",
+      "label": {
+        "fi": "Ruokapalveluiden vaativat ammattitehtävät, taso A (4RUO50A1)",
+        "en": "Demanding food service tasks, level A (4RUO50A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "ruokapalveluvastaava",
+          "fi": "Ruokapalveluvastaava",
+          "en": "Food service lead"
+        },
+        {
+          "id": "dieettikokki",
+          "fi": "Dieettikokki",
+          "en": "Diet cook"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2227.33,
+            "MUU_SUOMI": 2227.33
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2294.15,
+            "MUU_SUOMI": 2294.15
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2405.52,
+            "MUU_SUOMI": 2405.52
+          }
+        }
+      ]
+    },
+    {
+      "id": "4RUO50-B1",
+      "label": {
+        "fi": "Ruokapalveluiden vaativat ammattitehtävät, taso B (4RUO50B1)",
+        "en": "Demanding food service tasks, level B (4RUO50B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2279.74,
+            "MUU_SUOMI": 2279.74
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2348.13,
+            "MUU_SUOMI": 2348.13
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2462.12,
+            "MUU_SUOMI": 2462.12
+          }
+        }
+      ]
+    },
+    {
+      "id": "4RUO50-C1",
+      "label": {
+        "fi": "Ruokapalveluiden vaativat ammattitehtävät, taso C (4RUO50C1)",
+        "en": "Demanding food service tasks, level C (4RUO50C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2342.64,
+            "MUU_SUOMI": 2342.64
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2412.92,
+            "MUU_SUOMI": 2412.92
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2530.05,
+            "MUU_SUOMI": 2530.05
+          }
+        }
+      ]
+    },
+    {
+      "id": "4RUO60-A1",
+      "label": {
+        "fi": "Ruokapalveluiden ammattitehtävät, taso A (4RUO60A1)",
+        "en": "Food service professional tasks, level A (4RUO60A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "kokki-kunta",
+          "fi": "Kokki",
+          "en": "Cook",
+          "sv": "Kock"
+        },
+        {
+          "id": "ravitsemistyontekija",
+          "fi": "Ravitsemistyöntekijä",
+          "en": "Catering worker"
+        },
+        {
+          "id": "keittaja",
+          "fi": "Keittäjä",
+          "en": "Kitchen cook (keittäjä)"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2168.87,
+            "MUU_SUOMI": 2168.87
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2233.94,
+            "MUU_SUOMI": 2233.94
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2342.38,
+            "MUU_SUOMI": 2342.38
+          }
+        }
+      ]
+    },
+    {
+      "id": "4RUO60-B1",
+      "label": {
+        "fi": "Ruokapalveluiden ammattitehtävät, taso B (4RUO60B1)",
+        "en": "Food service professional tasks, level B (4RUO60B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2220.01,
+            "MUU_SUOMI": 2220.01
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2286.61,
+            "MUU_SUOMI": 2286.61
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2397.61,
+            "MUU_SUOMI": 2397.61
+          }
+        }
+      ]
+    },
+    {
+      "id": "4RUO60-C1",
+      "label": {
+        "fi": "Ruokapalveluiden ammattitehtävät, taso C (4RUO60C1)",
+        "en": "Food service professional tasks, level C (4RUO60C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2282.84,
+            "MUU_SUOMI": 2282.84
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2351.33,
+            "MUU_SUOMI": 2351.33
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2465.47,
+            "MUU_SUOMI": 2465.47
+          }
+        }
+      ]
+    },
+    {
+      "id": "4RUO70-A1",
+      "label": {
+        "fi": "Ruokapalveluiden peruspalvelutehtävät, taso A (4RUO70A1)",
+        "en": "Food service basic tasks, level A (4RUO70A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "ruokapalvelutyontekija",
+          "fi": "Ruokapalvelutyöntekijä",
+          "en": "Food service worker"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2110.81,
+            "MUU_SUOMI": 2110.81
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2174.13,
+            "MUU_SUOMI": 2174.13
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2279.67,
+            "MUU_SUOMI": 2279.67
+          }
+        }
+      ]
+    },
+    {
+      "id": "4RUO70-B1",
+      "label": {
+        "fi": "Ruokapalveluiden peruspalvelutehtävät, taso B (4RUO70B1)",
+        "en": "Food service basic tasks, level B (4RUO70B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2161.95,
+            "MUU_SUOMI": 2161.95
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2226.81,
+            "MUU_SUOMI": 2226.81
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2334.91,
+            "MUU_SUOMI": 2334.91
+          }
+        }
+      ]
+    },
+    {
+      "id": "4RUO70-C1",
+      "label": {
+        "fi": "Ruokapalveluiden peruspalvelutehtävät, taso C (4RUO70C1)",
+        "en": "Food service basic tasks, level C (4RUO70C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2223.33,
+            "MUU_SUOMI": 2223.33
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2290.03,
+            "MUU_SUOMI": 2290.03
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2401.2,
+            "MUU_SUOMI": 2401.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "7SII70-A1",
+      "label": {
+        "fi": "Siivousalan tehtävät, taso A (7SII70A1)",
+        "en": "Cleaning tasks, level A (7SII70A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "siivooja-kunta",
+          "fi": "Siivooja",
+          "en": "Cleaner",
+          "sv": "Städare"
+        },
+        {
+          "id": "laitoshuoltaja-kunta",
+          "fi": "Laitoshuoltaja",
+          "en": "Institutional cleaner"
+        },
+        {
+          "id": "toimitilahuoltaja-kunta",
+          "fi": "Toimitilahuoltaja",
+          "en": "Facility cleaner"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2167.21,
+            "MUU_SUOMI": 2167.21
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2232.23,
+            "MUU_SUOMI": 2232.23
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2340.59,
+            "MUU_SUOMI": 2340.59
+          }
+        }
+      ]
+    },
+    {
+      "id": "7SII70-B1",
+      "label": {
+        "fi": "Siivousalan tehtävät, taso B (7SII70B1)",
+        "en": "Cleaning tasks, level B (7SII70B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2218.35,
+            "MUU_SUOMI": 2218.35
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2284.9,
+            "MUU_SUOMI": 2284.9
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2395.82,
+            "MUU_SUOMI": 2395.82
+          }
+        }
+      ]
+    },
+    {
+      "id": "7SII70-C1",
+      "label": {
+        "fi": "Siivousalan tehtävät, taso C (7SII70C1)",
+        "en": "Cleaning tasks, level C (7SII70C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2281.14,
+            "MUU_SUOMI": 2281.14
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2349.57,
+            "MUU_SUOMI": 2349.57
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2463.63,
+            "MUU_SUOMI": 2463.63
+          }
+        }
+      ]
+    },
+    {
+      "id": "7LII70-A1",
+      "label": {
+        "fi": "Liikennealan kuljetustehtävät, taso A (7LII70A1)",
+        "en": "Transport driving tasks, level A (7LII70A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "linja-autonkuljettaja-kunta",
+          "fi": "Linja-autonkuljettaja",
+          "en": "Bus driver"
+        },
+        {
+          "id": "raitiovaununkuljettaja",
+          "fi": "Raitiovaununkuljettaja",
+          "en": "Tram driver"
+        },
+        {
+          "id": "metrojunankuljettaja",
+          "fi": "Metrojunankuljettaja",
+          "en": "Metro train driver"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2390.48,
+            "MUU_SUOMI": 2390.48
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2462.19,
+            "MUU_SUOMI": 2462.19
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2581.72,
+            "MUU_SUOMI": 2581.72
+          }
+        }
+      ]
+    },
+    {
+      "id": "7LII70-B1",
+      "label": {
+        "fi": "Liikennealan kuljetustehtävät, taso B (7LII70B1)",
+        "en": "Transport driving tasks, level B (7LII70B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2442.89,
+            "MUU_SUOMI": 2442.89
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2516.18,
+            "MUU_SUOMI": 2516.18
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2638.32,
+            "MUU_SUOMI": 2638.32
+          }
+        }
+      ]
+    },
+    {
+      "id": "7LII70-C1",
+      "label": {
+        "fi": "Liikennealan kuljetustehtävät, taso C (7LII70C1)",
+        "en": "Transport driving tasks, level C (7LII70C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2505.79,
+            "MUU_SUOMI": 2505.79
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2580.96,
+            "MUU_SUOMI": 2580.96
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2706.25,
+            "MUU_SUOMI": 2706.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "7TAR70-A1",
+      "label": {
+        "fi": "Liikennealan tarkastustehtävät, taso A (7TAR70A1)",
+        "en": "Transport inspection tasks, level A (7TAR70A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "pysakoinnintarkastaja",
+          "fi": "Pysäköinnintarkastaja",
+          "en": "Parking inspector"
+        },
+        {
+          "id": "lipuntarkastaja",
+          "fi": "Matkalippujen tarkastaja",
+          "en": "Ticket inspector"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2278.15,
+            "MUU_SUOMI": 2278.15
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2346.49,
+            "MUU_SUOMI": 2346.49
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2460.4,
+            "MUU_SUOMI": 2460.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "7TAR70-B1",
+      "label": {
+        "fi": "Liikennealan tarkastustehtävät, taso B (7TAR70B1)",
+        "en": "Transport inspection tasks, level B (7TAR70B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2330.56,
+            "MUU_SUOMI": 2330.56
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2400.48,
+            "MUU_SUOMI": 2400.48
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2517.0,
+            "MUU_SUOMI": 2517.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "7TAR70-C1",
+      "label": {
+        "fi": "Liikennealan tarkastustehtävät, taso C (7TAR70C1)",
+        "en": "Transport inspection tasks, level C (7TAR70C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2393.46,
+            "MUU_SUOMI": 2393.46
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2465.26,
+            "MUU_SUOMI": 2465.26
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2584.94,
+            "MUU_SUOMI": 2584.94
+          }
+        }
+      ]
+    },
+    {
+      "id": "7PER70-A1",
+      "label": {
+        "fi": "Muiden alojen peruspalvelutehtävät, taso A (7PER70A1)",
+        "en": "Other basic service tasks, level A (7PER70A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "kiinteistonhoitaja-kunta",
+          "fi": "Kiinteistöhuoltaja / kiinteistönhoitaja",
+          "en": "Property maintenance worker"
+        },
+        {
+          "id": "varastotyontekija-kunta",
+          "fi": "Varastotyöntekijä",
+          "en": "Warehouse worker"
+        },
+        {
+          "id": "lipunmyyja",
+          "fi": "Lipunmyyjä / kassanhoitaja",
+          "en": "Ticket seller / cashier"
+        },
+        {
+          "id": "tekstiilihuoltaja-kunta",
+          "fi": "Tekstiilihuoltaja",
+          "en": "Textile care worker"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2090.49,
+            "MUU_SUOMI": 2090.49
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2153.2,
+            "MUU_SUOMI": 2153.2
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2257.73,
+            "MUU_SUOMI": 2257.73
+          }
+        }
+      ]
+    },
+    {
+      "id": "7PER70-B1",
+      "label": {
+        "fi": "Muiden alojen peruspalvelutehtävät, taso B (7PER70B1)",
+        "en": "Other basic service tasks, level B (7PER70B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2141.63,
+            "MUU_SUOMI": 2141.63
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2205.88,
+            "MUU_SUOMI": 2205.88
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2312.96,
+            "MUU_SUOMI": 2312.96
+          }
+        }
+      ]
+    },
+    {
+      "id": "7PER70-C1",
+      "label": {
+        "fi": "Muiden alojen peruspalvelutehtävät, taso C (7PER70C1)",
+        "en": "Other basic service tasks, level C (7PER70C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2202.99,
+            "MUU_SUOMI": 2202.99
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2269.08,
+            "MUU_SUOMI": 2269.08
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2379.23,
+            "MUU_SUOMI": 2379.23
+          }
+        }
+      ]
+    },
+    {
+      "id": "2VAP60-A1",
+      "label": {
+        "fi": "Kulttuuri-, liikunta- ja nuorisopalveluiden ammattitehtävät, taso A (2VAP60A1)",
+        "en": "Culture, sports and youth professional tasks, level A (2VAP60A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "nuoriso-ohjaaja",
+          "fi": "Nuoriso-ohjaaja",
+          "en": "Youth instructor"
+        },
+        {
+          "id": "liikunnanohjaaja",
+          "fi": "Liikunnanohjaaja",
+          "en": "Sports instructor"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2446.64,
+            "MUU_SUOMI": 2446.64
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2520.04,
+            "MUU_SUOMI": 2520.04
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2642.37,
+            "MUU_SUOMI": 2642.37
+          }
+        }
+      ]
+    },
+    {
+      "id": "2VAP60-B1",
+      "label": {
+        "fi": "Kulttuuri-, liikunta- ja nuorisopalveluiden ammattitehtävät, taso B (2VAP60B1)",
+        "en": "Culture, sports and youth professional tasks, level B (2VAP60B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2499.05,
+            "MUU_SUOMI": 2499.05
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2574.02,
+            "MUU_SUOMI": 2574.02
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2698.97,
+            "MUU_SUOMI": 2698.97
+          }
+        }
+      ]
+    },
+    {
+      "id": "2VAP60-C1",
+      "label": {
+        "fi": "Kulttuuri-, liikunta- ja nuorisopalveluiden ammattitehtävät, taso C (2VAP60C1)",
+        "en": "Culture, sports and youth professional tasks, level C (2VAP60C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2561.95,
+            "MUU_SUOMI": 2561.95
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2638.81,
+            "MUU_SUOMI": 2638.81
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2766.91,
+            "MUU_SUOMI": 2766.91
+          }
+        }
+      ]
+    },
+    {
+      "id": "2VAP70-A1",
+      "label": {
+        "fi": "Kulttuuri-, liikunta- ja vapaa-ajan peruspalvelutehtävät, taso A (2VAP70A1)",
+        "en": "Culture and leisure basic service tasks, level A (2VAP70A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "uinninvalvoja",
+          "fi": "Uinninvalvoja",
+          "en": "Swimming pool supervisor"
+        },
+        {
+          "id": "liikuntapaikanhoitaja",
+          "fi": "Liikuntapaikanhoitaja",
+          "en": "Sports facility caretaker"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2112.42,
+            "MUU_SUOMI": 2112.42
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2175.79,
+            "MUU_SUOMI": 2175.79
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2281.41,
+            "MUU_SUOMI": 2281.41
+          }
+        }
+      ]
+    },
+    {
+      "id": "2VAP70-B1",
+      "label": {
+        "fi": "Kulttuuri-, liikunta- ja vapaa-ajan peruspalvelutehtävät, taso B (2VAP70B1)",
+        "en": "Culture and leisure basic service tasks, level B (2VAP70B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2163.55,
+            "MUU_SUOMI": 2163.55
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2228.46,
+            "MUU_SUOMI": 2228.46
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2336.63,
+            "MUU_SUOMI": 2336.63
+          }
+        }
+      ]
+    },
+    {
+      "id": "2VAP70-C1",
+      "label": {
+        "fi": "Kulttuuri-, liikunta- ja vapaa-ajan peruspalvelutehtävät, taso C (2VAP70C1)",
+        "en": "Culture and leisure basic service tasks, level C (2VAP70C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2224.98,
+            "MUU_SUOMI": 2224.98
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2291.73,
+            "MUU_SUOMI": 2291.73
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2402.98,
+            "MUU_SUOMI": 2402.98
+          }
+        }
+      ]
+    },
+    {
+      "id": "2KIR60-A1",
+      "label": {
+        "fi": "Kirjaston ammattitehtävät, taso A (2KIR60A1)",
+        "en": "Library professional tasks, level A (2KIR60A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "kirjastovirkailija",
+          "fi": "Kirjastovirkailija",
+          "en": "Library clerk"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2446.64,
+            "MUU_SUOMI": 2446.64
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2520.04,
+            "MUU_SUOMI": 2520.04
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2642.37,
+            "MUU_SUOMI": 2642.37
+          }
+        }
+      ]
+    },
+    {
+      "id": "2KIR60-B1",
+      "label": {
+        "fi": "Kirjaston ammattitehtävät, taso B (2KIR60B1)",
+        "en": "Library professional tasks, level B (2KIR60B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2499.05,
+            "MUU_SUOMI": 2499.05
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2574.02,
+            "MUU_SUOMI": 2574.02
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2698.97,
+            "MUU_SUOMI": 2698.97
+          }
+        }
+      ]
+    },
+    {
+      "id": "2KIR60-C1",
+      "label": {
+        "fi": "Kirjaston ammattitehtävät, taso C (2KIR60C1)",
+        "en": "Library professional tasks, level C (2KIR60C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2561.95,
+            "MUU_SUOMI": 2561.95
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2638.81,
+            "MUU_SUOMI": 2638.81
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2766.91,
+            "MUU_SUOMI": 2766.91
+          }
+        }
+      ]
+    },
+    {
+      "id": "2KIR70-A1",
+      "label": {
+        "fi": "Kirjaston peruspalvelutehtävät, taso A (2KIR70A1)",
+        "en": "Library basic service tasks, level A (2KIR70A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "kirjastoavustaja",
+          "fi": "Kirjastoavustaja",
+          "en": "Library assistant"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2112.42,
+            "MUU_SUOMI": 2112.42
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2175.79,
+            "MUU_SUOMI": 2175.79
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2281.41,
+            "MUU_SUOMI": 2281.41
+          }
+        }
+      ]
+    },
+    {
+      "id": "2KIR70-B1",
+      "label": {
+        "fi": "Kirjaston peruspalvelutehtävät, taso B (2KIR70B1)",
+        "en": "Library basic service tasks, level B (2KIR70B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2163.55,
+            "MUU_SUOMI": 2163.55
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2228.46,
+            "MUU_SUOMI": 2228.46
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2336.63,
+            "MUU_SUOMI": 2336.63
+          }
+        }
+      ]
+    },
+    {
+      "id": "2KIR70-C1",
+      "label": {
+        "fi": "Kirjaston peruspalvelutehtävät, taso C (2KIR70C1)",
+        "en": "Library basic service tasks, level C (2KIR70C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2224.98,
+            "MUU_SUOMI": 2224.98
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2291.73,
+            "MUU_SUOMI": 2291.73
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2402.98,
+            "MUU_SUOMI": 2402.98
+          }
+        }
+      ]
+    },
+    {
+      "id": "2MUS70-A1",
+      "label": {
+        "fi": "Museoiden peruspalvelutehtävät, taso A (2MUS70A1)",
+        "en": "Museum basic service tasks, level A (2MUS70A1)"
+      },
+      "jobTitles": [
+        {
+          "id": "museovalvoja",
+          "fi": "Museovalvoja",
+          "en": "Museum attendant"
+        }
+      ],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2112.42,
+            "MUU_SUOMI": 2112.42
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2175.79,
+            "MUU_SUOMI": 2175.79
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2281.41,
+            "MUU_SUOMI": 2281.41
+          }
+        }
+      ]
+    },
+    {
+      "id": "2MUS70-B1",
+      "label": {
+        "fi": "Museoiden peruspalvelutehtävät, taso B (2MUS70B1)",
+        "en": "Museum basic service tasks, level B (2MUS70B1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2163.55,
+            "MUU_SUOMI": 2163.55
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2228.46,
+            "MUU_SUOMI": 2228.46
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2336.63,
+            "MUU_SUOMI": 2336.63
+          }
+        }
+      ]
+    },
+    {
+      "id": "2MUS70-C1",
+      "label": {
+        "fi": "Museoiden peruspalvelutehtävät, taso C (2MUS70C1)",
+        "en": "Museum basic service tasks, level C (2MUS70C1)"
+      },
+      "jobTitles": [],
+      "unit": "MONTHLY",
+      "tiers": [
+        {
+          "minYears": 0,
+          "ratesByRegion": {
+            "PKS": 2224.98,
+            "MUU_SUOMI": 2224.98
+          }
+        },
+        {
+          "minYears": 5,
+          "ratesByRegion": {
+            "PKS": 2291.73,
+            "MUU_SUOMI": 2291.73
+          }
+        },
+        {
+          "minYears": 10,
+          "ratesByRegion": {
+            "PKS": 2402.98,
+            "MUU_SUOMI": 2402.98
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRules": [
+    {
+      "id": "evening",
+      "nameKey": "bonus.evening",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.15,
+        "MUU_SUOMI": 0.15
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-late",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "22:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "night-early",
+      "nameKey": "bonus.night",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "startTime": "00:00",
+      "endTime": "07:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.3,
+        "MUU_SUOMI": 0.3
+      },
+      "appliesOnPublicHoliday": true
+    },
+    {
+      "id": "saturday",
+      "nameKey": "bonus.saturday",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "06:00",
+      "endTime": "18:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 0.2,
+        "MUU_SUOMI": 0.2
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    },
+    {
+      "id": "saturday-evening",
+      "nameKey": "bonus.saturdayEveningSundayRate",
+      "daysOfWeek": [
+        6
+      ],
+      "startTime": "18:00",
+      "endTime": "24:00",
+      "type": "PERCENTAGE",
+      "valueByRegion": {
+        "PKS": 1.0,
+        "MUU_SUOMI": 1.0
+      },
+      "appliesOnPublicHoliday": false,
+      "excludeOnPublicHoliday": true
+    }
+  ],
+  "overtime": {
+    "dailyThresholdHours": 8,
+    "dailyFirstTierHours": 2,
+    "dailyFirstTierMultiplier": 0.5,
+    "dailySecondTierMultiplier": 1.0,
+    "weeklyThresholdHours": 38.25,
+    "weeklyMultiplier": 0.5,
+    "period2wThresholdHours": 76.5,
+    "period3wThresholdHours": 114.75,
+    "period2wFirstTierHours": 12,
+    "period3wFirstTierHours": 18,
+    "periodFirstTierMultiplier": 0.5,
+    "periodSecondTierMultiplier": 1.0
+  },
+  "sickLeave": {
+    "fullPayDaysByEmploymentMonths": [
+      {
+        "minMonths": 0,
+        "days": 14
+      },
+      {
+        "minMonths": 2,
+        "days": 60
+      }
+    ],
+    "waitingDayIfEmploymentUnderMonths": 0
+  },
+  "lomarahaRate": 0.5,
+  "dataQuality": "partial",
+  "defaultWorkingTimeModel": "GENERAL"
+}
