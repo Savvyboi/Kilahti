@@ -60,6 +60,38 @@ export interface UserProfile {
   unionFeeFixedEur?: number;
   /** Fringe benefits: raise taxable pay without being paid in cash. */
   fringeBenefits?: FringeBenefit[];
+  /** Commuting deduction helper settings. */
+  commute?: CommuteSettings;
+  /** Milestones: experience steps, variable-hours review. */
+  milestones?: MilestoneSettings;
+  /** Time bank / pekkaspäivät ledger, hours (+ earned, − used). */
+  timeBank?: TimeBankEntry[];
+  /** Pay from other jobs by payment month ('YYYY-MM' → €), for the työssäoloehto tracker. */
+  otherPayByMonth?: Record<string, number>;
+}
+
+export interface CommuteSettings {
+  kmOneWay: number;
+  /** Cheapest one-way public transport price, €. */
+  publicTransportTripEur?: number;
+  /** Another ground for the car on every trip (no public transport, 3 km walk, 2 h waiting). */
+  carAlways?: boolean;
+}
+
+export interface MilestoneSettings {
+  /** Date (YYYY-MM-DD) on which the next experience year (kokemusvuosi) is reached. */
+  experienceNextYearDate?: string;
+  /** Minimum weekly hours in a variable-hours contract (vaihteleva työaika). */
+  contractMinWeeklyHours?: number;
+  /** Last time the employer reviewed the agreed hours (YYYY-MM-DD). */
+  lastHoursReviewDate?: string;
+}
+
+export interface TimeBankEntry {
+  id: string;
+  date: string;
+  hours: number;
+  note?: string;
 }
 
 export type CalendarEntryType =

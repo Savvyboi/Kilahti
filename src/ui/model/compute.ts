@@ -3,6 +3,7 @@
  * No React, no Dexie: easy to unit test.
  */
 import { calculatePayslip } from '../../engine/calculator';
+import { countablePay, type ConditionPayment } from '../../engine/employmentCondition';
 import { verifyPayslip, isDiscrepancy } from '../../engine/verification';
 import type {
   CalendarEntry,
@@ -14,7 +15,7 @@ import type {
   VerificationResult,
   VerificationRow,
 } from '../../engine/types';
-import { paymentDateFor, previousPeriod, type DateRange, type PayPeriodConfig } from '../lib/periods';
+import { paymentDateFor, periodFor, previousPeriod, type DateRange, type PayPeriodConfig } from '../lib/periods';
 import { addDays } from '../lib/time';
 
 /** Lines a MONTHLY employee earns for the whole month, not for a single day. */
@@ -225,4 +226,49 @@ export function incomeEarlierInPaymentYear(
     p = previousPeriod(p, config);
   }
   return round2(total);
+}
+
+/** How many pay periods `paymentsForCondition` walks back at most (28 months of weekly periods). */
+const MAX_CONDITION_PERIODS = 130;
+
+/**
+ * Countable pay (työssäoloehto) of every pay period whose payday falls in
+ * [fromDate, toDate], computed from the logged shifts. `entries` must cover
+ * those periods and the weeks before them.
+ */
+export function paymentsForCondition(
+  profile: UserProfile,
+  tes: TesSchema | undefined,
+  entries: CalendarEntry[],
+  config: PayPeriodConfig,
+  fromDate: string,
+  toDate: string,
+  jaksoAnchor: string,
+): ConditionPayment[] {
+  const out: ConditionPayment[] = [];
+  // Start with the period containing toDate and walk back while paydays are in range.
+  let p = periodFor(toDate, config);
+  while (paymentDateFor(p, config) > toDate) p = previousPeriod(p, config);
+  for (let i = 0; i < MAX_CONDITION_PERIODS; i++) {
+    const paymentDate = paymentDateFor(p, config);
+    if (paymentDate < fromDate) break;
+    const has = entries.some((e) => e.date >= p.start && e.date <= p.end);
+    if (has) {
+      try {
+        const payslip = calculatePayslip({
+          profile,
+          tes,
+          entries,
+          periodStart: p.start,
+          periodEnd: p.end,
+          options: { includeDeductions: false, periodAnchorDate: jaksoAnchor, paymentDate },
+        });
+        out.push({ paymentDate, amount: countablePay(payslip) });
+      } catch (err) {
+        console.error('[kilahti] condition period calculation failed', p, err);
+      }
+    }
+    p = previousPeriod(p, config);
+  }
+  return out.reverse();
 }

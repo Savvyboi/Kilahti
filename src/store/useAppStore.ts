@@ -35,8 +35,16 @@ export interface AppStateData {
 }
 
 /** Tools in the tools sheet. */
-export type ToolId = 'templates' | 'calendarFile' | 'annualLeave' | 'customTes';
-export const TOOL_IDS: readonly ToolId[] = ['templates', 'calendarFile', 'annualLeave', 'customTes'];
+export type ToolId =
+  | 'templates'
+  | 'calendarFile'
+  | 'annualLeave'
+  | 'employmentCondition'
+  | 'commute'
+  | 'wellbeing'
+  | 'milestones'
+  | 'customTes';
+export const TOOL_IDS: readonly ToolId[] = ['templates', 'calendarFile', 'annualLeave', 'employmentCondition', 'commute', 'wellbeing', 'milestones', 'customTes'];
 
 export interface AppActions {
   setLocale: (locale: UiLocale) => void;

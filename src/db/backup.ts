@@ -79,6 +79,12 @@ export const userProfileSchema = z.object({
   unionFeeRate: fraction.optional(),
   unionFeeFixedEur: nonNegative.optional(),
   fringeBenefits: z.array(z.object({ kind: z.enum(['LUNCH', 'PHONE', 'BIKE', 'OTHER']), monthlyValue: nonNegative })).optional(),
+  commute: z.object({ kmOneWay: nonNegative, publicTransportTripEur: nonNegative.optional(), carAlways: z.boolean().optional() }).optional(),
+  milestones: z
+    .object({ experienceNextYearDate: isoDate.optional(), contractMinWeeklyHours: nonNegative.optional(), lastHoursReviewDate: isoDate.optional() })
+    .optional(),
+  otherPayByMonth: z.record(z.string().regex(/^\d{4}-\d{2}$/), nonNegative).optional(),
+  timeBank: z.array(z.object({ id: z.string().min(1), date: isoDate, hours: z.number().finite(), note: z.string().optional() })).optional(),
 }) satisfies z.ZodType<UserProfile>;
 
 export const calendarEntrySchema = z.object({
