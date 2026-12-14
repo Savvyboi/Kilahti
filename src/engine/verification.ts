@@ -97,6 +97,7 @@ export function verifyPayslip(
     else calcByKey.set(key, { key, labelKey, amount, synthetic });
   };
   for (const l of calculated.lines) addCalc(l.key, l.amount, l.labelKey, false);
+  for (const l of [...(calculated.benefits ?? []), ...(calculated.reimbursements ?? [])]) addCalc(l.key, l.amount, l.labelKey, false);
   addCalc('gross', calculated.grossPay, 'payslip.gross', true);
   for (const d of calculated.deductions ?? []) addCalc(d.key, d.amount, d.labelKey, false);
   if (calculated.netPay !== undefined && calculated.netPay !== null) {

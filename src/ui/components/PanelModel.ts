@@ -44,7 +44,7 @@ export function fmtPercent(fraction: number, locale: UiLocale): string {
 /** "7,5 h × 13,45", "1 kk", "50 %" or '' when the line has no basis. */
 export function lineBasis(line: PayslipLine, locale: UiLocale, units: BasisUnits): string {
   if (line.quantity !== undefined && line.unit) {
-    const unit = line.unit === 'h' ? 'h' : line.unit === 'd' ? units.d : units.month;
+    const unit = line.unit === 'h' ? 'h' : line.unit === 'km' ? 'km' : line.unit === 'd' ? units.d : units.month;
     const q = `${fmtHours(line.quantity, locale)} ${unit}`;
     if (line.rate !== undefined && line.unit !== 'month') return `${q} × ${fmtMoney(line.rate, locale)}`;
     return q;

@@ -75,6 +75,7 @@ export const userProfileSchema = z.object({
   taxCard: taxCardSchema.optional(),
   unionFeeRate: fraction.optional(),
   unionFeeFixedEur: nonNegative.optional(),
+  fringeBenefits: z.array(z.object({ kind: z.enum(['LUNCH', 'PHONE', 'BIKE', 'OTHER']), monthlyValue: nonNegative })).optional(),
 }) satisfies z.ZodType<UserProfile>;
 
 export const calendarEntrySchema = z.object({
@@ -83,10 +84,19 @@ export const calendarEntrySchema = z.object({
   type: z.enum(['WORK_SHIFT', 'SICK_LEAVE', 'ANNUAL_LEAVE', 'PAID_ABSENCE', 'UNPAID_LEAVE']),
   startIso: z.string().optional(),
   endIso: z.string().optional(),
+  plannedStartIso: z.string().optional(),
+  plannedEndIso: z.string().optional(),
   unpaidBreakMinutes: nonNegative.optional(),
   breakPlacement: z.enum(['AUTO', 'START', 'MIDDLE', 'END', 'AT']).optional(),
   breakStartTime: hhmm.optional(),
   absencePlanning: z.enum(['PLANNED', 'UNPLANNED']).optional(),
+  allowances: z
+    .object({
+      km: nonNegative.optional(),
+      perDiem: z.enum(['PARTIAL', 'FULL']).optional(),
+      meals: z.number().int().min(0).max(2).optional(),
+    })
+    .optional(),
   paidHoursOverride: nonNegative.optional(),
   notes: z.string().optional(),
 }) satisfies z.ZodType<CalendarEntry>;

@@ -26,6 +26,8 @@ export interface CalculateDeductionsInput {
   grossPay: number;
   profile: Pick<UserProfile, 'ageGroup' | 'taxCard' | 'unionFeeRate' | 'unionFeeFixedEur'>;
   year: number;
+  /** Base of a percentage union fee: cash gross when grossPay includes fringe benefits. Default grossPay. */
+  unionFeeBase?: number;
   /** Income already earned this year before the pay period (EUR). Default 0. */
   incomeEarnedBeforePeriod?: number;
   /**
@@ -129,7 +131,7 @@ export function calculateDeductions(input: CalculateDeductionsInput): CalculateD
       key: 'union',
       labelKey: DEDUCTION_LABEL_KEYS.union,
       rate: profile.unionFeeRate,
-      amount: toEur(gross.times(profile.unionFeeRate)),
+      amount: toEur(dec(input.unionFeeBase ?? input.grossPay).times(profile.unionFeeRate)),
     });
   } else if (profile.unionFeeFixedEur !== undefined && profile.unionFeeFixedEur > 0) {
     lines.push({

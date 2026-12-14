@@ -118,6 +118,7 @@ const TesObjectZ = z.strictObject({
   dataQuality: z.enum(['partial', 'estimated']).optional(),
   defaultWorkingTimeModel: z.enum(['GENERAL', 'PERIOD_2W', 'PERIOD_3W']).optional(),
   payTables: z.array(PayTableSliceZ).optional(),
+  midweekHolidayCompensation: z.boolean().optional(),
 });
 
 type TesObject = z.infer<typeof TesObjectZ>;

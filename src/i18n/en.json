@@ -88,7 +88,19 @@
     "amount": "Amount",
     "baseRate": "Hourly rate",
     "noEntries": "No entries for the selected period.",
-    "unpaidLeave": "Unpaid leave"
+    "unpaidLeave": "Unpaid leave",
+    "reimbursement": {
+      "km": "Kilometre allowance (tax-free)",
+      "partialPerDiem": "Partial-day allowance (tax-free)",
+      "fullPerDiem": "Full-day allowance (tax-free)",
+      "meal": "Meal allowance (tax-free)"
+    },
+    "benefit": {
+      "lunch": "Lunch benefit (taxable value)",
+      "phone": "Phone benefit (taxable value)",
+      "bike": "Bicycle benefit (taxable value)",
+      "other": "Other benefit (taxable value)"
+    }
   },
   "deduction": {
     "title": "Deductions",
