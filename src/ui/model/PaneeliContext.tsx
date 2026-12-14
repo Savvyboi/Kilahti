@@ -4,7 +4,7 @@
  * Components read it with `usePaneeli()`.
  */
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { getDb, getSetting, listShiftTemplates, type PayPeriod, type ShiftTemplate } from '../../db/database';
+import { entriesBetween, getDb, getSetting, listShiftTemplates, type PayPeriod, type ShiftTemplate } from '../../db/database';
 import { checkCompliance, type ComplianceFinding } from '../../engine/compliance';
 import { getTes, setCustomTes } from '../../engine/tes/registry';
 import type { CalendarEntry, TesSchema, UserProfile } from '../../engine/types';
@@ -115,8 +115,8 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
     profile?.jaksoStartDate ?? (periodConfig.kind === 'TWO_WEEKS' ? periodConfig.anchor : DEFAULT_JAKSO_ANCHOR);
 
   const loaded = useLiveQuery(
-    () => getDb().entries.where('date').between(loadStart, rangeEnd, true, true).toArray(),
-    [loadStart, rangeEnd],
+    () => (activeProfileId ? entriesBetween(activeProfileId, loadStart, rangeEnd) : Promise.resolve(EMPTY)),
+    [activeProfileId, loadStart, rangeEnd],
     EMPTY,
   );
   // One extra day before the grid, so a night shift spilling into the first grid
@@ -157,10 +157,10 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
   const ytdStart = `${Number(paymentDate.slice(0, 4)) - 1}-10-01`;
   const ytdEntries = useLiveQuery(
     () =>
-      needsYtd && period.start > ytdStart
-        ? getDb().entries.where('date').between(ytdStart, period.start, true, false).toArray()
+      needsYtd && activeProfileId && period.start > ytdStart
+        ? entriesBetween(activeProfileId, ytdStart, addDays(period.start, -1))
         : Promise.resolve(EMPTY),
-    [needsYtd, ytdStart, period.start],
+    [activeProfileId, needsYtd, ytdStart, period.start],
     EMPTY,
   );
   const autoIncomeBefore = useMemo(

@@ -28,6 +28,8 @@ export interface TaxCard {
 
 export interface UserProfile {
   id: string;
+  /** Name shown in the profile switcher (employer mode). */
+  displayName?: string;
   tesId: string; // e.g. 'kaupan-tes-2026' | 'custom'
   jobTitleId?: string;
   vaativuustasoId?: string;
@@ -128,6 +130,8 @@ export type AbsencePlanning = 'PLANNED' | 'UNPLANNED';
  */
 export interface CalendarEntry {
   id: string;
+  /** The profile (person) the entry belongs to. Older data without it belongs to the active profile. */
+  profileId?: string;
   date: string; // YYYY-MM-DD (Europe/Helsinki)
   type: CalendarEntryType;
   /** ISO 8601 with offset, e.g. 2026-03-28T22:00:00+02:00. Required for WORK_SHIFT. */

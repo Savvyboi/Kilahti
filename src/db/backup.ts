@@ -60,6 +60,7 @@ const taxCardSchema = z.object({
 
 export const userProfileSchema = z.object({
   id: z.string().min(1),
+  displayName: z.string().max(80).optional(),
   tesId: z.string().min(1),
   jobTitleId: z.string().optional(),
   vaativuustasoId: z.string().optional(),
@@ -89,6 +90,7 @@ export const userProfileSchema = z.object({
 
 export const calendarEntrySchema = z.object({
   id: z.string().min(1),
+  profileId: z.string().min(1).optional(),
   date: isoDate,
   type: z.enum(['WORK_SHIFT', 'SICK_LEAVE', 'ANNUAL_LEAVE', 'PAID_ABSENCE', 'UNPAID_LEAVE']),
   startIso: z.string().optional(),

@@ -21,5 +21,6 @@
   "oss": "avoin lähdekoodi · TES-tiedot JSON",
   "disclaimerShort": "arvioita, ei oikeudellisesti sitova",
   "importNoProfiles": "Varmuuskopiossa ei ollut profiilia, joten uusi oletusprofiili luotiin.",
-  "tools": "Työkalut"
+  "tools": "Työkalut",
+  "person": "Henkilö"
 }

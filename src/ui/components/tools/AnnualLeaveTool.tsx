@@ -6,7 +6,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { calculateAnnualLeave, creditYearOf } from '../../../engine/annualLeave';
-import { getDb } from '../../../db/database';
+import { entriesBetween } from '../../../db/database';
 import type { CalendarEntry } from '../../../engine/types';
 import { useAppStore } from '../../../store/useAppStore';
 import { fmtHours, fmtMoney, intlLocale } from '../../lib/format';
@@ -22,8 +22,8 @@ export function AnnualLeaveTool() {
   const [year, setYear] = useState(() => creditYearOf(focusDate));
   // Load 3 months before the credit year so sick runs and overtime weeks are known.
   const entries = useLiveQuery(
-    () => getDb().entries.where('date').between(`${year}-01-01`, `${year + 1}-03-31`, true, true).toArray(),
-    [year],
+    () => entriesBetween(profile?.id ?? '', `${year}-01-01`, `${year + 1}-03-31`),
+    [profile?.id, year],
     EMPTY,
   );
   const result = useMemo(() => (profile ? calculateAnnualLeave({ profile, tes, entries, creditYear: year }) : null), [profile, tes, entries, year]);

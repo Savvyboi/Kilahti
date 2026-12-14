@@ -10,6 +10,7 @@ import { AnnualLeaveTool } from './tools/AnnualLeaveTool';
 import { CalendarFileTool } from './tools/CalendarFileTool';
 import { CommuteTool } from './tools/CommuteTool';
 import { CustomTesTool } from './tools/CustomTesTool';
+import { EmployerTool } from './tools/EmployerTool';
 import { EmploymentConditionTool } from './tools/EmploymentConditionTool';
 import { MilestonesTool } from './tools/MilestonesTool';
 import { TemplatesTool } from './tools/TemplatesTool';
@@ -23,6 +24,7 @@ const TOOLS: Record<ToolId, () => React.JSX.Element | null> = {
   commute: CommuteTool,
   wellbeing: WellbeingTool,
   milestones: MilestonesTool,
+  employer: EmployerTool,
   customTes: CustomTesTool,
 };
 

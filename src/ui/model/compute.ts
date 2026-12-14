@@ -4,6 +4,7 @@
  */
 import { calculatePayslip } from '../../engine/calculator';
 import { countablePay, type ConditionPayment } from '../../engine/employmentCondition';
+import { calculateEmployerCost, type EmployerCost, type EmployerSettings } from '../../engine/employerCost';
 import { verifyPayslip, isDiscrepancy } from '../../engine/verification';
 import type {
   CalendarEntry,
@@ -271,4 +272,62 @@ export function paymentsForCondition(
     p = previousPeriod(p, config);
   }
   return out.reverse();
+}
+
+// ---------------------------------------------------------------------------
+// Employer mode
+// ---------------------------------------------------------------------------
+
+export interface PayrollRow {
+  profile: UserProfile;
+  payslip: Payslip | null;
+  cost: EmployerCost | null;
+}
+
+/** One person's pay and employer cost for `period` (no deductions). */
+export function personPayroll(
+  profile: UserProfile,
+  tes: TesSchema | undefined,
+  entries: CalendarEntry[],
+  period: DateRange,
+  paymentDate: string,
+  jaksoAnchor: string,
+  settings: EmployerSettings,
+): PayrollRow {
+  try {
+    const payslip = calculatePayslip({
+      profile,
+      tes,
+      entries,
+      periodStart: period.start,
+      periodEnd: period.end,
+      options: { includeDeductions: false, periodAnchorDate: jaksoAnchor, paymentDate },
+    });
+    const cost = calculateEmployerCost({ payslip, paymentDate, ageGroup: profile.ageGroup, birthDate: profile.birthDate, settings });
+    return { profile, payslip, cost };
+  } catch (err) {
+    console.error('[kilahti] payroll calculation failed', profile.id, err);
+    return { profile, payslip: null, cost: null };
+  }
+}
+
+/**
+ * What one extra shift would cost the employer for this person in `period`:
+ * the employer cost with the shift minus without it, so overtime and Sunday
+ * pay the shift triggers are included. Null when either calculation fails.
+ */
+export function marginalShiftCost(
+  profile: UserProfile,
+  tes: TesSchema | undefined,
+  entries: CalendarEntry[],
+  shift: CalendarEntry,
+  period: DateRange,
+  paymentDate: string,
+  jaksoAnchor: string,
+  settings: EmployerSettings,
+): { extraGross: number; extraCost: number } | null {
+  const before = personPayroll(profile, tes, entries, period, paymentDate, jaksoAnchor, settings);
+  const after = personPayroll(profile, tes, [...entries, shift], period, paymentDate, jaksoAnchor, settings);
+  if (!before.cost || !after.cost) return null;
+  return { extraGross: round2(after.cost.gross - before.cost.gross), extraCost: round2(after.cost.total - before.cost.total) };
 }

@@ -70,7 +70,7 @@ export type SettingValue<K extends string> = K extends keyof KnownSettings
 // ---------------------------------------------------------------------------
 
 export const DEFAULT_DB_NAME = 'kilahti';
-export const DB_SCHEMA_VERSION = 2;
+export const DB_SCHEMA_VERSION = 3;
 
 /** Seeded into `shiftTemplates` the first time the database is created. */
 export const DEFAULT_SHIFT_TEMPLATES: readonly ShiftTemplate[] = Object.freeze([
@@ -98,6 +98,18 @@ export class KilahtiDB extends Dexie {
       settings: 'key',
     });
     this.version(2).stores({ customTes: 'id' });
+    // v3: entries belong to a profile (employer mode keeps several people).
+    this.version(3)
+      .stores({ entries: 'id, date, type, profileId, [profileId+date]' })
+      .upgrade(async (tx) => {
+        const active = (await tx.table('settings').get('activeProfileId'))?.value as string | undefined;
+        const owner = active ?? (await tx.table('profiles').toCollection().first())?.id;
+        if (!owner) return;
+        await tx
+          .table('entries')
+          .filter((e: CalendarEntry) => !e.profileId)
+          .modify({ profileId: owner });
+      });
     this.on('populate', (tx: Transaction) => {
       // Fire-and-forget is correct here: Dexie waits for the populate tx.
       void tx.table('shiftTemplates').bulkAdd(DEFAULT_SHIFT_TEMPLATES.map((t) => ({ ...t })));
@@ -153,9 +165,24 @@ export async function saveProfile(
  * Delete a profile together with its pay periods. Clears the
  * `activeProfileId` setting if it pointed to this profile.
  */
+/**
+ * Profiles in a stable order for the person switcher: unnamed ones (usually
+ * the user's own) first, then by name, then by id.
+ */
+export async function listPeople(db: KilahtiDB = getDb()): Promise<UserProfile[]> {
+  const rows = await db.profiles.toArray();
+  return rows.sort((a, b) => {
+    const an = a.displayName ?? '';
+    const bn = b.displayName ?? '';
+    if ((an === '') !== (bn === '')) return an === '' ? -1 : 1;
+    return an.localeCompare(bn, 'fi') || a.id.localeCompare(b.id);
+  });
+}
+
 export async function deleteProfile(id: string, db: KilahtiDB = getDb()): Promise<void> {
-  await db.transaction('rw', [db.profiles, db.payPeriods, db.settings], async () => {
+  await db.transaction('rw', [db.profiles, db.payPeriods, db.settings, db.entries], async () => {
     await db.payPeriods.where('profileId').equals(id).delete();
+    await db.entries.where('profileId').equals(id).delete();
     await db.profiles.delete(id);
     const active = await db.settings.get('activeProfileId');
     if (active?.value === id) await db.settings.delete('activeProfileId');
@@ -186,6 +213,20 @@ export async function listEntriesInRange(
   if (start > end) return [];
   const rows = await db.entries.where('date').between(start, end, true, true).toArray();
   return rows.sort(compareEntries);
+}
+
+/**
+ * One profile's entries within [start, end] (inclusive), unsorted. Uses the
+ * [profileId+date] index.
+ */
+export function entriesBetween(profileId: string, start: string, end: string, db: KilahtiDB = getDb()): Promise<CalendarEntry[]> {
+  if (start > end) return Promise.resolve([]);
+  return db.entries.where('[profileId+date]').between([profileId, start], [profileId, end], true, true).toArray();
+}
+
+/** Give entries without a profile to `profileId` (after importing an older backup). */
+export async function adoptOrphanEntries(profileId: string, db: KilahtiDB = getDb()): Promise<number> {
+  return db.entries.filter((e) => !e.profileId).modify({ profileId });
 }
 
 export async function listEntriesByType(

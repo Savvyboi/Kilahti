@@ -5,7 +5,7 @@
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getDb } from '../../../db/database';
+import { entriesBetween } from '../../../db/database';
 import { useAppStore } from '../../../store/useAppStore';
 import { fmtDate } from '../../lib/format';
 import { escapeHtml, printHtml } from '../../lib/print';
@@ -29,7 +29,7 @@ function download(name: string, text: string, type: string) {
 export function CalendarFileTool() {
   const { t } = useTranslation();
   const locale = useAppStore((s) => s.locale);
-  const { focusDate } = usePaneeli();
+  const { focusDate, profile } = usePaneeli();
   const [parsed, setParsed] = useState<{ name: string; r: IcsParseResult } | null>(null);
   const [replace, setReplace] = useState(false);
   const [importStatus, setImportStatus] = useState<{ ok: true; r: BulkResult } | { ok: false; key: string } | null>(null);
@@ -74,7 +74,7 @@ export function CalendarFileTool() {
       return null;
     }
     setExportErr(false);
-    const rows = await getDb().entries.where('date').between(from, to, true, true).toArray();
+    const rows = profile ? await entriesBetween(profile.id, from, to) : [];
     return { rows: rows.filter((e) => e.type === 'WORK_SHIFT' && e.startIso && e.endIso), bufferMinutes };
   };
 
