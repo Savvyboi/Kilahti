@@ -3,13 +3,14 @@
  * weeks, from 8 weeks back to 4 weeks ahead. Guidance, not law.
  */
 import { useTranslation } from 'react-i18next';
-import { getDb } from '../../../db/database';
+import { entriesBetween } from '../../../db/database';
 import { checkFatigue, MAX_CONSECUTIVE_NIGHTS } from '../../../engine/fatigue';
 import type { CalendarEntry } from '../../../engine/types';
 import { todayInHelsinki, useAppStore } from '../../../store/useAppStore';
 import { fmtDate, fmtHours } from '../../lib/format';
 import { addDays } from '../../lib/time';
 import { useLiveQuery } from '../../lib/useLiveQuery';
+import { usePaneeli } from '../../model/PaneeliContext';
 
 const EMPTY: CalendarEntry[] = [];
 
@@ -19,7 +20,8 @@ export function WellbeingTool() {
   const today = todayInHelsinki();
   const start = addDays(today, -56);
   const end = addDays(today, 28);
-  const entries = useLiveQuery(() => getDb().entries.where('date').between(addDays(start, -7), addDays(end, 7), true, true).toArray(), [start, end], EMPTY);
+  const pid = usePaneeli().profile?.id ?? '';
+  const entries = useLiveQuery(() => entriesBetween(pid, addDays(start, -7), addDays(end, 7)), [pid, start, end], EMPTY);
   const findings = checkFatigue(entries, start, end);
   const count = (code: string) => findings.filter((f) => f.code === code).length;
 

@@ -43,8 +43,9 @@ export type ToolId =
   | 'commute'
   | 'wellbeing'
   | 'milestones'
+  | 'employer'
   | 'customTes';
-export const TOOL_IDS: readonly ToolId[] = ['templates', 'calendarFile', 'annualLeave', 'employmentCondition', 'commute', 'wellbeing', 'milestones', 'customTes'];
+export const TOOL_IDS: readonly ToolId[] = ['templates', 'calendarFile', 'annualLeave', 'employmentCondition', 'commute', 'wellbeing', 'milestones', 'employer', 'customTes'];
 
 export interface AppActions {
   setLocale: (locale: UiLocale) => void;

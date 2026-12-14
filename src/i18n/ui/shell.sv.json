@@ -21,5 +21,6 @@
   "oss": "öppen källkod · kollektivavtal som JSON",
   "disclaimerShort": "uppskattningar, inte juridiskt bindande",
   "importNoProfiles": "Säkerhetskopian saknade profil, så en ny standardprofil skapades.",
-  "tools": "Verktyg"
+  "tools": "Verktyg",
+  "person": "Person"
 }

@@ -3,6 +3,7 @@
  * never touch Dexie directly.
  */
 import {
+  adoptOrphanEntries,
   deleteEntry,
   getDb,
   getSetting,
@@ -39,15 +40,42 @@ export function defaultProfile(): UserProfile {
  */
 export async function ensureActiveProfile(db: KilahtiDB = getDb()): Promise<{ id: string; created: boolean }> {
   const activeId = await getSetting('activeProfileId', db);
-  if (activeId && (await db.profiles.get(activeId))) return { id: activeId, created: false };
+  if (activeId && (await db.profiles.get(activeId))) {
+    await adoptOrphanEntries(activeId, db);
+    return { id: activeId, created: false };
+  }
   const existing = await db.profiles.toCollection().first();
   if (existing) {
     await setSetting('activeProfileId', existing.id, db);
+    await adoptOrphanEntries(existing.id, db);
     return { id: existing.id, created: false };
   }
   const p = await saveProfile(defaultProfile(), db);
   await setSetting('activeProfileId', p.id, db);
+  await adoptOrphanEntries(p.id, db);
   return { id: p.id, created: true };
+}
+
+/** Make `id` the active profile (employer mode: switch between people). */
+export async function setActiveProfile(id: string, db: KilahtiDB = getDb()): Promise<void> {
+  await setSetting('activeProfileId', id, db);
+}
+
+/** Add another person (employer mode) and return the new profile. */
+export async function addPersonProfile(displayName: string, from: UserProfile | null, db: KilahtiDB = getDb()): Promise<UserProfile> {
+  const base = defaultProfile();
+  const p: UserProfile = {
+    ...base,
+    displayName: displayName.trim() || undefined,
+    ...(from ? { tesId: from.tesId, jobTitleId: from.jobTitleId, vaativuustasoId: from.vaativuustasoId, region: from.region, employmentType: from.employmentType, workingTimeModel: from.workingTimeModel } : {}),
+  };
+  for (const k of Object.keys(p) as Array<keyof UserProfile>) if (p[k] === undefined) delete p[k];
+  return saveProfile(p, db);
+}
+
+/** The profile id new entries go to: the existing entry's, else the active profile. */
+async function ownerOf(existing: CalendarEntry | undefined, db: KilahtiDB): Promise<string | undefined> {
+  return existing?.profileId ?? (await getSetting('activeProfileId', db)) ?? undefined;
 }
 
 export async function updateProfile(profile: UserProfile, patch: Partial<UserProfile>, db: KilahtiDB = getDb()): Promise<UserProfile> {
@@ -86,7 +114,8 @@ export async function saveDay(
   if (existing?.type === draft.type) {
     for (const k of ENTRY_OPTION_KEYS) if (existing[k] !== undefined) (kept as Record<string, unknown>)[k] = existing[k];
   }
-  const base = { id: existing?.id, date, type: draft.type, ...kept, ...(draft.notes ? { notes: draft.notes } : {}) };
+  const profileId = await ownerOf(existing, db);
+  const base = { id: existing?.id, ...(profileId ? { profileId } : {}), date, type: draft.type, ...kept, ...(draft.notes ? { notes: draft.notes } : {}) };
   if (draft.type === 'WORK_SHIFT') {
     const { startIso, endIso } = shiftIsoRange(date, draft.start, draft.end);
     return upsertEntry({ ...base, startIso, endIso, unpaidBreakMinutes: Math.max(0, Math.round(draft.breakMinutes)) }, db);
@@ -174,8 +203,11 @@ export async function addShifts(shifts: BulkShift[], replace: boolean, db: Kilah
   const result: BulkResult = { added: 0, replaced: 0, skipped: 0 };
   if (shifts.length === 0) return result;
   const dates = [...new Set(shifts.map((s) => s.date))].sort();
+  const profileId = await ownerOf(undefined, db);
   await db.transaction('rw', db.entries, async () => {
-    const existing = await db.entries.where('date').between(dates[0], dates[dates.length - 1], true, true).toArray();
+    const inRange = await db.entries.where('date').between(dates[0], dates[dates.length - 1], true, true).toArray();
+    // Only this person's days count as taken (entries without an owner are the active profile's).
+    const existing = inRange.filter((e) => !e.profileId || !profileId || e.profileId === profileId);
     const byDate = new Map<string, CalendarEntry[]>();
     for (const e of existing) byDate.set(e.date, [...(byDate.get(e.date) ?? []), e]);
     const cleared = new Set<string>();
@@ -192,6 +224,7 @@ export async function addShifts(shifts: BulkShift[], replace: boolean, db: Kilah
       }
       await db.entries.put({
         id: newId(),
+        ...(profileId ? { profileId } : {}),
         date: s.date,
         type: 'WORK_SHIFT',
         startIso: s.startIso,

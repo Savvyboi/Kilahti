@@ -6,6 +6,7 @@ import { changeLocale } from '../../i18n';
 import { todayInHelsinki, useAppStore, type UiLocale } from '../../store/useAppStore';
 import { fmtDate, fmtRangeShort } from '../lib/format';
 import { ensureActiveProfile } from '../model/actions';
+import { PersonSwitcher } from './PersonSwitcher';
 import { usePaneeli } from '../model/PaneeliContext';
 import './Header.css';
 
@@ -243,6 +244,7 @@ export function Header() {
           <LockIcon size={16} />
           {t('ui.shell.local')}
         </span>
+        <PersonSwitcher />
         <button type="button" className="btn btn-quiet" onClick={() => openTools()}>
           {t('ui.shell.tools')}
         </button>

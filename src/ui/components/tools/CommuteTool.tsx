@@ -4,7 +4,7 @@
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getDb } from '../../../db/database';
+import { entriesBetween } from '../../../db/database';
 import { commuteDeduction } from '../../../engine/commuteDeduction';
 import type { CalendarEntry, CommuteSettings } from '../../../engine/types';
 import { todayInHelsinki, useAppStore } from '../../../store/useAppStore';
@@ -21,7 +21,8 @@ export function CommuteTool() {
   const locale = useAppStore((s) => s.locale);
   const { profile } = usePaneeli();
   const [year, setYear] = useState(() => Number(todayInHelsinki().slice(0, 4)));
-  const entries = useLiveQuery(() => getDb().entries.where('date').between(`${year}-01-01`, `${year}-12-31`, true, true).toArray(), [year], EMPTY);
+  const pid = profile?.id ?? '';
+  const entries = useLiveQuery(() => entriesBetween(pid, `${year}-01-01`, `${year}-12-31`), [pid, year], EMPTY);
   if (!profile) return null;
   const settings: CommuteSettings = profile.commute ?? { kmOneWay: 0 };
   const save = (patch: Partial<CommuteSettings>) => void updateProfile(profile, { commute: { ...settings, ...patch } });

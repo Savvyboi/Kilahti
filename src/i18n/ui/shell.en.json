@@ -21,5 +21,6 @@
   "oss": "open source · TES data as JSON",
   "disclaimerShort": "estimates, not legally binding",
   "importNoProfiles": "The backup had no profile, so a new default profile was created.",
-  "tools": "Tools"
+  "tools": "Tools",
+  "person": "Person"
 }

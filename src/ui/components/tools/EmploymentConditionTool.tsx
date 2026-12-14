@@ -5,7 +5,7 @@
  */
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getDb } from '../../../db/database';
+import { entriesBetween } from '../../../db/database';
 import { EMPLOYMENT_CONDITION, employmentCondition } from '../../../engine/employmentCondition';
 import type { CalendarEntry } from '../../../engine/types';
 import { todayInHelsinki, useAppStore } from '../../../store/useAppStore';
@@ -26,7 +26,8 @@ export function EmploymentConditionTool() {
   const asOf = todayInHelsinki();
   const windowStart = `${String(Number(asOf.slice(0, 4)) - 3)}${asOf.slice(4, 7)}-01`;
   // Load a little extra before the window: paydays can come weeks after the work.
-  const entries = useLiveQuery(() => getDb().entries.where('date').between(addDays(windowStart, -70), asOf, true, true).toArray(), [windowStart, asOf], EMPTY);
+  const pid = profile?.id ?? '';
+  const entries = useLiveQuery(() => entriesBetween(pid, addDays(windowStart, -70), asOf), [pid, windowStart, asOf], EMPTY);
   const payments = useMemo(
     () => (profile ? paymentsForCondition(profile, tes, entries, periodConfig, windowStart, asOf, jaksoAnchor) : []),
     [profile, tes, entries, periodConfig, windowStart, asOf, jaksoAnchor],

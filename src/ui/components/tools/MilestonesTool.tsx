@@ -4,7 +4,7 @@
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getDb, newId } from '../../../db/database';
+import { entriesBetween, newId } from '../../../db/database';
 import { isValidIsoDate } from '../../../engine/isoDate';
 import { experienceStep, hoursReview, timeBankBalance } from '../../../engine/milestones';
 import type { CalendarEntry, MilestoneSettings } from '../../../engine/types';
@@ -40,7 +40,8 @@ export function MilestonesTool() {
   const locale = useAppStore((s) => s.locale);
   const { profile, tes } = usePaneeli();
   const today = todayInHelsinki();
-  const entries = useLiveQuery(() => getDb().entries.where('date').between(addDays(today, -366), today, true, true).toArray(), [today], EMPTY);
+  const pid = profile?.id ?? '';
+  const entries = useLiveQuery(() => entriesBetween(pid, addDays(today, -366), today), [pid, today], EMPTY);
   const [draft, setDraft] = useState({ date: today, hours: '', note: '', bad: false });
   if (!profile) return null;
   const ms: MilestoneSettings = profile.milestones ?? {};
