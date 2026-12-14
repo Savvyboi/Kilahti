@@ -18,6 +18,9 @@
  *   in the other unit, the TES minimum is converted with the divisor
  *   (MONTHLY -> HOURLY: rate / divisor; HOURLY -> MONTHLY: rate * divisor), and
  *   `manualBaseRateOverride` is read in the profile's unit.
+ * - Pay table versions: when `onDate` is given and one of `tes.payTables` covers
+ *   it, that slice's vaativuustaso (same id) is used instead of the main table's.
+ *   The job title is still looked up in the main table.
  */
 import { dec, toEur } from './money';
 import { resolveRegionValue } from './regions';
@@ -39,7 +42,31 @@ interface TesResolution {
 
 type Attempt = { ok: true; value: TesResolution } | { ok: false; error: string };
 
-function resolveFromTes(profile: UserProfile, tes: TesSchema | undefined): Attempt {
+/** The pay table slice of `tes` that covers `date`, if any. */
+export function payTableSliceOn(tes: TesSchema, date: string | undefined) {
+  if (!date) return undefined;
+  return tes.payTables?.find((s) => s.validFrom <= date && date <= s.validTo);
+}
+
+/**
+ * Dates in [start, end] on which the pay table changes (the first day of each
+ * slice that starts inside the range, and the day after each slice that ends
+ * inside it). Sorted, without `start` itself.
+ */
+export function payTableChangeDates(tes: TesSchema | undefined, start: string, end: string): string[] {
+  if (!tes?.payTables?.length) return [];
+  const out = new Set<string>();
+  for (const s of tes.payTables) {
+    if (s.validFrom > start && s.validFrom <= end) out.add(s.validFrom);
+    const after = new Date(`${s.validTo}T00:00:00Z`);
+    after.setUTCDate(after.getUTCDate() + 1);
+    const next = after.toISOString().slice(0, 10);
+    if (next > start && next <= end) out.add(next);
+  }
+  return [...out].sort();
+}
+
+function resolveFromTes(profile: UserProfile, tes: TesSchema | undefined, onDate?: string): Attempt {
   if (!tes) return { ok: false, error: `No TES definition available for '${profile.tesId}'` };
 
   let vt: VaativuustasoConfig | undefined;
@@ -54,6 +81,10 @@ function resolveFromTes(profile: UserProfile, tes: TesSchema | undefined): Attem
   } else {
     return { ok: false, error: `Profile has neither vaativuustasoId nor jobTitleId for TES '${tes.id}'` };
   }
+
+  const slice = payTableSliceOn(tes, onDate);
+  const sliceVt = slice?.vaativuustasot.find((v) => v.id === vt!.id);
+  if (sliceVt) vt = sliceVt;
 
   const years = profile.experienceYears;
   const tier = [...vt.tiers].reverse().find((t) => t.minYears <= years);
@@ -77,7 +108,7 @@ function assertFiniteNonNeg(value: number | undefined, name: string): void {
   }
 }
 
-export function resolveBaseRate(profile: UserProfile, tes: TesSchema | undefined): ResolvedBaseRate {
+export function resolveBaseRate(profile: UserProfile, tes: TesSchema | undefined, onDate?: string): ResolvedBaseRate {
   if (!Number.isFinite(profile.experienceYears) || profile.experienceYears < 0) {
     throw new Error(`experienceYears must be a finite number >= 0 (got ${profile.experienceYears})`);
   }
@@ -88,7 +119,7 @@ export function resolveBaseRate(profile: UserProfile, tes: TesSchema | undefined
   assertFiniteNonNeg(profile.personalBonusEur, 'personalBonusEur');
   assertFiniteNonNeg(profile.responsibilityBonusEur, 'responsibilityBonusEur');
 
-  const attempt = resolveFromTes(profile, tes);
+  const attempt = resolveFromTes(profile, tes, onDate);
   if (!attempt.ok && override === undefined) {
     throw new Error(`Cannot resolve base rate: ${attempt.error}. Set manualBaseRateOverride to continue.`);
   }

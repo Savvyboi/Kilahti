@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../store/useAppStore';
-import { fmtHours, fmtMoney, minutesToHours, parseDecimal } from '../lib/format';
+import { fmtDate, fmtHours, fmtMoney, minutesToHours, parseDecimal } from '../lib/format';
 import { saveIncomeBeforePeriod } from '../model/actions';
 import { usePaneeli } from '../model/PaneeliContext';
 import { makeLabelFn } from './PanelLabels';
@@ -15,7 +15,7 @@ export function PeriodTab() {
   const { t, i18n } = useTranslation();
   const locale = useAppStore((s) => s.locale);
   const setPanelTab = useAppStore((s) => s.setPanelTab);
-  const { period, result, tes, profile, payPeriodRecord } = usePaneeli();
+  const { period, result, tes, profile, payPeriodRecord, autoIncomeBefore, paymentDate } = usePaneeli();
   const label = makeLabelFn(t, i18n);
   const payslip = result.payslip;
   const units = { d: t('ui.panel.units.d'), month: t('ui.panel.units.month') };
@@ -56,6 +56,9 @@ export function PeriodTab() {
   return (
     <div className="pn-stack">
       {heading}
+      <p className="pn-muted">
+        {t('ui.panel.paymentDate')}: <b className="mono">{fmtDate(paymentDate, locale)}</b>
+      </p>
       <p className="pn-muted">
         {t('ui.panel.rateSource')}:{' '}
         <b className="mono">
@@ -105,6 +108,7 @@ export function PeriodTab() {
         <IncomeBeforeField
           key={`${period.start}:${period.end}:${payPeriodRecord?.incomeEarnedBeforePeriod ?? ''}`}
           initial={payPeriodRecord?.incomeEarnedBeforePeriod}
+          auto={autoIncomeBefore}
           onSave={(v) => saveIncomeBeforePeriod(profile.id, period, v)}
         />
       )}
@@ -156,7 +160,16 @@ export function PeriodTab() {
 }
 
 /** "Earned earlier this year": feeds the tax card's annual income limit. */
-function IncomeBeforeField({ initial, onSave }: { initial: number | undefined; onSave: (v: number | null) => Promise<void> }) {
+function IncomeBeforeField({
+  initial,
+  auto,
+  onSave,
+}: {
+  initial: number | undefined;
+  /** Summed from the logged shifts; used while the field is empty. */
+  auto: number;
+  onSave: (v: number | null) => Promise<void>;
+}) {
   const { t } = useTranslation();
   const locale = useAppStore((s) => s.locale);
   const [text, setText] = useState(initial !== undefined ? fmtMoney(initial, locale).replace(/\s/g, '') : '');
@@ -179,6 +192,7 @@ function IncomeBeforeField({ initial, onSave }: { initial: number | undefined; o
         inputMode="decimal"
         autoComplete="off"
         value={text}
+        placeholder={fmtMoney(auto, locale)}
         aria-invalid={error ? true : undefined}
         aria-describedby="pn-ytd-hint"
         onChange={(e) => setText(e.target.value)}
@@ -191,7 +205,9 @@ function IncomeBeforeField({ initial, onSave }: { initial: number | undefined; o
         }}
       />
       <span id="pn-ytd-hint" className="pn-hint">
-        {error ? t('ui.panel.invalidAmount') : t('ui.panel.incomeBeforeHint')}
+        {error
+          ? t('ui.panel.invalidAmount')
+          : `${t('ui.panel.incomeBeforeHint')} ${text.trim() === '' ? t('ui.panel.incomeBeforeAuto', { amount: fmtMoney(auto, locale) }) : ''}`}
       </span>
     </label>
   );

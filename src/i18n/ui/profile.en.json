@@ -81,5 +81,11 @@
   "dataQualityNote": {
     "partial": "Some pay elements of this agreement are not modelled or come from a secondary source, so the result may be too low. See the source notes.",
     "estimated": "The figures of this agreement are estimates and may be out of date. Check them against your payslip."
-  }
+  },
+  "birthDate": "Date of birth",
+  "birthDateHint": "Optional. When given, the TyEL and unemployment insurance age limits are worked out from it on each payday.",
+  "kta": "Average hourly earnings (KTA) €/h",
+  "ktaHint": "Optional. Used for an hourly worker's sick pay and holiday pay instead of the base rate.",
+  "paydayOffset": "Payday, days after the period",
+  "paydayOffsetHint": "E.g. 15 when a month's pay is paid on the 15th of the next month. Contributions and the tax year follow the payday."
 }

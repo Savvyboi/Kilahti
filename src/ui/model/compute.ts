@@ -14,7 +14,7 @@ import type {
   VerificationResult,
   VerificationRow,
 } from '../../engine/types';
-import type { DateRange } from '../lib/periods';
+import { paymentDateFor, previousPeriod, type DateRange, type PayPeriodConfig } from '../lib/periods';
 import { addDays } from '../lib/time';
 
 /** Lines a MONTHLY employee earns for the whole month, not for a single day. */
@@ -156,6 +156,8 @@ export function computePeriod(
   incomeEarnedBeforePeriod = 0,
   /** First day of any one jakso (jaksotyö period); defaults to the pay period start. */
   jaksoAnchor: string = period.start,
+  /** Payday (maksupäivä); defaults to the period end. */
+  paymentDate: string = period.end,
 ): PeriodResult {
   if (!profile) {
     return { payslip: null, paidHours: 0, verification: null, flaggedKeys: new Set(), flaggedDates: new Set() };
@@ -168,7 +170,7 @@ export function computePeriod(
       entries,
       periodStart: period.start,
       periodEnd: period.end,
-      options: { includeDeductions: true, incomeEarnedBeforePeriod, periodAnchorDate: jaksoAnchor },
+      options: { includeDeductions: true, incomeEarnedBeforePeriod, periodAnchorDate: jaksoAnchor, paymentDate },
     });
   } catch (err) {
     console.error('[kilahti] period calculation failed', err);
@@ -184,4 +186,43 @@ export function computePeriod(
     }
   }
   return { payslip, paidHours, verification, flaggedKeys, flaggedDates };
+}
+
+/** At most this many earlier pay periods are summed (a year of weekly periods). */
+const MAX_EARLIER_PERIODS = 60;
+
+/**
+ * Gross pay of the earlier pay periods paid in the same calendar year as
+ * `period` (by payday), for the tax card's annual income limit. `entries` must
+ * cover those periods (and the weeks / jaksot before them for overtime).
+ * Pay periods are summed back from the one before `period` until a payday falls
+ * in an earlier year.
+ */
+export function incomeEarlierInPaymentYear(
+  profile: UserProfile,
+  tes: TesSchema | undefined,
+  entries: CalendarEntry[],
+  period: DateRange,
+  config: PayPeriodConfig,
+  jaksoAnchor: string = period.start,
+): number {
+  const year = paymentDateFor(period, config).slice(0, 4);
+  let total = 0;
+  let p = previousPeriod(period, config);
+  for (let i = 0; i < MAX_EARLIER_PERIODS && paymentDateFor(p, config).slice(0, 4) === year; i++) {
+    try {
+      total += calculatePayslip({
+        profile,
+        tes,
+        entries,
+        periodStart: p.start,
+        periodEnd: p.end,
+        options: { includeDeductions: false, periodAnchorDate: jaksoAnchor },
+      }).grossPay;
+    } catch (err) {
+      console.error('[kilahti] earlier period calculation failed', p, err);
+    }
+    p = previousPeriod(p, config);
+  }
+  return round2(total);
 }

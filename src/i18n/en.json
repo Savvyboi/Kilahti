@@ -150,7 +150,10 @@
     "unionFeeConflict": "Both a percentage and a fixed union fee were given. The percentage is used.",
     "invalidShiftTimes": "The shift times are invalid: the end must be after the start.",
     "monthlySalaryProrated": "The pay period is not a whole calendar month, so the monthly salary is prorated by calendar days.",
-    "taxRatesFallback": "Contribution rates for this year are not in Kilahti yet; the nearest known year is used."
+    "taxRatesFallback": "Contribution rates for this year are not in Kilahti yet; the nearest known year is used.",
+    "breakOutsideShift": "The unpaid break does not fit inside the shift. Check the break time.",
+    "invalidBirthDate": "The date of birth is not a valid date, so the age group is used instead.",
+    "payTableChanged": "The collective agreement's pay table changes during this period; each shift is priced with the table in force on its date."
   },
   "profile": {
     "title": "Profile",

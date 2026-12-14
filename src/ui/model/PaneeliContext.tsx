@@ -8,11 +8,11 @@ import { getDb, getSetting, listShiftTemplates, type PayPeriod, type ShiftTempla
 import { getTes } from '../../engine/tes/registry';
 import type { CalendarEntry, TesSchema, UserProfile } from '../../engine/types';
 import { useAppStore, todayInHelsinki } from '../../store/useAppStore';
-import { DEFAULT_PAY_PERIOD, isPayPeriodConfig, periodFor, type DateRange, type PayPeriodConfig } from '../lib/periods';
+import { DEFAULT_PAY_PERIOD, isPayPeriodConfig, paymentDateFor, periodFor, type DateRange, type PayPeriodConfig } from '../lib/periods';
 import { addDays, isoWeekNumber, monthGrid } from '../lib/time';
 import { useLiveQuery } from '../lib/useLiveQuery';
 import { ensureActiveProfile } from './actions';
-import { computeDays, computePeriod, computeWeekTotals, type DayResult, type PeriodResult, type WeekTotal } from './compute';
+import { computeDays, computePeriod, computeWeekTotals, incomeEarlierInPaymentYear, type DayResult, type PeriodResult, type WeekTotal } from './compute';
 
 export interface PaneeliData {
   ready: boolean;
@@ -31,6 +31,10 @@ export interface PaneeliData {
   entries: CalendarEntry[];
   days: Map<string, DayResult>;
   payPeriodRecord: PayPeriod | undefined;
+  /** This year's earlier gross pay summed from logged shifts (tax card income limit). */
+  autoIncomeBefore: number;
+  /** Payday of the current period. */
+  paymentDate: string;
   result: PeriodResult;
 }
 
@@ -135,10 +139,28 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
     [loaded, contextStart, period.end],
   );
   const employerLines = payPeriodRecord?.employerPayslip;
-  const incomeBefore = payPeriodRecord?.incomeEarnedBeforePeriod ?? 0;
+  const paymentDate = paymentDateFor(period, periodConfig);
+  // The tax card's income limit needs this year's earlier pay: summed from the
+  // logged shifts unless the user typed the amount in.
+  const needsYtd = profile?.taxCard?.annualIncomeLimit !== undefined && profile.taxCard.additionalRate !== undefined;
+  const ytdStart = `${Number(paymentDate.slice(0, 4)) - 1}-10-01`;
+  const ytdEntries = useLiveQuery(
+    () =>
+      needsYtd && period.start > ytdStart
+        ? getDb().entries.where('date').between(ytdStart, period.start, true, false).toArray()
+        : Promise.resolve(EMPTY),
+    [needsYtd, ytdStart, period.start],
+    EMPTY,
+  );
+  const autoIncomeBefore = useMemo(
+    () =>
+      profile && needsYtd ? incomeEarlierInPaymentYear(profile, tes, ytdEntries, period, periodConfig, jaksoAnchor) : 0,
+    [profile, needsYtd, tes, ytdEntries, period, periodConfig, jaksoAnchor],
+  );
+  const incomeBefore = payPeriodRecord?.incomeEarnedBeforePeriod ?? autoIncomeBefore;
   const result = useMemo(
-    () => computePeriod(profile, tes, periodEntries, period, employerLines ?? [], days, incomeBefore, jaksoAnchor),
-    [profile, tes, periodEntries, period, employerLines, days, incomeBefore, jaksoAnchor],
+    () => computePeriod(profile, tes, periodEntries, period, employerLines ?? [], days, incomeBefore, jaksoAnchor, paymentDate),
+    [profile, tes, periodEntries, period, employerLines, days, incomeBefore, jaksoAnchor, paymentDate],
   );
 
   const value: PaneeliData = {
@@ -154,6 +176,8 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
     entries,
     days,
     payPeriodRecord,
+    autoIncomeBefore,
+    paymentDate,
     result,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

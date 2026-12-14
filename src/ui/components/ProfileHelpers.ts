@@ -17,7 +17,7 @@ import type {
 } from '../../engine/types';
 import type { UiLocale } from '../../store/useAppStore';
 import { fmtMoney, parseDecimal } from '../lib/format';
-import type { PayPeriodConfig } from '../lib/periods';
+import { MAX_PAYDAY_OFFSET_DAYS, type PayPeriodConfig } from '../lib/periods';
 import { DEFAULT_TES_ID } from '../model/actions';
 
 export const MAX_EXPERIENCE_YEARS = 50;
@@ -151,6 +151,9 @@ export interface ProfileDraft {
   employmentType: EmploymentType;
   workingTimeModel: WorkingTimeModel;
   ageGroup: AgeGroup;
+  birthDate: string;
+  kta: string;
+  paydayOffset: string;
   personalBonus: string;
   responsibilityBonus: string;
   override: string;
@@ -173,6 +176,9 @@ export type DraftField =
   | 'override'
   | 'employmentStartDate'
   | 'jaksoStartDate'
+  | 'birthDate'
+  | 'kta'
+  | 'paydayOffset'
   | 'taxBase'
   | 'taxAdditional'
   | 'taxLimit'
@@ -194,6 +200,9 @@ export function profileToDraft(profile: UserProfile, period: PayPeriodConfig, lo
     employmentType: profile.employmentType,
     workingTimeModel: profile.workingTimeModel,
     ageGroup: profile.ageGroup,
+    birthDate: profile.birthDate ?? '',
+    kta: numberToInput(profile.ktaHourlyRate, locale),
+    paydayOffset: period.paydayOffsetDays ? String(period.paydayOffsetDays) : '',
     personalBonus: numberToInput(profile.personalBonusEur, locale),
     responsibilityBonus: numberToInput(profile.responsibilityBonusEur, locale),
     override: numberToInput(profile.manualBaseRateOverride, locale),
@@ -270,6 +279,22 @@ export function evaluateDraft(draft: ProfileDraft): DraftResult {
   const personalBonusEur = take('personalBonus', parseMoneyInput(draft.personalBonus));
   const responsibilityBonusEur = take('responsibilityBonus', parseMoneyInput(draft.responsibilityBonus));
   const manualBaseRateOverride = take('override', parseMoneyInput(draft.override, { positive: true }));
+  const ktaHourlyRate = take('kta', parseMoneyInput(draft.kta, { positive: true }));
+
+  let birthDate: string | undefined;
+  const bd = draft.birthDate.trim();
+  if (bd !== '') {
+    if (isValidIsoDate(bd) && bd >= '1900-01-01') birthDate = bd;
+    else errors.birthDate = 'invalid';
+  }
+
+  let paydayOffsetDays: number | undefined;
+  const po = draft.paydayOffset.trim();
+  if (po !== '') {
+    if (!/^\d{1,3}$/.test(po)) errors.paydayOffset = 'invalid';
+    else if (Number(po) > MAX_PAYDAY_OFFSET_DAYS) errors.paydayOffset = 'range';
+    else if (Number(po) > 0) paydayOffsetDays = Number(po);
+  }
 
   let employmentStartDate: string | undefined;
   const sd = draft.employmentStartDate.trim();
@@ -310,13 +335,14 @@ export function evaluateDraft(draft: ProfileDraft): DraftResult {
   }
 
   let period: PayPeriodConfig | null;
+  const payday = paydayOffsetDays !== undefined ? { paydayOffsetDays } : {};
   if (draft.periodKind === 'TWO_WEEKS') {
-    if (isValidIsoDate(draft.periodAnchor)) period = { kind: 'TWO_WEEKS', anchor: draft.periodAnchor };
+    if (isValidIsoDate(draft.periodAnchor)) period = { kind: 'TWO_WEEKS', anchor: draft.periodAnchor, ...payday };
     else {
       errors.periodAnchor = draft.periodAnchor.trim() === '' ? 'required' : 'invalid';
       period = null;
     }
-  } else period = { kind: draft.periodKind };
+  } else period = { kind: draft.periodKind, ...payday };
 
   const patch: Partial<UserProfile> = {
     tesId: draft.tesId,
@@ -327,6 +353,8 @@ export function evaluateDraft(draft: ProfileDraft): DraftResult {
     employmentType: draft.employmentType,
     workingTimeModel: draft.workingTimeModel,
     ageGroup: draft.ageGroup,
+    birthDate,
+    ktaHourlyRate,
     personalBonusEur,
     responsibilityBonusEur,
     manualBaseRateOverride,

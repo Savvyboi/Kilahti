@@ -10,6 +10,10 @@
  * threshold, first tier at +50 % (12 h per 2-week / 18 h per 3-week jakso unless
  * the TES says otherwise, Työaikalaki 872/2019 § 20), rest at +100 %.
  *
+ * Keskeytynyt jakso: `thresholdReductionMinutesByDate` (absences in a jakso, see
+ * `jaksoThresholdReductions` in the calculator) lowers that jakso's threshold,
+ * never below zero. The first-tier hours stay as they are.
+ *
  * Minutes are integers throughout. Pure TypeScript.
  */
 import type { OvertimeResult, OvertimeRules, WorkingTimeModel } from './types';
@@ -21,6 +25,8 @@ export interface OvertimeInput {
   model: WorkingTimeModel;
   /** First day of the first jaksotyö period. Defaults to the earliest date in the input. */
   periodAnchorDate?: string;
+  /** Jaksotyö only: minutes to take off the threshold of the jakso containing each date. */
+  thresholdReductionMinutesByDate?: Record<string, number>;
 }
 
 type Detail = OvertimeResult['details'][number];
@@ -118,6 +124,7 @@ function calculatePeriod(
   rules: OvertimeRules,
   model: 'PERIOD_2W' | 'PERIOD_3W',
   anchorDate: string | undefined,
+  reductions: Record<string, number> = {},
 ): OvertimeResult {
   const lengthDays = model === 'PERIOD_2W' ? 14 : 21;
   const thresholdHours =
@@ -135,8 +142,14 @@ function calculatePeriod(
     periods.set(idx, (periods.get(idx) ?? 0) + worked);
   }
 
+  const reductionByIdx = new Map<number, number>();
+  for (const [date, minutes] of Object.entries(reductions)) {
+    const idx = Math.floor((parseDate(date) - anchor) / DAY_MS / lengthDays);
+    reductionByIdx.set(idx, (reductionByIdx.get(idx) ?? 0) + Math.max(0, Math.round(minutes)));
+  }
+
   for (const [idx, worked] of [...periods.entries()].sort(([a], [b]) => a - b)) {
-    const over = worked - threshold;
+    const over = worked - Math.max(0, threshold - (reductionByIdx.get(idx) ?? 0));
     if (over <= 0) continue;
     const t = splitTiers(over, firstTier);
     result.details.push({
@@ -159,5 +172,5 @@ function calculatePeriod(
 export function calculateOvertime(input: OvertimeInput): OvertimeResult {
   const entries = sortedEntries(input.workedMinutesByDate);
   if (input.model === 'GENERAL') return calculateGeneral(entries, input.rules);
-  return calculatePeriod(entries, input.rules, input.model, input.periodAnchorDate);
+  return calculatePeriod(entries, input.rules, input.model, input.periodAnchorDate, input.thresholdReductionMinutesByDate);
 }

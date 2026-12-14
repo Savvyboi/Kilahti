@@ -97,5 +97,23 @@
   "copyFailed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se itse.",
   "netDiff": "Nettopalkan ero",
   "incomeBefore": "Ansaittu aiemmin tänä vuonna (€)",
-  "incomeBeforeHint": "Tämän kalenterivuoden aiempien palkkojen brutto. Verokortin lisäprosentti tulee käyttöön, kun tuloraja ylittyy."
+  "incomeBeforeHint": "Bruttopalkka tämän vuoden aiemmista palkanmaksuista. Verokortin lisäprosentti alkaa, kun tuloraja ylittyy.",
+  "breakPlacement": {
+    "label": "Tauon ajoitus",
+    "AUTO": "Automaattinen",
+    "START": "Alussa",
+    "MIDDLE": "Keskellä",
+    "END": "Lopussa",
+    "AT": "Kellonaika"
+  },
+  "breakStart": "Tauko alkaa",
+  "breakHint": "Ajoitus ratkaisee, mistä lisäikkunasta tauko vähennetään. Automaattinen olettaa tauon lisäikkunoiden ulkopuolelle.",
+  "absencePlanning": {
+    "label": "Jaksotyössä",
+    "PLANNED": "Tiedossa työvuoroluetteloa tehtäessä",
+    "UNPLANNED": "Tuli työvuoroluettelon jälkeen"
+  },
+  "absencePlanningHint": "Suunniteltu poissaolo vähentää jakson ylityörajaa TES:n tuntimäärällä arkipäivältä, suunnittelematon vuoroon merkityillä tunneilla.",
+  "incomeBeforeAuto": "Tyhjänä käytetään kirjatuista vuoroista laskettua summaa {{amount}} €.",
+  "paymentDate": "Maksupäivä"
 }

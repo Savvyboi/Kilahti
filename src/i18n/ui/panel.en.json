@@ -97,5 +97,23 @@
   "copyFailed": "Copying failed. Select the text and copy it yourself.",
   "netDiff": "Net pay difference",
   "incomeBefore": "Earned earlier this year (€)",
-  "incomeBeforeHint": "Gross pay from earlier pay periods this calendar year. Your tax card's additional rate applies once the income limit is passed."
+  "incomeBeforeHint": "Gross pay from earlier paydays this year. Your tax card's additional rate applies once the income limit is passed.",
+  "breakPlacement": {
+    "label": "Break timing",
+    "AUTO": "Automatic",
+    "START": "At start",
+    "MIDDLE": "Middle",
+    "END": "At end",
+    "AT": "Set time"
+  },
+  "breakStart": "Break starts",
+  "breakHint": "The timing decides which bonus window the break is taken from. Automatic assumes it falls outside bonus windows.",
+  "absencePlanning": {
+    "label": "In jaksotyö",
+    "PLANNED": "Known when the roster was made",
+    "UNPLANNED": "Came after the roster was made"
+  },
+  "absencePlanningHint": "A planned absence lowers the jakso's overtime limit by the TES hours per weekday, an unplanned one by the hours rostered for that day.",
+  "incomeBeforeAuto": "Left empty, the {{amount}} € summed from your logged shifts is used.",
+  "paymentDate": "Payday"
 }
