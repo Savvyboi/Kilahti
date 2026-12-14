@@ -32,6 +32,7 @@ describe('date helpers', () => {
       selectedDate: null,
       panelTab: 'day',
       isProfileSheetOpen: false,
+      toolsSheet: null,
     });
   });
 });

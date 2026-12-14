@@ -103,7 +103,7 @@ describe('exportBackup', () => {
     const json = serializeBackup(await exportBackup(source));
     const target = await openDb();
     const result = await importBackup(target, json, { mode: 'replace' });
-    expect(result.counts).toEqual({ profiles: 1, entries: 2, payPeriods: 1, shiftTemplates: 3, settings: 2 });
+    expect(result.counts).toEqual({ profiles: 1, entries: 2, payPeriods: 1, shiftTemplates: 3, settings: 2, customTes: 0 });
 
     const a = await exportBackup(source);
     const b = await exportBackup(target);

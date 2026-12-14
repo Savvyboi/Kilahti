@@ -5,7 +5,8 @@
  */
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { getDb, getSetting, listShiftTemplates, type PayPeriod, type ShiftTemplate } from '../../db/database';
-import { getTes } from '../../engine/tes/registry';
+import { checkCompliance, type ComplianceFinding } from '../../engine/compliance';
+import { getTes, setCustomTes } from '../../engine/tes/registry';
 import type { CalendarEntry, TesSchema, UserProfile } from '../../engine/types';
 import { useAppStore, todayInHelsinki } from '../../store/useAppStore';
 import { DEFAULT_PAY_PERIOD, isPayPeriodConfig, paymentDateFor, periodFor, type DateRange, type PayPeriodConfig } from '../lib/periods';
@@ -35,6 +36,8 @@ export interface PaneeliData {
   autoIncomeBefore: number;
   /** Payday of the current period. */
   paymentDate: string;
+  /** Working Time Act findings for the current period. */
+  compliance: ComplianceFinding[];
   result: PeriodResult;
 }
 
@@ -48,6 +51,7 @@ export function usePaneeli(): PaneeliData {
 }
 
 const EMPTY: CalendarEntry[] = [];
+const EMPTY_TES: TesSchema[] = [];
 /** A Monday; anchors 2- and 3-week jaksot when pay periods are not two-weekly. */
 const DEFAULT_JAKSO_ANCHOR = '2026-01-05';
 
@@ -70,6 +74,10 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
       cancelled = true;
     };
   }, [setActiveProfileId, openProfileSheet]);
+
+  // The user's own TES files: registered before anything below looks a TES up.
+  const customTes = useLiveQuery(() => getDb().customTes.toArray(), [], EMPTY_TES);
+  setCustomTes(customTes);
 
   const activeProfileId = useAppStore((s) => s.activeProfileId);
   const profile = useLiveQuery(
@@ -128,7 +136,8 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
   const payPeriodRecord =
     liveRecord && liveRecord.start === period.start && liveRecord.end === period.end ? liveRecord : undefined;
 
-  const tes = profile ? getTes(profile.tesId) : undefined;
+  // customTes is a dependency: getTes reads the registry it was just put into.
+  const tes = useMemo(() => (profile && customTes ? getTes(profile.tesId) : undefined), [profile, customTes]);
   const days = useMemo(
     () => computeDays(profile, tes, loaded, { start: spillStart, end: rangeEnd }),
     [profile, tes, loaded, spillStart, rangeEnd],
@@ -163,6 +172,11 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
     [profile, tes, periodEntries, period, employerLines, days, incomeBefore, jaksoAnchor, paymentDate],
   );
 
+  const compliance = useMemo(
+    () => (profile ? checkCompliance({ entries: loaded, model: profile.workingTimeModel, start: period.start, end: period.end, tes }) : []),
+    [profile, loaded, period, tes],
+  );
+
   const value: PaneeliData = {
     ready: bootstrapped && profile !== null,
     profile,
@@ -178,6 +192,7 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
     payPeriodRecord,
     autoIncomeBefore,
     paymentDate,
+    compliance,
     result,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

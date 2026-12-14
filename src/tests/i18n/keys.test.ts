@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changeLocale, en, fi, i18n, initI18n, isSupportedLocale } from '../../i18n';
+import { changeLocale, en, fi, i18n, initI18n, isSupportedLocale, sv } from '../../i18n';
 
 type Json = string | { [key: string]: Json };
 
@@ -13,14 +13,16 @@ function flatten(obj: Json, prefix = ''): Record<string, string> {
 
 const fiFlat = flatten(fi as Json);
 const enFlat = flatten(en as Json);
+const svFlat = flatten(sv as Json);
 
 describe('translation resources', () => {
-  it('fi and en have identical key sets', () => {
+  it('fi, en and sv have identical key sets', () => {
     expect(Object.keys(enFlat).sort()).toEqual(Object.keys(fiFlat).sort());
+    expect(Object.keys(svFlat).sort()).toEqual(Object.keys(fiFlat).sort());
   });
 
   it('has no empty strings', () => {
-    for (const [k, v] of [...Object.entries(fiFlat), ...Object.entries(enFlat)]) {
+    for (const [k, v] of [...Object.entries(fiFlat), ...Object.entries(enFlat), ...Object.entries(svFlat)]) {
       expect(v.trim(), k).not.toBe('');
     }
   });
@@ -29,6 +31,7 @@ describe('translation resources', () => {
     const vars = (s: string) => (s.match(/\{\{\s*\w+\s*\}\}/g) ?? []).sort();
     for (const k of Object.keys(fiFlat)) {
       expect(vars(enFlat[k]), k).toEqual(vars(fiFlat[k]));
+      expect(vars(svFlat[k]), k).toEqual(vars(fiFlat[k]));
     }
   });
 
@@ -106,9 +109,15 @@ describe('i18n init', () => {
     expect(i18n.t('bonus.evening')).toBe('Evening bonus');
     expect(i18n.t('unit.days', { count: 1 })).toBe('1 day');
 
+    await changeLocale('sv');
+    expect(i18n.t('bonus.evening')).toBe('Kvällstillägg');
+    expect(i18n.t('unit.days', { count: 2 })).toBe('2 dagar');
+    expect(i18n.t('ui.panel.docKind_dossier')).toBe('Utredning');
+
     await changeLocale('xx');
     expect(i18n.language).toBe('fi');
     expect(isSupportedLocale('en')).toBe(true);
-    expect(isSupportedLocale('sv')).toBe(false);
+    expect(isSupportedLocale('sv')).toBe(true);
+    expect(isSupportedLocale('de')).toBe(false);
   });
 });

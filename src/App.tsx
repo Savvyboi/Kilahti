@@ -6,6 +6,7 @@ import { Header } from './ui/components/Header';
 import { Legend } from './ui/components/Legend';
 import { ProfileSheet } from './ui/components/ProfileSheet';
 import { ProfileStrip } from './ui/components/ProfileStrip';
+import { ToolsSheet } from './ui/components/ToolsSheet';
 import { PaneeliProvider, usePaneeli } from './ui/model/PaneeliContext';
 
 function Layout() {
@@ -34,6 +35,7 @@ function Layout() {
       </main>
       <Footer />
       {ready && <ProfileSheet />}
+      {ready && <ToolsSheet />}
     </div>
   );
 }

@@ -6,7 +6,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getTes, listTes, searchJobTitles } from '../../engine/tes/registry';
-import type { AgeGroup, EmploymentType, TesSchema, UserProfile, WorkingTimeModel } from '../../engine/types';
+import type { AgeGroup, EmploymentType, FringeBenefitKind, TesSchema, UserProfile, WorkingTimeModel } from '../../engine/types';
 import { useAppStore, type UiLocale } from '../../store/useAppStore';
 import { fmtDate, fmtMoney } from '../lib/format';
 import type { PayPeriodConfig } from '../lib/periods';
@@ -19,6 +19,7 @@ import {
   draftWithTes,
   hasErrors,
   isPristineProfile,
+  numberToInput,
   previewDraft,
   profileToDraft,
   rateAmountText,
@@ -35,6 +36,7 @@ import './ProfileSheet.css';
 const WORKING_TIME_MODELS: WorkingTimeModel[] = ['GENERAL', 'PERIOD_2W', 'PERIOD_3W'];
 const AGE_GROUPS: AgeGroup[] = ['UNDER_17', 'UNDER_18', '18_TO_64', '65_PLUS', 'OVER_TYEL_AGE'];
 const EMPLOYMENT_TYPES: EmploymentType[] = ['HOURLY', 'MONTHLY'];
+const BENEFIT_KINDS: FringeBenefitKind[] = ['LUNCH', 'PHONE', 'BIKE', 'OTHER'];
 const PERIOD_KINDS: Array<PayPeriodConfig['kind']> = ['MONTH', 'HALF_MONTH', 'TWO_WEEKS'];
 const UNION_MODES: Array<{ mode: UnionMode; key: string }> = [
   { mode: 'NONE', key: 'profile.unionFee.none' },
@@ -343,6 +345,38 @@ function SheetDialog({ profile, periodConfig }: { profile: UserProfile; periodCo
               />
             </div>
             <p className="profile-small">{t('profile.taxCard.help')}</p>
+
+            <fieldset className="profile-fieldset">
+              <legend className="eyebrow">{t('ui.profile.benefits')}</legend>
+              {draft.benefits.map((b, i) => (
+                <div key={i} className="profile-grid">
+                  <SelectField
+                    label={t('ui.profile.benefitKind')}
+                    value={b.kind}
+                    onChange={(v) => set('benefits', draft.benefits.map((x, j) => (j === i ? { ...x, kind: v as FringeBenefitKind } : x)))}
+                    options={BENEFIT_KINDS.map((k) => ({ value: k, label: t(`payslip.benefit.${k.toLowerCase()}`) }))}
+                  />
+                  <TextField
+                    label={t('ui.profile.benefitValue')}
+                    value={b.value}
+                    onChange={(v) => set('benefits', draft.benefits.map((x, j) => (j === i ? { ...x, value: v } : x)))}
+                    inputMode="decimal"
+                    error={shownError('benefits')}
+                  />
+                  <button type="button" className="btn btn-quiet" onClick={() => set('benefits', draft.benefits.filter((_, j) => j !== i))}>
+                    {t('ui.profile.benefitRemove')}
+                  </button>
+                </div>
+              ))}
+              <button
+                type="button"
+                className="btn"
+                onClick={() => set('benefits', [...draft.benefits, { kind: 'PHONE', value: numberToInput(20, locale) }])}
+              >
+                {t('ui.profile.benefitAdd')}
+              </button>
+              <p className="profile-small">{t('ui.profile.benefitHint')}</p>
+            </fieldset>
             <p className="profile-small">{t('ui.profile.statutory')}</p>
 
             <fieldset className="profile-fieldset">
@@ -475,7 +509,7 @@ function JobSection({
   const tesMatches = useMemo(() => {
     const q = normalize(tesQuery);
     if (!q) return allTes;
-    return allTes.filter((x) => [x.name.fi, x.name.en, x.union, x.id].some((s) => normalize(s).includes(q)));
+    return allTes.filter((x) => [x.name.fi, x.name.en, x.name.sv ?? '', x.union, x.id].some((s) => normalize(s).includes(q)));
   }, [allTes, tesQuery]);
   const jobMatches = useMemo(() => (tes ? searchJobTitles(tes, jobQuery, locale) : []), [tes, jobQuery, locale]);
 

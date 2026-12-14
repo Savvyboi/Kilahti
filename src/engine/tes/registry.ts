@@ -33,13 +33,46 @@ export function buildRegistry(modules: Record<string, unknown>): Map<string, Tes
 
 const registry = buildRegistry(import.meta.glob('./data/*.json', { eager: true }));
 
-/** All bundled TES definitions, sorted by Finnish name. */
+/** Ids of user-made TES files start with this prefix, so they never clash with bundled ones. */
+export const CUSTOM_TES_PREFIX = 'oma-';
+
+let custom = new Map<string, TesSchema>();
+
+/**
+ * Replace the user's custom TES definitions (Oma sopimus) known to `getTes` and
+ * `listTes`. The UI calls this with what it loads from IndexedDB. Ids that
+ * collide with a bundled TES are ignored.
+ */
+export function setCustomTes(list: readonly TesSchema[]): void {
+  const next = new Map<string, TesSchema>();
+  for (const t of list) if (!registry.has(t.id)) next.set(t.id, t);
+  custom = next;
+}
+
+export function isCustomTes(id: string): boolean {
+  return custom.has(id);
+}
+
+/** All bundled TES definitions plus the user's own, sorted by Finnish name. */
 export function listTes(): TesSchema[] {
-  return [...registry.values()].sort((a, b) => a.name.fi.localeCompare(b.name.fi, 'fi'));
+  return [...registry.values(), ...custom.values()].sort((a, b) => a.name.fi.localeCompare(b.name.fi, 'fi'));
 }
 
 export function getTes(id: string): TesSchema | undefined {
-  return registry.get(id);
+  return registry.get(id) ?? custom.get(id);
+}
+
+/**
+ * A copy of `tes` to edit as the user's own: new id, "(oma)" name, and no
+ * source note. The copy is valid whenever the original is.
+ */
+export function forkTes(tes: TesSchema, suffix: string): TesSchema {
+  const base = tes.id.replace(/^oma-/, '').replace(/-[a-z0-9]{6}$/, '');
+  const copy: TesSchema = JSON.parse(JSON.stringify(tes));
+  copy.id = `${CUSTOM_TES_PREFIX}${base}-${suffix}`;
+  copy.name = { fi: `${tes.name.fi} (oma)`, en: `${tes.name.en} (own)`, ...(tes.name.sv ? { sv: `${tes.name.sv} (egen)` } : {}) };
+  delete copy.sourceNote;
+  return copy;
 }
 
 /** Find a job title and its vaativuustaso within a TES. */

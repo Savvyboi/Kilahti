@@ -87,5 +87,11 @@
   "kta": "Average hourly earnings (KTA) €/h",
   "ktaHint": "Optional. Used for an hourly worker's sick pay and holiday pay instead of the base rate.",
   "paydayOffset": "Payday, days after the period",
-  "paydayOffsetHint": "E.g. 15 when a month's pay is paid on the 15th of the next month. Contributions and the tax year follow the payday."
+  "paydayOffsetHint": "E.g. 15 when a month's pay is paid on the 15th of the next month. Contributions and the tax year follow the payday.",
+  "benefits": "Fringe benefits",
+  "benefitKind": "Benefit",
+  "benefitValue": "Taxable value €/month",
+  "benefitRemove": "Remove",
+  "benefitAdd": "Add a fringe benefit",
+  "benefitHint": "A fringe benefit raises the base for withholding and pension contributions but is not paid in cash. E.g. phone benefit 20 €/month (2027)."
 }

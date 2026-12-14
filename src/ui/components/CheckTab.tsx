@@ -9,11 +9,13 @@ import {
   computeTotalDifference,
   DEFAULT_TOLERANCE_EUR,
   generateDisputeMessage,
+  generateDossier,
   isDeductionKey,
   type DisputeLocale,
 } from '../../engine/verification';
 import { useAppStore } from '../../store/useAppStore';
 import { fmtMoney, fmtMoneySigned, parseDecimal } from '../lib/format';
+import { printText } from '../lib/print';
 import { saveEmployerLines } from '../model/actions';
 import { isFlaggedRow } from '../model/compute';
 import { usePaneeli } from '../model/PaneeliContext';
@@ -43,7 +45,7 @@ const shown = (key: string, amount: number) => (isDeductionKey(key) && amount !=
 function CheckTabBody() {
   const { t, i18n } = useTranslation();
   const locale = useAppStore((s) => s.locale);
-  const { profile, period, payPeriodRecord, result } = usePaneeli();
+  const { profile, tes, period, payPeriodRecord, result, days, paymentDate } = usePaneeli();
   const label = makeLabelFn(t, i18n);
   const employerLines = payPeriodRecord?.employerPayslip ?? EMPTY_LINES;
   const payslip = result.payslip;
@@ -118,8 +120,11 @@ function CheckTabBody() {
   // ---- message composer -----------------------------------------------------
   // Follows the app language until the user picks a message language.
   const [msgLangPick, setMsgLang] = useState<DisputeLocale | null>(null);
-  const msgLang: DisputeLocale = msgLangPick ?? (locale === 'en' ? 'en' : 'fi');
+  const msgLang: DisputeLocale = msgLangPick ?? locale;
+  // 'message' = short request for correction; 'dossier' = itemised, printable.
+  const [docKind, setDocKind] = useState<'message' | 'dossier'>('message');
   const [edited, setEdited] = useState<string | null>(null);
+  const [printBlocked, setPrintBlocked] = useState(false);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   useEffect(() => {
     if (copyState !== 'copied') return;
@@ -146,7 +151,22 @@ function CheckTabBody() {
     // Only rows the UI flags go into the message (see isFlaggedRow).
     const shownRows = verification.rows.filter((r) => r.status === 'OK' || isFlaggedRow(r, employerLines));
     const flaggedOnly = { ...verification, rows: shownRows, totalDifference: computeTotalDifference(shownRows) };
-    generated = generateDisputeMessage({ result: flaggedOnly, payslip, locale: msgLang, labels });
+    if (docKind === 'message') {
+      generated = generateDisputeMessage({ result: flaggedOnly, payslip, locale: msgLang, labels });
+    } else {
+      const dossierDays = [...days.values()]
+        .filter((d) => d.date >= period.start && d.date <= period.end)
+        .map((d) => ({ date: d.date, entries: d.entries, lines: d.lines }));
+      generated = generateDossier({
+        result: flaggedOnly,
+        payslip,
+        locale: msgLang,
+        labels,
+        tes,
+        paymentDate,
+        days: dossierDays,
+      });
+    }
   }
   const msgText = edited ?? generated;
 
@@ -309,8 +329,23 @@ function CheckTabBody() {
       <div className="pn-composer">
         <div className="pn-row pn-row-wrap">
           <h2 className="pn-h3">{t('ui.panel.composer')}</h2>
+          <span className="segc" role="group" aria-label={t('ui.panel.docKind')}>
+            {(['message', 'dossier'] as const).map((k) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={docKind === k}
+                onClick={() => {
+                  setDocKind(k);
+                  setEdited(null);
+                }}
+              >
+                {t(`ui.panel.docKind_${k}`)}
+              </button>
+            ))}
+          </span>
           <span className="segc" role="group" aria-label={t('ui.panel.msgLang')}>
-            {(['fi', 'en'] as const).map((l) => (
+            {(['fi', 'sv', 'en'] as const).map((l) => (
               <button
                 key={l}
                 type="button"
@@ -329,7 +364,7 @@ function CheckTabBody() {
         {verification ? (
           <>
             <label htmlFor="pn-msg" className="pn-hint">
-              {t('ui.panel.composerHint')}
+              {docKind === 'dossier' ? t('ui.panel.dossierHint') : t('ui.panel.composerHint')}
             </label>
             <textarea id="pn-msg" className="msg" lang={msgLang} value={msgText} onChange={(e) => setEdited(e.target.value)} />
             <div className="pn-wrap">
@@ -340,6 +375,11 @@ function CheckTabBody() {
                 </svg>
                 {copyState === 'copied' ? t('ui.panel.copied') : t('ui.panel.copy')}
               </button>
+              {docKind === 'dossier' && (
+                <button type="button" className="btn" onClick={() => setPrintBlocked(!printText(t('ui.panel.docKind_dossier'), msgText, msgLang))}>
+                  {t('ui.panel.print')}
+                </button>
+              )}
               {edited !== null && (
                 <button type="button" className="btn btn-quiet" onClick={() => setEdited(null)}>
                   {t('ui.panel.resetMsg')}
@@ -349,6 +389,11 @@ function CheckTabBody() {
             <span className="sr-only" role="status">
               {copyState === 'copied' ? t('ui.panel.copied') : ''}
             </span>
+            {printBlocked && (
+              <p className="pn-err" role="alert">
+                {t('ui.panel.printBlocked')}
+              </p>
+            )}
             {copyState === 'failed' && (
               <p className="pn-err" role="alert">
                 {t('ui.panel.copyFailed')}

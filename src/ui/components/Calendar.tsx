@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CalendarEntry } from '../../engine/types';
 import { todayInHelsinki, useAppStore, type UiLocale } from '../../store/useAppStore';
-import { fmtDate, fmtHours, fmtMoney, fmtRange, fmtRangeShort } from '../lib/format';
+import { fmtDate, fmtHours, fmtMoney, fmtRange, fmtRangeShort, intlLocale } from '../lib/format';
 import { inRange } from '../lib/periods';
 import { addDays } from '../lib/time';
 import { usePaneeli } from '../model/PaneeliContext';
@@ -10,7 +10,6 @@ import type { DayResult } from '../model/compute';
 import { dateForKey, entryPill, holidayMap, overnightSpill, periodRows, shortTime, sortEntries } from './CalendarModel';
 import './Calendar.css';
 
-const intlLocale = (l: UiLocale) => (l === 'fi' ? 'fi-FI' : 'en-GB');
 
 function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);

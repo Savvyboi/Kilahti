@@ -1,0 +1,32 @@
+{
+  "prevMonth": "Föregående månad",
+  "nextMonth": "Nästa månad",
+  "today": "I dag",
+  "period": "Löneperiod",
+  "week": "Vecka",
+  "wk": "v.",
+  "holTag": "Helgdag",
+  "gridLabel": "Kalender, {{month}}",
+  "shift": { "A": "Morgonskift", "I": "Kvällsskift", "Y": "Nattskift" },
+  "abs": {
+    "SICK_LEAVE": "Sjuk",
+    "ANNUAL_LEAVE": "Semester",
+    "PAID_ABSENCE": "Frånvaro",
+    "UNPAID_LEAVE": "Obetald"
+  },
+  "ghost": "nattskiftet fortsätter",
+  "flagAria": "avvikelse i lönespecifikationen",
+  "weekAria": "Vecka {{week}}: {{hours}} h, {{amount}} €",
+  "weekEmptyAria": "Vecka {{week}}: inga anteckningar",
+  "legend": {
+    "label": "Teckenförklaring",
+    "A": "Morgon",
+    "I": "Kväll",
+    "Y": "Natt",
+    "S": "Sjuk",
+    "V": "Semester",
+    "P": "Betald frånvaro",
+    "0": "Obetald",
+    "flag": "Avvikelse i lönespecifikationen"
+  }
+}
