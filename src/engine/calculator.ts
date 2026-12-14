@@ -37,6 +37,7 @@ import { D, dec, rateTimesMinutes, sumEur, toEur, type Dec } from './money';
 import { calculateOvertime } from './overtime';
 import { payTableChangeDates, resolveBaseRate } from './payTableResolver';
 import { ageGroupOn } from './statutoryAge';
+import { getTravelAllowances, type TravelAllowances } from './taxRates/travel';
 import { resolveRegionValue } from './regions';
 import { ShiftError, allocateBonuses, splitShift } from './shiftSplitter';
 import type {
@@ -333,6 +334,10 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
     workedMinutes: parts.reduce((a, p) => a + p.workedMinutes, 0),
     warnings: [...warnings, warn('payTableChanged')],
   };
+  const reimbursements = mergeLines(parts.map((p) => p.reimbursements ?? []));
+  const benefits = mergeLines(parts.map((p) => p.benefits ?? []));
+  if (reimbursements.length > 0) merged.reimbursements = reimbursements;
+  if (benefits.length > 0) merged.benefits = benefits;
   return withDeductions(input, merged);
 }
 
@@ -352,8 +357,13 @@ function withDeductions(input: CalculatePayslipInput, payslip: Payslip): Payslip
       warnings.push(warn('invalidBirthDate'));
     }
   }
+  const benefitTotal = sumEur((payslip.benefits ?? []).map((l) => l.amount));
+  const reimbursementTotal = sumEur((payslip.reimbursements ?? []).map((l) => l.amount));
+  const taxable = sumEur([payslip.grossPay, benefitTotal]);
+  if (benefitTotal !== 0) payslip.taxableGross = taxable;
   const d = calculateDeductions({
-    grossPay: payslip.grossPay,
+    grossPay: taxable,
+    unionFeeBase: payslip.grossPay,
     profile: { ...profile, ageGroup },
     year,
     incomeEarnedBeforePeriod: options.incomeEarnedBeforePeriod,
@@ -361,7 +371,8 @@ function withDeductions(input: CalculatePayslipInput, payslip: Payslip): Payslip
   });
   payslip.deductions = d.lines;
   payslip.totalDeductions = d.total;
-  if (d.netPay !== null) payslip.netPay = d.netPay;
+  // Benefits are taxed but not paid in cash; reimbursements are paid tax-free.
+  if (d.netPay !== null) payslip.netPay = sumEur([payslip.grossPay, -d.total, reimbursementTotal]);
   else warnings.push(warn('noTaxCard'));
   return payslip;
 }
@@ -648,7 +659,64 @@ function calculateGross(input: CalculatePayslipInput): Payslip {
       lines.push(line({ key: 'unpaidLeave', labelKey: 'payslip.unpaidLeave', category: 'BASE', minutes: unpaidMinutes, rate: hourly, amount: -rateTimesMinutes(hourly, unpaidMinutes) }));
   }
 
+  // ---- Tax-free reimbursements and fringe benefits ---------------------------
+  const reimbursements = reimbursementLines(entries);
+  const benefits = benefitLines(profile, periodStart, periodEnd);
+
   // ---- Totals ---------------------------------------------------------------
   const grossPay = sumEur(lines.map((l) => l.amount));
-  return { periodStart, periodEnd, baseRate, lines, grossPay, workedMinutes, warnings };
+  const payslip: Payslip = { periodStart, periodEnd, baseRate, lines, grossPay, workedMinutes, warnings };
+  if (reimbursements.length > 0) payslip.reimbursements = reimbursements;
+  if (benefits.length > 0) payslip.benefits = benefits;
+  return payslip;
+}
+
+/** Tax-free km, per diem and meal allowances of the period's entries, by travel year. */
+export function reimbursementLines(entries: CalendarEntry[]): PayslipLine[] {
+  const km = new Map<number, number>();
+  const partial = new Map<number, number>();
+  const full = new Map<number, number>();
+  const meals = new Map<number, number>();
+  const bump = (m: Map<number, number>, year: number, n: number) => m.set(year, (m.get(year) ?? 0) + n);
+  for (const e of entries) {
+    const a = e.allowances;
+    if (!a) continue;
+    const year = Number(e.date.slice(0, 4));
+    if (a.km && a.km > 0) bump(km, year, a.km);
+    if (a.perDiem === 'PARTIAL') bump(partial, year, 1);
+    else if (a.perDiem === 'FULL') bump(full, year, 1);
+    else if (a.meals && a.meals > 0) bump(meals, year, Math.min(2, Math.round(a.meals)));
+  }
+  const out: PayslipLine[] = [];
+  const add = (key: string, unit: 'km' | 'd', quantities: Map<number, number>, rateOf: (r: TravelAllowances) => number) => {
+    const parts = [...quantities].map(([year, q]) => ({ q, rate: rateOf(getTravelAllowances(year)) }));
+    if (parts.length === 0) return;
+    const quantity = parts.reduce((s, p) => s + p.q, 0);
+    const amount = sumEur(parts.map((p) => dec(p.rate).times(p.q)));
+    const rate = parts.every((p) => p.rate === parts[0].rate) ? parts[0].rate : undefined;
+    out.push({ key, labelKey: `payslip.${key}`, category: 'REIMBURSEMENT', quantity, unit, ...(rate !== undefined ? { rate } : {}), amount });
+  };
+  add('reimbursement.km', 'km', km, (r) => r.kmRate);
+  add('reimbursement.partialPerDiem', 'd', partial, (r) => r.partialPerDiem);
+  add('reimbursement.fullPerDiem', 'd', full, (r) => r.fullPerDiem);
+  add('reimbursement.meal', 'd', meals, (r) => r.mealAllowance);
+  return out;
+}
+
+/** Fringe benefits of the profile, prorated to the period by calendar days. */
+export function benefitLines(profile: UserProfile, periodStart: string, periodEnd: string): PayslipLine[] {
+  const list = (profile.fringeBenefits ?? []).filter((b) => b.monthlyValue > 0);
+  if (list.length === 0) return [];
+  const fraction = monthFraction(periodStart, periodEnd);
+  const byKind = new Map<string, Dec>();
+  for (const b of list) byKind.set(b.kind, (byKind.get(b.kind) ?? new D(0)).plus(b.monthlyValue));
+  return [...byKind].map(([kind, monthly]) => ({
+    key: `benefit.${kind.toLowerCase()}`,
+    labelKey: `payslip.benefit.${kind.toLowerCase()}`,
+    category: 'BENEFIT' as const,
+    quantity: fraction.toDecimalPlaces(4).toNumber(),
+    unit: 'month' as const,
+    rate: toEur(monthly),
+    amount: toEur(monthly.times(fraction)),
+  }));
 }

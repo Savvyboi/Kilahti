@@ -15,7 +15,7 @@ export function PeriodTab() {
   const { t, i18n } = useTranslation();
   const locale = useAppStore((s) => s.locale);
   const setPanelTab = useAppStore((s) => s.setPanelTab);
-  const { period, result, tes, profile, payPeriodRecord, autoIncomeBefore, paymentDate } = usePaneeli();
+  const { period, result, tes, profile, payPeriodRecord, autoIncomeBefore, paymentDate, compliance } = usePaneeli();
   const label = makeLabelFn(t, i18n);
   const payslip = result.payslip;
   const units = { d: t('ui.panel.units.d'), month: t('ui.panel.units.month') };
@@ -104,6 +104,37 @@ export function PeriodTab() {
         </tbody>
       </table>
 
+      {[
+        { title: t('ui.panel.benefits'), lines: payslip.benefits ?? [] },
+        { title: t('ui.panel.reimbursements'), lines: payslip.reimbursements ?? [] },
+      ]
+        .filter((g) => g.lines.length > 0)
+        .map((g) => (
+          <table key={g.title} className="ltab">
+            <caption className="pn-caption">{g.title}</caption>
+            <tbody>
+              {g.lines.map((l) => {
+                const basis = lineBasis(l, locale, units);
+                return (
+                  <tr key={l.key} className={result.flaggedKeys.has(l.key) ? 'fl' : undefined}>
+                    <td>
+                      {label(l.labelKey, l.key)}
+                      {basis && <span className="mono pn-basis-inline">{basis}</span>}
+                    </td>
+                    <td className="mono pn-basis pn-nowrap">{basis}</td>
+                    <td className="r mono">{fmtMoney(l.amount, locale)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        ))}
+      {payslip.taxableGross !== undefined && (
+        <p className="pn-muted">
+          {t('ui.panel.taxable')}: <b className="mono">{fmtMoney(payslip.taxableGross, locale)}</b>
+        </p>
+      )}
+
       {profile?.taxCard?.annualIncomeLimit !== undefined && profile.taxCard.additionalRate !== undefined && (
         <IncomeBeforeField
           key={`${period.start}:${period.end}:${payPeriodRecord?.incomeEarnedBeforePeriod ?? ''}`}
@@ -151,6 +182,28 @@ export function PeriodTab() {
           </ul>
         </div>
       )}
+
+      <div className="pn-group">
+        <span className="eyebrow">{t('ui.panel.compliance')}</span>
+        {compliance.length === 0 ? (
+          <p className="pn-muted">{t('ui.panel.complianceNone')}</p>
+        ) : (
+          <ul className="pn-warn">
+            {compliance.map((f) => (
+              <li key={`${f.code}:${f.date}:${f.entryId ?? ''}`}>
+                <span aria-hidden="true">{f.severity === 'violation' ? '⚠ ' : 'ℹ '}</span>
+                {t(`ui.panel.compliance_${f.code}`, {
+                  date: fmtDate(f.date, locale),
+                  week: f.week?.slice(-2),
+                  rest: fmtHours(minutesToHours(f.restMinutes ?? 0), locale),
+                  required: fmtHours(minutesToHours(f.requiredMinutes ?? 0), locale),
+                  holiday: f.holidayId ? t(`holiday.${f.holidayId}`) : '',
+                })}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
 
       <button type="button" className="btn pn-self-start" onClick={() => setPanelTab('check')}>
         {t('ui.panel.compareBtn')}

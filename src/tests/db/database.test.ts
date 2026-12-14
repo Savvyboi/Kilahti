@@ -66,7 +66,7 @@ afterEach(async () => {
 describe('KilahtiDB schema', () => {
   it('creates all tables with the expected primary keys and indexes', () => {
     const names = db.tables.map((t) => t.name).sort();
-    expect(names).toEqual(['entries', 'payPeriods', 'profiles', 'settings', 'shiftTemplates']);
+    expect(names).toEqual(['customTes', 'entries', 'payPeriods', 'profiles', 'settings', 'shiftTemplates']);
     expect(db.entries.schema.primKey.name).toBe('id');
     expect(db.entries.schema.indexes.map((i) => i.name).sort()).toEqual(['date', 'type']);
     expect(db.settings.schema.primKey.name).toBe('key');

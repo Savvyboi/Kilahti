@@ -59,6 +59,11 @@ function localInstant(localDate: string, hours: number, minutes: number): number
   return new TZDate(y, mo - 1, d, hours, minutes, HELSINKI_TZ).getTime();
 }
 
+/** Instant (ms) of local midnight (Europe/Helsinki) at the start of `localDate`. */
+export function localMidnightMs(localDate: string): number {
+  return localInstant(localDate, 0, 0);
+}
+
 /** Instant of local midnight starting the day after `localDate`. */
 function nextLocalMidnight(localDate: string): number {
   return localInstant(localDate, 24, 0); // TZDate normalises 24:00 to next day 00:00

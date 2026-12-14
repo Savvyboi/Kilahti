@@ -1,0 +1,292 @@
+{
+  "app": {
+    "name": "Kilahti",
+    "tagline": "Kontrollera din lön för skiftarbete – privat, på din egen enhet",
+    "disclaimer": "Uträkningarna är uppskattningar för egen kontroll och är inte juridiskt bindande lönerådgivning. Reda ut oklarheter med din arbetsgivare, förtroendeman eller ditt fackförbund.",
+    "skipToContent": "Hoppa till innehållet",
+    "disclaimerShort": "Uppskattning – inte juridiskt bindande.",
+    "privacy": "Alla uppgifter sparas bara i den här webbläsaren. Ingenting skickas till en server."
+  },
+  "nav": {
+    "calendar": "Kalender",
+    "payslip": "Lönespecifikation",
+    "verify": "Kontroll",
+    "profile": "Profil"
+  },
+  "language": {
+    "label": "Språk",
+    "fi": "Suomi",
+    "en": "English",
+    "sv": "Svenska"
+  },
+  "entryType": {
+    "WORK_SHIFT": "Arbetsskift",
+    "SICK_LEAVE": "Sjukfrånvaro",
+    "ANNUAL_LEAVE": "Semester",
+    "PAID_ABSENCE": "Betald frånvaro",
+    "UNPAID_LEAVE": "Obetald ledighet"
+  },
+  "weekday": {
+    "1": "måndag",
+    "2": "tisdag",
+    "3": "onsdag",
+    "4": "torsdag",
+    "5": "fredag",
+    "6": "lördag",
+    "7": "söndag"
+  },
+  "weekdayShort": {
+    "1": "mån",
+    "2": "tis",
+    "3": "ons",
+    "4": "tors",
+    "5": "fre",
+    "6": "lör",
+    "7": "sön"
+  },
+  "month": {
+    "1": "januari",
+    "2": "februari",
+    "3": "mars",
+    "4": "april",
+    "5": "maj",
+    "6": "juni",
+    "7": "juli",
+    "8": "augusti",
+    "9": "september",
+    "10": "oktober",
+    "11": "november",
+    "12": "december"
+  },
+  "bonus": {
+    "evening": "Kvällstillägg",
+    "night": "Nattillägg",
+    "saturday": "Lördagstillägg",
+    "sunday": "Söndagsersättning"
+  },
+  "payslip": {
+    "title": "Lönespecifikation",
+    "period": "Löneperiod",
+    "base": "Grundlön",
+    "sick": "Lön för sjuktid",
+    "holiday": "Semesterlön",
+    "holidayBonus": "Semesterpenning",
+    "paidAbsence": "Betald frånvaro",
+    "overtime": {
+      "50": "Övertid 50 %",
+      "100": "Övertid 100 %"
+    },
+    "personalBonus": "Personligt tillägg",
+    "responsibilityBonus": "Ansvarstillägg",
+    "sunday": "Söndagsersättning",
+    "gross": "Bruttolön",
+    "net": "Nettolön (uppskattning)",
+    "deductionsTotal": "Avdrag sammanlagt",
+    "workedHours": "Arbetade timmar",
+    "quantity": "Mängd",
+    "rate": "À-pris",
+    "amount": "Belopp",
+    "baseRate": "Timlön",
+    "noEntries": "Inga anteckningar för den valda perioden.",
+    "unpaidLeave": "Obetald ledighet",
+    "reimbursement": {
+      "km": "Kilometerersättning (skattefri)",
+      "partialPerDiem": "Partiellt dagtraktamente (skattefritt)",
+      "fullPerDiem": "Heldagstraktamente (skattefritt)",
+      "meal": "Måltidsersättning (skattefri)"
+    },
+    "benefit": {
+      "lunch": "Kostförmån (beskattningsvärde)",
+      "phone": "Telefonförmån (beskattningsvärde)",
+      "bike": "Cykelförmån (beskattningsvärde)",
+      "other": "Annan förmån (beskattningsvärde)"
+    }
+  },
+  "deduction": {
+    "title": "Avdrag",
+    "withholding": "Förskottsinnehållning",
+    "tyel": "Pensionsavgift (ArPL)",
+    "unemployment": "Arbetslöshetsförsäkringspremie",
+    "union": "Medlemsavgift till fackförbund"
+  },
+  "holiday": {
+    "newYear": "Nyårsdagen",
+    "epiphany": "Trettondagen",
+    "goodFriday": "Långfredagen",
+    "easterSaturday": "Påskafton",
+    "easterSunday": "Påskdagen",
+    "easterMonday": "Annandag påsk",
+    "mayDay": "Första maj",
+    "ascension": "Kristi himmelfärdsdag",
+    "pentecost": "Pingstdagen",
+    "midsummerEve": "Midsommarafton",
+    "midsummerDay": "Midsommardagen",
+    "allSaints": "Alla helgons dag",
+    "independenceDay": "Självständighetsdagen",
+    "christmasEve": "Julafton",
+    "christmasDay": "Juldagen",
+    "stStephensDay": "Annandag jul",
+    "newYearsEve": "Nyårsafton"
+  },
+  "verify": {
+    "title": "Kontroll av lönespecifikation",
+    "intro": "Fyll i raderna från arbetsgivarens lönespecifikation så jämför vi dem med vår uträkning.",
+    "calculated": "Uträknat",
+    "employer": "Arbetsgivarens lönespecifikation",
+    "difference": "Skillnad",
+    "tolerance": "Tolerans ±{{amount}} €",
+    "allOk": "Lönespecifikationen stämmer med vår uträkning.",
+    "hasDiscrepancies": "Lönespecifikationen avviker från vår uträkning.",
+    "totalDifference": "Skillnad sammanlagt",
+    "addLine": "Lägg till rad",
+    "disputeMessage": "Utkast till meddelande till löneräkningen",
+    "copyMessage": "Kopiera meddelandet",
+    "status": {
+      "OK": "OK",
+      "UNDERPAID": "För lite betalt",
+      "OVERPAID": "För mycket betalt",
+      "MISSING_ON_PAYSLIP": "Saknas på lönespecifikationen",
+      "NOT_CALCULATED": "Inte uträknat"
+    }
+  },
+  "warning": {
+    "waitingDay": "Den första sjukdagen är en obetald karensdag.",
+    "noTesRate": "Ingen lön hittades i kollektivavtalet för dina val. Ange din lön själv.",
+    "overlappingShifts": "Skiften överlappar varandra.",
+    "missingShiftTimes": "Skiftet saknar start- eller sluttid.",
+    "shiftTooLong": "Skiftet är ovanligt långt. Kontrollera tiderna.",
+    "tesNotValid": "Det valda kollektivavtalet gäller inte under hela löneperioden.",
+    "sickPayLimitExceeded": "Perioden med lön för sjuktid har överskridits. För resten betalar FPA vanligen sjukdagpenning.",
+    "holidayPayEstimated": "Semesterlönen är uppskattad utgående från din grundlön.",
+    "noTaxCard": "Inget skattekort har angetts, så nettolönen räknades inte ut.",
+    "unionFeeConflict": "Både en procentuell och en fast medlemsavgift angavs. Procentsatsen används.",
+    "invalidShiftTimes": "Skiftets tider är ogiltiga: slutet måste komma efter starten.",
+    "monthlySalaryProrated": "Löneperioden är inte en hel kalendermånad, så månadslönen delas upp enligt kalenderdagar.",
+    "taxRatesFallback": "Avgiftsprocenterna för det här året finns inte ännu i Kilahti; närmaste kända år används.",
+    "breakOutsideShift": "Den obetalda pausen ryms inte inom skiftet. Kontrollera pausens tid.",
+    "invalidBirthDate": "Födelsedatumet är inte ett giltigt datum, så åldersgruppen används i stället.",
+    "payTableChanged": "Kollektivavtalets lönetabell ändras under perioden; varje skift prissätts med den tabell som gäller på skiftets datum."
+  },
+  "profile": {
+    "title": "Profil",
+    "setupTitle": "Fyll i uppgifterna om ditt anställningsförhållande",
+    "tes": "Kollektivavtal",
+    "tesCustom": "Eget kollektivavtal",
+    "tesSearch": "Sök kollektivavtal",
+    "jobTitle": "Befattning",
+    "vaativuustaso": "Kravnivå / lönegrupp",
+    "experienceYears": "Erfarenhetsår",
+    "region": {
+      "label": "Område",
+      "PKS": "Huvudstadsregionen",
+      "MUU_SUOMI": "Övriga Finland",
+      "KL_1": "Dyrortsklass I",
+      "KL_2": "Dyrortsklass II"
+    },
+    "employmentType": {
+      "label": "Lönetyp",
+      "HOURLY": "Timlön",
+      "MONTHLY": "Månadslön"
+    },
+    "workingTimeModel": {
+      "label": "Arbetstidsform",
+      "GENERAL": "Allmän arbetstid",
+      "PERIOD_2W": "Periodarbete, 2 veckor",
+      "PERIOD_3W": "Periodarbete, 3 veckor"
+    },
+    "ageGroup": {
+      "label": "Åldersgrupp",
+      "UNDER_17": "Under 17",
+      "UNDER_18": "17",
+      "18_TO_64": "18–64",
+      "65_PLUS": "65 upp till ArPL:s övre åldersgräns",
+      "OVER_TYEL_AGE": "Över ArPL:s övre åldersgräns (68–70 enligt födelseår)"
+    },
+    "employmentStartDate": "Anställningens startdatum",
+    "tesMinimum": "Kollektivavtalets minimilön",
+    "effectiveRate": "Lön som används",
+    "manualBaseRateOverride": "Din egen tim- eller månadslön",
+    "personalBonus": "Personligt tillägg",
+    "responsibilityBonus": "Ansvarstillägg",
+    "taxCard": {
+      "enable": "Räkna med skatt och uppskattad nettolön?",
+      "baseRate": "Grundprocent",
+      "additionalRate": "Tilläggsprocent",
+      "annualIncomeLimit": "Inkomstgräns för året",
+      "help": "Du hittar dem på ditt skattekort eller i MinSkatt."
+    },
+    "unionFee": {
+      "label": "Medlemsavgift till fackförbund",
+      "none": "Ingen medlemsavgift",
+      "rate": "Procent av bruttolönen",
+      "fixed": "Fast belopp (€)"
+    }
+  },
+  "calendar": {
+    "title": "Kalender",
+    "today": "I dag",
+    "previousMonth": "Föregående månad",
+    "nextMonth": "Nästa månad",
+    "addEntry": "Lägg till anteckning",
+    "editEntry": "Redigera anteckning",
+    "entryType": "Typ av anteckning",
+    "startTime": "Start",
+    "endTime": "Slut",
+    "unpaidBreak": "Obetald paus (min)",
+    "paidHours": "Betalda timmar",
+    "notes": "Anteckningar",
+    "noEntries": "Inga anteckningar",
+    "publicHoliday": "Helgdag"
+  },
+  "shiftTemplate": {
+    "title": "Skiftmallar",
+    "name": "Namn",
+    "color": "Färg",
+    "new": "Ny skiftmall",
+    "apply": "Använd mall"
+  },
+  "backup": {
+    "title": "Säkerhetskopia",
+    "description": "Spara dina uppgifter i en fil eller återställ dem från en tidigare säkerhetskopia.",
+    "export": "Exportera säkerhetskopia",
+    "import": "Importera säkerhetskopia",
+    "modeReplace": "Ersätt nuvarande uppgifter",
+    "modeMerge": "Slå ihop med nuvarande uppgifter",
+    "replaceWarning": "Alla nuvarande uppgifter ersätts med säkerhetskopian. Det kan inte ångras.",
+    "success": "Säkerhetskopian har återställts.",
+    "error": "Importen av säkerhetskopian misslyckades."
+  },
+  "validation": {
+    "required": "Obligatoriskt fält",
+    "invalidTime": "Ange tiden som HH:mm",
+    "invalidDate": "Ogiltigt datum",
+    "invalidNumber": "Ange ett giltigt tal",
+    "endBeforeStart": "Sluttiden måste komma efter starttiden"
+  },
+  "unit": {
+    "hours": "{{count}} h",
+    "minutes": "{{count}} min",
+    "days_one": "{{count}} dag",
+    "days_other": "{{count}} dagar",
+    "perHour": "€/h",
+    "perMonth": "€/mån"
+  },
+  "common": {
+    "save": "Spara",
+    "cancel": "Avbryt",
+    "delete": "Radera",
+    "edit": "Redigera",
+    "add": "Lägg till",
+    "close": "Stäng",
+    "confirm": "Bekräfta",
+    "back": "Tillbaka",
+    "next": "Nästa",
+    "export": "Exportera",
+    "import": "Importera",
+    "yes": "Ja",
+    "no": "Nej",
+    "optional": "valfritt",
+    "loading": "Laddar…",
+    "confirmDelete": "Vill du verkligen radera det här?"
+  }
+}

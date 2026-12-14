@@ -94,7 +94,7 @@ export async function saveDay(
   return upsertEntry({ ...base, ...(draft.hours !== null ? { paidHoursOverride: draft.hours } : {}) }, db);
 }
 
-const ENTRY_OPTION_KEYS = ['breakPlacement', 'breakStartTime', 'absencePlanning'] as const;
+const ENTRY_OPTION_KEYS = ['breakPlacement', 'breakStartTime', 'absencePlanning', 'allowances', 'plannedStartIso', 'plannedEndIso'] as const;
 export type EntryOptions = Partial<Pick<CalendarEntry, (typeof ENTRY_OPTION_KEYS)[number]>>;
 
 /** Set (or, with undefined, clear) an entry's break placement / jakso planning options. */
@@ -144,4 +144,89 @@ export async function saveIncomeBeforePeriod(
     { ...rest, profileId, start: period.start, end: period.end, ...(amount !== null ? { incomeEarnedBeforePeriod: amount } : {}) },
     db,
   );
+}
+
+// ---------------------------------------------------------------------------
+// Bulk shift entry (rotation brush, calendar import)
+// ---------------------------------------------------------------------------
+
+export interface BulkShift {
+  date: string;
+  startIso: string;
+  endIso: string;
+  unpaidBreakMinutes?: number;
+  notes?: string;
+}
+
+export interface BulkResult {
+  added: number;
+  replaced: number;
+  /** Days left alone because they already had an entry. */
+  skipped: number;
+}
+
+/**
+ * Add shifts in one transaction. A day that already has entries is skipped,
+ * or with `replace` its entries are deleted first. Several shifts on one day
+ * in the input are all added.
+ */
+export async function addShifts(shifts: BulkShift[], replace: boolean, db: KilahtiDB = getDb()): Promise<BulkResult> {
+  const result: BulkResult = { added: 0, replaced: 0, skipped: 0 };
+  if (shifts.length === 0) return result;
+  const dates = [...new Set(shifts.map((s) => s.date))].sort();
+  await db.transaction('rw', db.entries, async () => {
+    const existing = await db.entries.where('date').between(dates[0], dates[dates.length - 1], true, true).toArray();
+    const byDate = new Map<string, CalendarEntry[]>();
+    for (const e of existing) byDate.set(e.date, [...(byDate.get(e.date) ?? []), e]);
+    const cleared = new Set<string>();
+    for (const s of shifts) {
+      const old = byDate.get(s.date) ?? [];
+      if (old.length > 0 && !cleared.has(s.date)) {
+        if (!replace) {
+          result.skipped += 1;
+          continue;
+        }
+        await db.entries.bulkDelete(old.map((e) => e.id));
+        cleared.add(s.date);
+        result.replaced += 1;
+      }
+      await db.entries.put({
+        id: newId(),
+        date: s.date,
+        type: 'WORK_SHIFT',
+        startIso: s.startIso,
+        endIso: s.endIso,
+        unpaidBreakMinutes: Math.max(0, Math.round(s.unpaidBreakMinutes ?? 0)),
+        ...(s.notes ? { notes: s.notes } : {}),
+      });
+      result.added += 1;
+    }
+  });
+  return result;
+}
+
+/** A shift from a template on `date`. */
+export function templateShift(date: string, tpl: { startTime: string; endTime: string; unpaidBreakMinutes: number }): BulkShift {
+  const { startIso, endIso } = shiftIsoRange(date, tpl.startTime, tpl.endTime);
+  return { date, startIso, endIso, unpaidBreakMinutes: tpl.unpaidBreakMinutes };
+}
+
+/** Set (or with null clear) the planned roster times of a shift. */
+export async function savePlannedTimes(entry: CalendarEntry, planned: { start: string; end: string } | null, db: KilahtiDB = getDb()): Promise<void> {
+  const { plannedStartIso: _s, plannedEndIso: _e, ...rest } = entry;
+  if (!planned) {
+    await upsertEntry(rest, db);
+    return;
+  }
+  const { startIso, endIso } = shiftIsoRange(entry.date, planned.start, planned.end);
+  await upsertEntry({ ...rest, plannedStartIso: startIso, plannedEndIso: endIso }, db);
+}
+
+/** Set (or with null clear) the tax-free allowances of a shift. */
+export async function saveAllowances(entry: CalendarEntry, allowances: CalendarEntry['allowances'] | null, db: KilahtiDB = getDb()): Promise<void> {
+  const { allowances: _a, ...rest } = entry;
+  const clean = allowances
+    ? Object.fromEntries(Object.entries(allowances).filter(([, v]) => v !== undefined && v !== 0 && v !== null))
+    : {};
+  await upsertEntry(Object.keys(clean).length > 0 ? { ...rest, allowances: clean } : rest, db);
 }

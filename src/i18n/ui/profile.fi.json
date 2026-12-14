@@ -87,5 +87,11 @@
   "kta": "Keskituntiansio (KTA) €/h",
   "ktaHint": "Valinnainen. Käytetään tuntipalkkaisen sairausajan ja lomapalkan laskentaan peruspalkan sijaan.",
   "paydayOffset": "Palkanmaksu, päivää jakson jälkeen",
-  "paydayOffsetHint": "Esim. 15, jos kuukauden palkka maksetaan seuraavan kuun 15. päivä. Maksut ja verovuosi määräytyvät maksupäivän mukaan."
+  "paydayOffsetHint": "Esim. 15, jos kuukauden palkka maksetaan seuraavan kuun 15. päivä. Maksut ja verovuosi määräytyvät maksupäivän mukaan.",
+  "benefits": "Luontoisedut",
+  "benefitKind": "Etu",
+  "benefitValue": "Verotusarvo €/kk",
+  "benefitRemove": "Poista",
+  "benefitAdd": "Lisää luontoisetu",
+  "benefitHint": "Luontoisetu kasvattaa ennakonpidätyksen ja eläkemaksun perustetta, mutta sitä ei makseta rahana. Esim. puhelinetu 20 €/kk (2027)."
 }

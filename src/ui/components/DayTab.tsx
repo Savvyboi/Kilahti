@@ -13,6 +13,7 @@ import { removeEntry, saveDay, saveEntryNotes, saveEntryOptions, type DayDraft, 
 import { usePaneeli } from '../model/PaneeliContext';
 import { holidayMap } from './CalendarModel';
 import { DayTimeline } from './DayTimeline';
+import { ShiftExtras } from './ShiftExtras';
 import { makeLabelFn } from './PanelLabels';
 import { lineBasis, primaryEntry } from './PanelModel';
 
@@ -409,6 +410,9 @@ export function DayTab() {
           </div>
           {primary?.type === 'WORK_SHIFT' && (primary.unpaidBreakMinutes ?? 0) > 0 && (
             <BreakOptions key={primary.id} entry={primary} onSave={saveOptions} />
+          )}
+          {primary?.type === 'WORK_SHIFT' && (
+            <ShiftExtras key={`${primary.id}:${primary.startIso}:${primary.endIso}`} entry={primary} onError={() => setSaveError(true)} />
           )}
         </>
       )}

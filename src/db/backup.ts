@@ -4,7 +4,8 @@
  */
 import { z } from 'zod';
 import { isValidIsoDate } from '../engine/isoDate';
-import type { CalendarEntry, UserProfile } from '../engine/types';
+import { TesSchemaZ } from '../engine/tes/schema';
+import type { CalendarEntry, TesSchema, UserProfile } from '../engine/types';
 import type { KilahtiDB, PayPeriod, ShiftTemplate } from './database';
 
 export const BACKUP_APP_ID = 'kilahti';
@@ -20,13 +21,15 @@ export interface BackupFile {
   payPeriods: PayPeriod[];
   shiftTemplates: ShiftTemplate[];
   settings: Record<string, unknown>;
+  /** User-made TES definitions (Oma sopimus). Optional: older backups have none. */
+  customTes?: TesSchema[];
 }
 
 export type ImportMode = 'replace' | 'merge';
 
 export interface ImportResult {
   mode: ImportMode;
-  counts: { profiles: number; entries: number; payPeriods: number; shiftTemplates: number; settings: number };
+  counts: { profiles: number; entries: number; payPeriods: number; shiftTemplates: number; settings: number; customTes: number };
 }
 
 /** Thrown when a backup cannot be imported. `issues` holds readable messages. */
@@ -75,6 +78,7 @@ export const userProfileSchema = z.object({
   taxCard: taxCardSchema.optional(),
   unionFeeRate: fraction.optional(),
   unionFeeFixedEur: nonNegative.optional(),
+  fringeBenefits: z.array(z.object({ kind: z.enum(['LUNCH', 'PHONE', 'BIKE', 'OTHER']), monthlyValue: nonNegative })).optional(),
 }) satisfies z.ZodType<UserProfile>;
 
 export const calendarEntrySchema = z.object({
@@ -83,10 +87,19 @@ export const calendarEntrySchema = z.object({
   type: z.enum(['WORK_SHIFT', 'SICK_LEAVE', 'ANNUAL_LEAVE', 'PAID_ABSENCE', 'UNPAID_LEAVE']),
   startIso: z.string().optional(),
   endIso: z.string().optional(),
+  plannedStartIso: z.string().optional(),
+  plannedEndIso: z.string().optional(),
   unpaidBreakMinutes: nonNegative.optional(),
   breakPlacement: z.enum(['AUTO', 'START', 'MIDDLE', 'END', 'AT']).optional(),
   breakStartTime: hhmm.optional(),
   absencePlanning: z.enum(['PLANNED', 'UNPLANNED']).optional(),
+  allowances: z
+    .object({
+      km: nonNegative.optional(),
+      perDiem: z.enum(['PARTIAL', 'FULL']).optional(),
+      meals: z.number().int().min(0).max(2).optional(),
+    })
+    .optional(),
   paidHoursOverride: nonNegative.optional(),
   notes: z.string().optional(),
 }) satisfies z.ZodType<CalendarEntry>;
@@ -128,6 +141,7 @@ export const backupFileSchema = z.object({
   payPeriods: z.array(payPeriodSchema),
   shiftTemplates: z.array(shiftTemplateSchema),
   settings: z.record(z.string(), z.unknown()),
+  customTes: z.array(TesSchemaZ).optional(),
 });
 
 // ---------------------------------------------------------------------------
@@ -137,14 +151,15 @@ export const backupFileSchema = z.object({
 export async function exportBackup(db: KilahtiDB): Promise<BackupFile> {
   return db.transaction(
     'r',
-    [db.profiles, db.entries, db.payPeriods, db.shiftTemplates, db.settings],
+    [db.profiles, db.entries, db.payPeriods, db.shiftTemplates, db.settings, db.customTes],
     async () => {
-      const [profiles, entries, payPeriods, shiftTemplates, settingRows] = await Promise.all([
+      const [profiles, entries, payPeriods, shiftTemplates, settingRows, customTes] = await Promise.all([
         db.profiles.toArray(),
         db.entries.orderBy('date').toArray(),
         db.payPeriods.toArray(),
         db.shiftTemplates.toArray(),
         db.settings.toArray(),
+        db.customTes.toArray(),
       ]);
       const settings: Record<string, unknown> = {};
       for (const row of settingRows) settings[row.key] = row.value;
@@ -157,6 +172,7 @@ export async function exportBackup(db: KilahtiDB): Promise<BackupFile> {
         payPeriods,
         shiftTemplates,
         settings,
+        ...(customTes.length > 0 ? { customTes } : {}),
       } satisfies BackupFile;
     },
   );
@@ -233,7 +249,7 @@ export async function importBackup(
 
   await db.transaction(
     'rw',
-    [db.profiles, db.entries, db.payPeriods, db.shiftTemplates, db.settings],
+    [db.profiles, db.entries, db.payPeriods, db.shiftTemplates, db.settings, db.customTes],
     async () => {
       if (mode === 'replace') {
         await Promise.all([
@@ -242,8 +258,10 @@ export async function importBackup(
           db.payPeriods.clear(),
           db.shiftTemplates.clear(),
           db.settings.clear(),
+          db.customTes.clear(),
         ]);
       }
+      if (backup.customTes) await db.customTes.bulkPut(backup.customTes);
       await db.profiles.bulkPut(backup.profiles);
       await db.entries.bulkPut(backup.entries);
       await db.payPeriods.bulkPut(backup.payPeriods);
@@ -260,6 +278,7 @@ export async function importBackup(
       payPeriods: backup.payPeriods.length,
       shiftTemplates: backup.shiftTemplates.length,
       settings: settingRows.length,
+      customTes: backup.customTes?.length ?? 0,
     },
   };
 }

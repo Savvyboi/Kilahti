@@ -184,6 +184,7 @@ export function Header() {
   const { t } = useTranslation();
   const locale = useAppStore((s) => s.locale);
   const setLocale = useAppStore((s) => s.setLocale);
+  const openTools = useAppStore((s) => s.openTools);
   const { period } = usePaneeli();
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -242,6 +243,9 @@ export function Header() {
           <LockIcon size={16} />
           {t('ui.shell.local')}
         </span>
+        <button type="button" className="btn btn-quiet" onClick={() => openTools()}>
+          {t('ui.shell.tools')}
+        </button>
         <button
           type="button"
           className="btn btn-quiet hdr-backup-wide"
@@ -265,6 +269,9 @@ export function Header() {
         <div className="segc" role="group" aria-label={t('ui.shell.language')}>
           <button type="button" lang="fi" aria-pressed={locale === 'fi'} onClick={() => pickLocale('fi')}>
             FI
+          </button>
+          <button type="button" lang="sv" aria-pressed={locale === 'sv'} onClick={() => pickLocale('sv')}>
+            SV
           </button>
           <button type="button" lang="en" aria-pressed={locale === 'en'} onClick={() => pickLocale('en')}>
             EN

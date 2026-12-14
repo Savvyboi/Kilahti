@@ -58,6 +58,8 @@ export interface UserProfile {
   /** Fraction of gross, e.g. 0.013. Mutually exclusive with unionFeeFixedEur. */
   unionFeeRate?: number;
   unionFeeFixedEur?: number;
+  /** Fringe benefits: raise taxable pay without being paid in cash. */
+  fringeBenefits?: FringeBenefit[];
 }
 
 export type CalendarEntryType =
@@ -66,6 +68,24 @@ export type CalendarEntryType =
   | 'ANNUAL_LEAVE'
   | 'PAID_ABSENCE'
   | 'UNPAID_LEAVE';
+
+export interface EntryAllowances {
+  /** Kilometres driven with an own car on work trips. */
+  km?: number;
+  /** Daily allowance (päiväraha): over 6 h (PARTIAL) or over 10 h (FULL). */
+  perDiem?: 'PARTIAL' | 'FULL';
+  /** Meal allowances (ateriakorvaus) when no per diem is paid: 0, 1 or 2. */
+  meals?: number;
+}
+
+export type FringeBenefitKind = 'LUNCH' | 'PHONE' | 'BIKE' | 'OTHER';
+
+/** A fringe benefit (luontoisetu): taxable value, not paid in cash. */
+export interface FringeBenefit {
+  kind: FringeBenefitKind;
+  /** Taxable value per month, EUR (e.g. phone 20). */
+  monthlyValue: number;
+}
 
 export type BreakPlacement = 'AUTO' | 'START' | 'MIDDLE' | 'END' | 'AT';
 export type AbsencePlanning = 'PLANNED' | 'UNPLANNED';
@@ -81,6 +101,12 @@ export interface CalendarEntry {
   /** ISO 8601 with offset, e.g. 2026-03-28T22:00:00+02:00. Required for WORK_SHIFT. */
   startIso?: string;
   endIso?: string;
+  /**
+   * Roster (suunniteltu) times, when they differ from what was worked: then
+   * `startIso` / `endIso` are the actual (toteuma) times, which are paid.
+   */
+  plannedStartIso?: string;
+  plannedEndIso?: string;
   unpaidBreakMinutes?: number;
   /**
    * Where the unpaid break lies in the shift. Omitted or 'AUTO': outside bonus
@@ -98,6 +124,8 @@ export interface CalendarEntry {
    * UNPLANNED for SICK_LEAVE, PLANNED for other absences.
    */
   absencePlanning?: AbsencePlanning;
+  /** Tax-free travel reimbursements for the day, paid with the wage. */
+  allowances?: EntryAllowances;
   /** For SICK_LEAVE / ANNUAL_LEAVE / PAID_ABSENCE (e.g. 7.5h). */
   paidHoursOverride?: number;
   notes?: string;
@@ -218,6 +246,11 @@ export interface TesSchema {
    * not covered here. Slices must not overlap.
    */
   payTables?: PayTableSlice[];
+  /**
+   * The TES pays arkipyhäkorvaus (pay for a public holiday on a weekday that
+   * shortens the week). Omitted: unknown, shown as something to check.
+   */
+  midweekHolidayCompensation?: boolean;
 }
 
 export interface PayTableSlice {
@@ -296,7 +329,9 @@ export type PayslipLineCategory =
   | 'BONUS'
   | 'SUNDAY'
   | 'OVERTIME'
-  | 'PERSONAL';
+  | 'PERSONAL'
+  | 'REIMBURSEMENT'
+  | 'BENEFIT';
 
 export interface PayslipLine {
   /** Stable machine key, e.g. 'base', 'bonus.evening', 'overtime.50'. */
@@ -305,7 +340,7 @@ export interface PayslipLine {
   labelKey: string;
   category: PayslipLineCategory;
   quantity?: number; // hours, days, etc.
-  unit?: 'h' | 'd' | 'month';
+  unit?: 'h' | 'd' | 'month' | 'km';
   rate?: number; // EUR per unit
   amount: number; // EUR
 }
@@ -323,9 +358,16 @@ export interface Payslip {
   baseRate: ResolvedBaseRate;
   lines: PayslipLine[];
   grossPay: number;
+  /** Tax-free reimbursements (km, per diem, meals): paid on top of net pay. */
+  reimbursements?: PayslipLine[];
+  /** Fringe benefits: taxable value, not paid in cash. */
+  benefits?: PayslipLine[];
+  /** grossPay + benefits: the base for withholding and contributions. */
+  taxableGross?: number;
   /** Present only when deductions were requested/possible. */
   deductions?: DeductionLine[];
   totalDeductions?: number;
+  /** Cash paid: gross - deductions + reimbursements. */
   netPay?: number;
   workedMinutes: number;
   warnings: Array<{ code: string; messageKey: string; entryId?: string; date?: string }>;

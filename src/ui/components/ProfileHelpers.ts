@@ -9,6 +9,8 @@ import { resolveBaseRate } from '../../engine/payTableResolver';
 import type {
   AgeGroup,
   EmploymentType,
+  FringeBenefit,
+  FringeBenefitKind,
   Region,
   ResolvedBaseRate,
   TesSchema,
@@ -37,7 +39,7 @@ function round(n: number, decimals: number): number {
 export function numberToInput(n: number | undefined | null, locale: UiLocale, max = 2): string {
   if (n === undefined || n === null || !Number.isFinite(n)) return '';
   const s = String(round(n, max));
-  return locale === 'fi' ? s.replace('.', ',') : s;
+  return locale === 'en' ? s : s.replace('.', ',');
 }
 
 /** Fraction (0.185) to percent input text ("18,5"). Undefined gives ''. */
@@ -154,6 +156,8 @@ export interface ProfileDraft {
   birthDate: string;
   kta: string;
   paydayOffset: string;
+  /** Fringe benefits: kind and monthly taxable value as typed. */
+  benefits: Array<{ kind: FringeBenefitKind; value: string }>;
   personalBonus: string;
   responsibilityBonus: string;
   override: string;
@@ -179,6 +183,7 @@ export type DraftField =
   | 'birthDate'
   | 'kta'
   | 'paydayOffset'
+  | 'benefits'
   | 'taxBase'
   | 'taxAdditional'
   | 'taxLimit'
@@ -203,6 +208,7 @@ export function profileToDraft(profile: UserProfile, period: PayPeriodConfig, lo
     birthDate: profile.birthDate ?? '',
     kta: numberToInput(profile.ktaHourlyRate, locale),
     paydayOffset: period.paydayOffsetDays ? String(period.paydayOffsetDays) : '',
+    benefits: (profile.fringeBenefits ?? []).map((b) => ({ kind: b.kind, value: numberToInput(b.monthlyValue, locale) })),
     personalBonus: numberToInput(profile.personalBonusEur, locale),
     responsibilityBonus: numberToInput(profile.responsibilityBonusEur, locale),
     override: numberToInput(profile.manualBaseRateOverride, locale),
@@ -288,6 +294,13 @@ export function evaluateDraft(draft: ProfileDraft): DraftResult {
     else errors.birthDate = 'invalid';
   }
 
+  const fringeBenefits: FringeBenefit[] = [];
+  for (const b of draft.benefits) {
+    const r = parseMoneyInput(b.value);
+    if (!r.ok) errors.benefits = r.error;
+    else if (r.value !== null && r.value > 0) fringeBenefits.push({ kind: b.kind, monthlyValue: r.value });
+  }
+
   let paydayOffsetDays: number | undefined;
   const po = draft.paydayOffset.trim();
   if (po !== '') {
@@ -355,6 +368,7 @@ export function evaluateDraft(draft: ProfileDraft): DraftResult {
     ageGroup: draft.ageGroup,
     birthDate,
     ktaHourlyRate,
+    fringeBenefits: fringeBenefits.length > 0 ? fringeBenefits : undefined,
     personalBonusEur,
     responsibilityBonusEur,
     manualBaseRateOverride,

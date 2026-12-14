@@ -88,7 +88,19 @@
     "amount": "Summa",
     "baseRate": "Tuntipalkka",
     "noEntries": "Valitulle kaudelle ei ole merkintöjä.",
-    "unpaidLeave": "Palkaton vapaa"
+    "unpaidLeave": "Palkaton vapaa",
+    "reimbursement": {
+      "km": "Kilometrikorvaus (veroton)",
+      "partialPerDiem": "Osapäiväraha (veroton)",
+      "fullPerDiem": "Kokopäiväraha (veroton)",
+      "meal": "Ateriakorvaus (veroton)"
+    },
+    "benefit": {
+      "lunch": "Ravintoetu (verotusarvo)",
+      "phone": "Puhelinetu (verotusarvo)",
+      "bike": "Polkupyöräetu (verotusarvo)",
+      "other": "Muu luontoisetu (verotusarvo)"
+    }
   },
   "deduction": {
     "title": "Vähennykset",

@@ -10,9 +10,9 @@ import { isValidIsoDate } from '../engine/isoDate';
 import { createStore } from 'zustand/vanilla';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 
-export type UiLocale = 'fi' | 'en';
+export type UiLocale = 'fi' | 'sv' | 'en';
 
-export const UI_LOCALES: readonly UiLocale[] = ['fi', 'en'];
+export const UI_LOCALES: readonly UiLocale[] = ['fi', 'sv', 'en'];
 /** Tabs of the Paneeli data panel: Päivä / Jakso / Tarkistus. */
 export type PanelTab = 'day' | 'period' | 'check';
 export const PANEL_TABS: readonly PanelTab[] = ['day', 'period', 'check'];
@@ -30,7 +30,13 @@ export interface AppStateData {
   panelTab: PanelTab;
   /** Profile / TES side sheet. */
   isProfileSheetOpen: boolean;
+  /** Tool shown in the tools sheet, or null when it is closed. */
+  toolsSheet: ToolId | null;
 }
+
+/** Tools in the tools sheet. */
+export type ToolId = 'templates' | 'calendarFile' | 'annualLeave' | 'customTes';
+export const TOOL_IDS: readonly ToolId[] = ['templates', 'calendarFile', 'annualLeave', 'customTes'];
 
 export interface AppActions {
   setLocale: (locale: UiLocale) => void;
@@ -44,6 +50,8 @@ export interface AppActions {
   setPanelTab: (tab: PanelTab) => void;
   openProfileSheet: () => void;
   closeProfileSheet: () => void;
+  openTools: (tool?: ToolId) => void;
+  closeTools: () => void;
   /** Reset session state (keeps locale). */
   resetSession: () => void;
 }
@@ -131,6 +139,7 @@ export function getInitialAppState(now: Date = new Date()): AppStateData {
     selectedDate: null,
     panelTab: 'day',
     isProfileSheetOpen: false,
+    toolsSheet: null,
   };
 }
 
@@ -161,6 +170,8 @@ function buildStore(storage: StateStorage) {
       },
       openProfileSheet: () => set({ isProfileSheetOpen: true }),
       closeProfileSheet: () => set({ isProfileSheetOpen: false }),
+      openTools: (tool) => set((s) => ({ toolsSheet: tool && TOOL_IDS.includes(tool) ? tool : (s.toolsSheet ?? TOOL_IDS[0]) })),
+      closeTools: () => set({ toolsSheet: null }),
       resetSession: () => {
         const { locale } = get();
         set({ ...getInitialAppState(), locale });

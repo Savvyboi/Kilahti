@@ -12,6 +12,7 @@ import type {
   CalendarEntryType,
   EmployerPayslipLine,
   Locale,
+  TesSchema,
   UserProfile,
 } from '../engine/types';
 
@@ -69,7 +70,7 @@ export type SettingValue<K extends string> = K extends keyof KnownSettings
 // ---------------------------------------------------------------------------
 
 export const DEFAULT_DB_NAME = 'kilahti';
-export const DB_SCHEMA_VERSION = 1;
+export const DB_SCHEMA_VERSION = 2;
 
 /** Seeded into `shiftTemplates` the first time the database is created. */
 export const DEFAULT_SHIFT_TEMPLATES: readonly ShiftTemplate[] = Object.freeze([
@@ -84,16 +85,19 @@ export class KilahtiDB extends Dexie {
   payPeriods!: EntityTable<PayPeriod, 'id'>;
   shiftTemplates!: EntityTable<ShiftTemplate, 'id'>;
   settings!: EntityTable<SettingRecord, 'key'>;
+  /** User-made TES definitions (Oma sopimus), validated with the TES schema. */
+  customTes!: EntityTable<TesSchema, 'id'>;
 
   constructor(name: string = DEFAULT_DB_NAME, options?: DexieOptions) {
     super(name, options);
-    this.version(DB_SCHEMA_VERSION).stores({
+    this.version(1).stores({
       profiles: 'id',
       entries: 'id, date, type',
       payPeriods: 'id, profileId, start, end',
       shiftTemplates: 'id, name',
       settings: 'key',
     });
+    this.version(2).stores({ customTes: 'id' });
     this.on('populate', (tx: Transaction) => {
       // Fire-and-forget is correct here: Dexie waits for the populate tx.
       void tx.table('shiftTemplates').bulkAdd(DEFAULT_SHIFT_TEMPLATES.map((t) => ({ ...t })));
@@ -301,4 +305,23 @@ export async function setSetting<K extends string>(
 
 export function deleteSetting(key: string, db: KilahtiDB = getDb()): Promise<void> {
   return db.settings.delete(key);
+}
+
+// ---------------------------------------------------------------------------
+// Custom TES (Oma sopimus)
+// ---------------------------------------------------------------------------
+
+export async function listCustomTes(db: KilahtiDB = getDb()): Promise<TesSchema[]> {
+  const rows = await db.customTes.toArray();
+  return rows.sort((a, b) => a.name.fi.localeCompare(b.name.fi, 'fi'));
+}
+
+/** Insert or replace a custom TES. The caller validates it with `parseTes` first. */
+export async function saveCustomTes(tes: TesSchema, db: KilahtiDB = getDb()): Promise<TesSchema> {
+  await db.customTes.put(tes);
+  return tes;
+}
+
+export function deleteCustomTes(id: string, db: KilahtiDB = getDb()): Promise<void> {
+  return db.customTes.delete(id);
 }

@@ -1,0 +1,39 @@
+/**
+ * Tools sheet: shift templates and rotation, calendar files, the holiday
+ * credit year tracker and the custom TES builder.
+ */
+import { useTranslation } from 'react-i18next';
+import { TOOL_IDS, useAppStore, type ToolId } from '../../store/useAppStore';
+import { Sheet } from './Sheet';
+import { AnnualLeaveTool } from './tools/AnnualLeaveTool';
+import { CalendarFileTool } from './tools/CalendarFileTool';
+import { CustomTesTool } from './tools/CustomTesTool';
+import { TemplatesTool } from './tools/TemplatesTool';
+
+const TOOLS: Record<ToolId, () => React.JSX.Element | null> = {
+  templates: TemplatesTool,
+  calendarFile: CalendarFileTool,
+  annualLeave: AnnualLeaveTool,
+  customTes: CustomTesTool,
+};
+
+export function ToolsSheet() {
+  const { t } = useTranslation();
+  const tool = useAppStore((s) => s.toolsSheet);
+  const openTools = useAppStore((s) => s.openTools);
+  const close = useAppStore((s) => s.closeTools);
+  if (!tool) return null;
+  const Tool = TOOLS[tool];
+  return (
+    <Sheet eyebrow={t('ui.tools.eyebrow')} title={t(`ui.tools.names.${tool}`)} onClose={close} wide>
+      <nav className="tools-tabs" aria-label={t('ui.tools.eyebrow')}>
+        {TOOL_IDS.map((id) => (
+          <button key={id} type="button" className="typeb" aria-pressed={id === tool} onClick={() => openTools(id)}>
+            {t(`ui.tools.names.${id}`)}
+          </button>
+        ))}
+      </nav>
+      <Tool key={tool} />
+    </Sheet>
+  );
+}

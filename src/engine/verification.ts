@@ -30,9 +30,12 @@
  * the sum of differences of earnings rows that exist on both sides.
  */
 import type {
+  CalendarEntry,
   DeductionLine,
   EmployerPayslipLine,
   Payslip,
+  PayslipLine,
+  TesSchema,
   VerificationResult,
   VerificationRow,
 } from './types';
@@ -97,6 +100,7 @@ export function verifyPayslip(
     else calcByKey.set(key, { key, labelKey, amount, synthetic });
   };
   for (const l of calculated.lines) addCalc(l.key, l.amount, l.labelKey, false);
+  for (const l of [...(calculated.benefits ?? []), ...(calculated.reimbursements ?? [])]) addCalc(l.key, l.amount, l.labelKey, false);
   addCalc('gross', calculated.grossPay, 'payslip.gross', true);
   for (const d of calculated.deductions ?? []) addCalc(d.key, d.amount, d.labelKey, false);
   if (calculated.netPay !== undefined && calculated.netPay !== null) {
@@ -187,7 +191,7 @@ export function computeTotalDifference(rows: VerificationRow[]): number {
 // Dispute message
 // ---------------------------------------------------------------------------
 
-export type DisputeLocale = 'fi' | 'en';
+export type DisputeLocale = 'fi' | 'en' | 'sv';
 
 export const FALLBACK_LABELS: Record<DisputeLocale, Record<string, string>> = {
   fi: {
@@ -240,23 +244,51 @@ export const FALLBACK_LABELS: Record<DisputeLocale, Record<string, string>> = {
     unemployment: 'Unemployment insurance contribution',
     union: 'Union membership fee',
   },
+  sv: {
+    base: 'Grundlön',
+    'bonus.evening': 'Kvällstillägg',
+    'bonus.night': 'Nattillägg',
+    'bonus.saturday': 'Lördagstillägg',
+    'bonus.saturdayEveningSundayRate': 'Lördagskväll med söndagsersättning',
+    'bonus.eveningSunday': 'Söndagens kvällstillägg',
+    'bonus.nightSunday': 'Söndagens nattillägg',
+    sunday: 'Söndagsersättning',
+    personalBonus: 'Personligt tillägg',
+    responsibilityBonus: 'Ansvarstillägg',
+    unpaidLeave: 'Oavlönad frånvaro',
+    'overtime.50': 'Övertid 50 %',
+    'overtime.100': 'Övertid 100 %',
+    sick: 'Lön för sjukdomstid',
+    holiday: 'Semesterlön',
+    holidayBonus: 'Semesterpenning',
+    paidAbsence: 'Avlönad frånvaro',
+    gross: 'Bruttolön',
+    net: 'Nettolön',
+    withholding: 'Förskottsinnehållning',
+    tyel: 'Arbetspensionsavgift (ArPL)',
+    unemployment: 'Arbetslöshetsförsäkringspremie',
+    union: 'Medlemsavgift till fackförbundet',
+  },
 };
 
-/** Format EUR: fi '1 234,56 €', en '€1,234.56'. Negative values get a leading '-'. */
+/** Finnish number and date style: Finnish and Finland-Swedish. */
+const nordic = (locale: DisputeLocale) => locale !== 'en';
+
+/** Format EUR: fi/sv '1 234,56 €', en '€1,234.56'. Negative values get a leading '-'. */
 export function formatEur(amount: number, locale: DisputeLocale, signed = false): string {
   const d = dec(amount).toDecimalPlaces(2);
   const negative = d.isNegative() && !d.isZero();
   const [intPart, frac] = d.abs().toFixed(2).split('.');
-  const sep = locale === 'fi' ? ' ' : ',';
+  const sep = nordic(locale) ? ' ' : ',';
   const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
-  const body = locale === 'fi' ? `${grouped},${frac} €` : `€${grouped}.${frac}`;
+  const body = nordic(locale) ? `${grouped},${frac} €` : `€${grouped}.${frac}`;
   const sign = negative ? '-' : signed && !d.isZero() ? '+' : '';
   return `${sign}${body}`;
 }
 
 function formatNumber(n: number, locale: DisputeLocale): string {
   const s = dec(n).toDecimalPlaces(2).toString();
-  return locale === 'fi' ? s.replace('.', ',') : s;
+  return nordic(locale) ? s.replace('.', ',') : s;
 }
 
 const EN_MONTHS = [
@@ -274,7 +306,7 @@ export function formatPeriod(start: string, end: string, locale: DisputeLocale):
   const s = parseIsoDate(start);
   const e = parseIsoDate(end);
   const sameYear = s.y === e.y;
-  if (locale === 'fi') {
+  if (nordic(locale)) {
     const startStr = sameYear ? `${s.d}.${s.m}.` : `${s.d}.${s.m}.${s.y}`;
     return `${startStr}–${e.d}.${e.m}.${e.y}`;
   }
@@ -299,7 +331,7 @@ function labelFor(row: VerificationRow, input: DisputeMessageInput): string {
 function quantityNote(row: VerificationRow, payslip: Payslip, locale: DisputeLocale): string {
   const line = payslip.lines.find((l) => l.key === row.key);
   if (!line || line.quantity === undefined || !line.unit || line.unit === 'month') return '';
-  const unit = line.unit === 'h' ? 'h' : locale === 'fi' ? 'pv' : 'd';
+  const unit = line.unit === 'h' ? 'h' : line.unit === 'km' ? 'km' : locale === 'fi' ? 'pv' : locale === 'sv' ? 'dgr' : 'd';
   return ` (${formatNumber(line.quantity, locale)} ${unit})`;
 }
 
@@ -327,6 +359,41 @@ function describeRowEn(row: VerificationRow, label: string, qty: string): string
   }
 }
 
+function describeRowSv(row: VerificationRow, label: string, qty: string): string {
+  const eur = (n: number, signed = false) => formatEur(n, 'sv', signed);
+  switch (row.status) {
+    case 'MISSING_ON_PAYSLIP':
+      return `- ${label}${qty}: saknas på lönespecifikationen, min egen uträkning ${eur(row.calculated!)}`;
+    case 'NOT_CALCULATED':
+      return `- ${label}: ${eur(row.employer!)} på lönespecifikationen, men jag hittar inte raden i min egen uträkning – kan ni berätta vad den grundar sig på?`;
+    default:
+      return `- ${label}${qty}: min uträkning ${eur(row.calculated!)}, lönespecifikationen ${eur(row.employer!)}, skillnad ${eur(row.difference, true)}`;
+  }
+}
+
+function disputeMessageSv(input: DisputeMessageInput, period: string, discrepancies: VerificationRow[], totalAbs: string, sign: Dec): string {
+  const recipient = input.recipient ?? 'payroll';
+  const lines: string[] = ['Hej,', ''];
+  lines.push(
+    recipient === 'shopSteward'
+      ? `jag skulle behöva din hjälp med min lönespecifikation. Jag har gått igenom lönespecifikationen för ${period} och jämfört den med min egen uträkning enligt kollektivavtalet. Jag hittade följande skillnader:`
+      : `jag har gått igenom min lönespecifikation för ${period} och jämfört den med min egen uträkning enligt kollektivavtalet. Jag hittade följande skillnader:`,
+    '',
+  );
+  for (const row of discrepancies) lines.push(describeRowSv(row, labelFor(row, input), quantityNote(row, input.payslip, 'sv')));
+  lines.push('');
+  if (sign.lt(0)) lines.push(`Enligt min uträkning verkar sammanlagt ${totalAbs} saknas i lönen.`);
+  else if (sign.gt(0)) lines.push(`Enligt min uträkning är lönespecifikationens summa sammanlagt ${totalAbs} högre än min egen uträkning.`);
+  lines.push(
+    recipient === 'shopSteward'
+      ? 'Kan du hjälpa mig att reda ut saken med löneräkningen och vid behov begära en rättelse?'
+      : 'Kan ni kontrollera saken och vid behov rätta skillnaden i nästa lönebetalning, eller berätta hur beloppen har räknats ut?',
+  );
+  lines.push('', 'Tack på förhand!', '', 'Med vänliga hälsningar');
+  if (input.employeeName) lines.push(input.employeeName);
+  return lines.join('\n');
+}
+
 /**
  * Builds a polite, copy-pasteable message to payroll (default) or a shop
  * steward listing every non-OK verification row. When there are no
@@ -341,6 +408,13 @@ export function generateDisputeMessage(input: DisputeMessageInput): string {
   const total = result.totalDifference;
   const totalAbs = formatEur(Math.abs(total), locale);
   const sign = dec(total);
+
+  if (locale === 'sv') {
+    if (discrepancies.length === 0) {
+      return `Lönespecifikationen för ${period} stämmer med min egen uträkning (tolerans ±${formatEur(result.toleranceEur, 'sv')}). Inga skillnader hittades.`;
+    }
+    return disputeMessageSv(input, period, discrepancies, totalAbs, sign);
+  }
 
   if (locale === 'fi') {
     if (discrepancies.length === 0) {
@@ -408,4 +482,219 @@ export function generateDisputeMessage(input: DisputeMessageInput): string {
   lines.push('', 'Thank you in advance!', '', 'Best regards');
   if (input.employeeName) lines.push(input.employeeName);
   return lines.join('\n');
+}
+
+// ---------------------------------------------------------------------------
+// Dispute dossier
+// ---------------------------------------------------------------------------
+
+/** One day's own lines (from a per-day calculation) and its entries. */
+export interface DossierDay {
+  date: string;
+  entries: CalendarEntry[];
+  lines: PayslipLine[];
+}
+
+export interface DossierInput extends DisputeMessageInput {
+  tes?: TesSchema;
+  /** Payday, YYYY-MM-DD. */
+  paymentDate?: string;
+  days: DossierDay[];
+}
+
+const DOSSIER_TEXT: Record<DisputeLocale, Record<string, string>> = {
+  fi: {
+    title: 'PALKKALASKELMAN TARKISTUS – SELVITYS',
+    period: 'Palkkajakso',
+    payday: 'Maksupäivä',
+    tes: 'Työehtosopimus',
+    valid: 'voimassa',
+    rate: 'Palkkaperuste',
+    summary: 'Yhteenveto',
+    calc: 'oma laskelma',
+    employer: 'palkkalaskelma',
+    diff: 'erotus',
+    total: 'Erotus yhteensä',
+    basis: 'Peruste',
+    days: 'Päivät',
+    noDays: 'Lasketaan viikon tai työaikajakson tunneista, ei yksittäisistä päivistä.',
+    missing: 'puuttuu palkkalaskelmasta',
+    notCalc: 'ei omassa laskelmassa',
+    none: 'Eroja ei löytynyt.',
+    sunday: 'sunnuntai- ja pyhätyön korotus {{pct}} % tuntipalkasta',
+    overtime: 'ylityö: yli {{daily}} h vuorokaudessa (ensimmäiset {{first}} h +50 %, sitten +100 %) ja yli {{weekly}} h viikossa (+50 %)',
+    overtimePeriod: 'jaksotyön ylityö: yli {{threshold}} h jaksossa',
+    base: 'peruspalkka {{rate}} €/{{unit}}',
+    footer: 'Laskelma on Kilahdella tehty arvio henkilökohtaista tarkistusta varten, eikä se ole oikeudellisesti sitova. Tarkista kohdat työehtosopimuksen tekstistä.',
+    weekdays: 'ma,ti,ke,to,pe,la,su',
+    holidays: 'myös pyhäpäivinä',
+    perHour: '€/h',
+    percent: '% tuntipalkasta',
+  },
+  en: {
+    title: 'PAYSLIP CHECK – DOSSIER',
+    period: 'Pay period',
+    payday: 'Payday',
+    tes: 'Collective agreement',
+    valid: 'valid',
+    rate: 'Pay basis',
+    summary: 'Summary',
+    calc: 'my calculation',
+    employer: 'payslip',
+    diff: 'difference',
+    total: 'Total difference',
+    basis: 'Basis',
+    days: 'Days',
+    noDays: 'Counted from the hours of the week or work period, not from single days.',
+    missing: 'missing from the payslip',
+    notCalc: 'not in my calculation',
+    none: 'No discrepancies found.',
+    sunday: 'Sunday and public holiday increase {{pct}} % of the hourly pay',
+    overtime: 'overtime: over {{daily}} h a day (first {{first}} h +50 %, then +100 %) and over {{weekly}} h a week (+50 %)',
+    overtimePeriod: 'period-based overtime: over {{threshold}} h in a work period',
+    base: 'base pay {{rate}} €/{{unit}}',
+    footer: 'This is an estimate made with Kilahti for personal checking and is not legally binding. Check each item against the text of the collective agreement.',
+    weekdays: 'Mon,Tue,Wed,Thu,Fri,Sat,Sun',
+    holidays: 'also on public holidays',
+    perHour: '€/h',
+    percent: '% of hourly pay',
+  },
+  sv: {
+    title: 'GRANSKNING AV LÖNESPECIFIKATION – UTREDNING',
+    period: 'Löneperiod',
+    payday: 'Betalningsdag',
+    tes: 'Kollektivavtal',
+    valid: 'i kraft',
+    rate: 'Lönegrund',
+    summary: 'Sammanfattning',
+    calc: 'min uträkning',
+    employer: 'lönespecifikationen',
+    diff: 'skillnad',
+    total: 'Skillnad sammanlagt',
+    basis: 'Grund',
+    days: 'Dagar',
+    noDays: 'Räknas utgående från veckans eller arbetsperiodens timmar, inte enskilda dagar.',
+    missing: 'saknas på lönespecifikationen',
+    notCalc: 'inte i min uträkning',
+    none: 'Inga skillnader hittades.',
+    sunday: 'förhöjning för sön- och helgdagsarbete {{pct}} % av timlönen',
+    overtime: 'övertid: över {{daily}} h per dygn (de första {{first}} h +50 %, sedan +100 %) och över {{weekly}} h per vecka (+50 %)',
+    overtimePeriod: 'övertid i periodarbete: över {{threshold}} h per period',
+    base: 'grundlön {{rate}} €/{{unit}}',
+    footer: 'Uträkningen är en uppskattning gjord med Kilahti för egen granskning och är inte juridiskt bindande. Kontrollera punkterna mot kollektivavtalets text.',
+    weekdays: 'mån,tis,ons,tors,fre,lör,sön',
+    holidays: 'även på helgdagar',
+    perHour: '€/h',
+    percent: '% av timlönen',
+  },
+};
+
+function fill(template: string, vars: Record<string, string>): string {
+  return template.replace(/\{\{(\w+)\}\}/g, (_, k: string) => vars[k] ?? '');
+}
+
+function hhmmOf(iso: string): string {
+  // Wall-clock time as written in the stored ISO string (Helsinki offset).
+  return iso.slice(11, 16);
+}
+
+function fmtDay(date: string, locale: DisputeLocale): string {
+  const { y, m, d } = parseIsoDate(date);
+  const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  const wd = DOSSIER_TEXT[locale].weekdays.split(',')[(dow + 6) % 7];
+  return nordic(locale) ? `${wd} ${d}.${m}.${y}` : `${wd} ${d} ${EN_MONTHS[m - 1]} ${y}`;
+}
+
+/** The TES rule(s) behind a line key, in words; '' when there is no specific rule. */
+function ruleBasis(key: string, input: DossierInput): string {
+  const L = DOSSIER_TEXT[input.locale];
+  const tes = input.tes;
+  const n = (v: number) => formatNumber(v, input.locale);
+  if (key === 'base') {
+    const r = input.payslip.baseRate;
+    return fill(L.base, { rate: n(r.effectiveRate), unit: r.unit === 'MONTHLY' ? (input.locale === 'en' ? 'month' : input.locale === 'sv' ? 'mån' : 'kk') : 'h' });
+  }
+  if (!tes) return '';
+  if (key === 'sunday') return fill(L.sunday, { pct: n(tes.sundayMultiplier * 100) });
+  if (key.startsWith('overtime.')) {
+    const o = tes.overtime;
+    return `${fill(L.overtime, { daily: n(o.dailyThresholdHours), first: n(o.dailyFirstTierHours), weekly: n(o.weeklyThresholdHours) })}${
+      o.period2wThresholdHours || o.period3wThresholdHours
+        ? `; ${fill(L.overtimePeriod, { threshold: [o.period2wThresholdHours, o.period3wThresholdHours].filter(Boolean).map((x) => n(x!)).join(' / ') })}`
+        : ''
+    }`;
+  }
+  const rules = tes.bonusRules.filter((r) => r.nameKey === key);
+  if (rules.length === 0) return '';
+  const wd = L.weekdays.split(',');
+  return rules
+    .map((r) => {
+      const days = [...r.daysOfWeek].sort().map((d) => wd[d - 1]).join(', ');
+      const values = [...new Set(Object.values(r.valueByRegion))]
+        .map((v) => (r.type === 'FIXED_EUR' ? `${n(v)} ${L.perHour}` : `${n(v * 100)} ${L.percent}`))
+        .join(' / ');
+      return `${days} ${r.startTime}–${r.endTime}, ${values}${r.appliesOnPublicHoliday ? `, ${L.holidays}` : ''}`;
+    })
+    .join('; ');
+}
+
+/**
+ * A structured, printable dossier for a payslip dispute: header (period, TES,
+ * pay basis), then for every discrepancy the amounts, the TES rule behind the
+ * line and the shifts that earned it (date, time, hours, euros).
+ */
+export function generateDossier(input: DossierInput): string {
+  const { result, payslip, locale, tes } = input;
+  const L = DOSSIER_TEXT[locale];
+  const eur = (v: number, signed = false) => formatEur(v, locale, signed);
+  const out: string[] = [L.title, ''];
+  out.push(`${L.period}: ${formatPeriod(payslip.periodStart, payslip.periodEnd, locale)}`);
+  if (input.paymentDate) out.push(`${L.payday}: ${fmtDay(input.paymentDate, locale)}`);
+  if (tes) out.push(`${L.tes}: ${(locale === 'sv' ? tes.name.sv : undefined) ?? (locale === 'en' ? tes.name.en : tes.name.fi)} (${L.valid} ${formatPeriod(tes.validFrom, tes.validTo, locale)})`);
+  out.push(`${L.rate}: ${ruleBasis('base', input)}`);
+  if (input.employeeName) out.push(input.employeeName);
+  out.push('');
+
+  const discrepancies = result.rows.filter(isDiscrepancy);
+  out.push(`${L.summary.toUpperCase()}`);
+  if (discrepancies.length === 0) {
+    out.push(L.none);
+  } else {
+    out.push(`${L.total}: ${eur(result.totalDifference, true)}`);
+    out.push('');
+    discrepancies.forEach((row, i) => {
+      const label = labelFor(row, input);
+      const amounts =
+        row.status === 'MISSING_ON_PAYSLIP'
+          ? `${L.calc} ${eur(row.calculated!)}, ${L.missing}`
+          : row.status === 'NOT_CALCULATED'
+            ? `${L.employer} ${eur(row.employer!)}, ${L.notCalc}`
+            : `${L.calc} ${eur(row.calculated!)}, ${L.employer} ${eur(row.employer!)}, ${L.diff} ${eur(row.difference, true)}`;
+      out.push(`${i + 1}. ${label}${quantityNote(row, payslip, locale)}: ${amounts}`);
+      const basis = ruleBasis(row.key, input);
+      if (basis) out.push(`   ${L.basis}: ${basis}`);
+      const days = input.days
+        .map((d) => ({ d, lines: d.lines.filter((l) => l.key === row.key) }))
+        .filter((x) => x.lines.length > 0)
+        .sort((a, b) => a.d.date.localeCompare(b.d.date));
+      if (days.length > 0) {
+        out.push(`   ${L.days}:`);
+        for (const { d, lines } of days) {
+          const shifts = d.entries
+            .filter((e) => e.type === 'WORK_SHIFT' && e.startIso && e.endIso)
+            .map((e) => `${hhmmOf(e.startIso!)}–${hhmmOf(e.endIso!)}`)
+            .join(', ');
+          const qty = lines.reduce((a, l) => a + (l.quantity ?? 0), 0);
+          const amount = lines.reduce((a, l) => dec(a).plus(l.amount).toNumber(), 0);
+          const unit = lines[0].unit === 'd' ? (locale === 'fi' ? 'pv' : locale === 'sv' ? 'dgr' : 'd') : lines[0].unit ?? '';
+          out.push(`   - ${fmtDay(d.date, locale)}${shifts ? ` ${shifts}` : ''}: ${qty ? `${formatNumber(qty, locale)} ${unit}, ` : ''}${eur(amount)}`);
+        }
+      } else if (row.key.startsWith('overtime.')) {
+        out.push(`   ${L.noDays}`);
+      }
+      out.push('');
+    });
+  }
+  out.push(L.footer);
+  return out.join('\n');
 }

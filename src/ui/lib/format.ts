@@ -1,11 +1,19 @@
 /**
- * Number / date formatting for the UI. Finnish uses comma decimals and
- * "16.11.2026" dates; English uses "16 Nov 2026".
+ * Number / date formatting for the UI. Finnish and Finland Swedish use comma
+ * decimals and "16.11.2026" dates; English uses "16 Nov 2026".
  */
 import type { UiLocale } from '../../store/useAppStore';
 
+const INTL: Record<UiLocale, string> = { fi: 'fi-FI', sv: 'sv-FI', en: 'en-GB' };
+
+/** BCP 47 tag for Intl formatters. */
+export const intlLocale = (locale: UiLocale): string => INTL[locale];
+
+/** Finnish and Finland Swedish share the "Nordic" style: comma decimals, d.m.yyyy dates. */
+export const isNordic = (locale: UiLocale): boolean => locale !== 'en';
+
 const nf = (locale: UiLocale, min: number, max: number) =>
-  new Intl.NumberFormat(locale === 'fi' ? 'fi-FI' : 'en-GB', {
+  new Intl.NumberFormat(intlLocale(locale), {
     minimumFractionDigits: min,
     maximumFractionDigits: max,
     useGrouping: true,
@@ -46,20 +54,20 @@ const EN_MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug',
 export function fmtDayMonth(date: string, locale: UiLocale): string {
   const m = Number(date.slice(5, 7));
   const d = Number(date.slice(8, 10));
-  return locale === 'fi' ? `${d}.${m}.` : `${d} ${EN_MONTHS_SHORT[m - 1]}`;
+  return isNordic(locale) ? `${d}.${m}.` : `${d} ${EN_MONTHS_SHORT[m - 1]}`;
 }
 
 /** "16.11.2026" / "16 Nov 2026" */
 export function fmtDate(date: string, locale: UiLocale): string {
   const y = date.slice(0, 4);
-  return locale === 'fi' ? `${fmtDayMonth(date, locale)}${y}` : `${fmtDayMonth(date, locale)} ${y}`;
+  return isNordic(locale) ? `${fmtDayMonth(date, locale)}${y}` : `${fmtDayMonth(date, locale)} ${y}`;
 }
 
 /** "16.–29.11.2026" / "16–29 Nov 2026"; handles month/year crossings. */
 export function fmtRange(start: string, end: string, locale: UiLocale): string {
   const [sy, sm, sd] = start.split('-').map(Number);
   const [ey, em, ed] = end.split('-').map(Number);
-  if (locale === 'fi') {
+  if (isNordic(locale)) {
     if (sy !== ey) return `${sd}.${sm}.${sy}–${ed}.${em}.${ey}`;
     if (sm !== em) return `${sd}.${sm}.–${ed}.${em}.${ey}`;
     return `${sd}.–${ed}.${em}.${ey}`;
