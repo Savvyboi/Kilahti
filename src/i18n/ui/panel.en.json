@@ -142,5 +142,8 @@
   "docKind_dossier": "Dossier",
   "dossierHint": "An itemised account of each difference: the collective agreement rule and the shifts behind it. You can edit it before copying or printing.",
   "print": "Print",
-  "printBlocked": "The print window was blocked. Allow pop-ups for this page and try again."
+  "printBlocked": "The print window was blocked. Allow pop-ups for this page and try again.",
+  "mathFormula": "Formula",
+  "mathRule": "Agreement rule",
+  "mathPeriod": "Counted from the hours of the week or work period, not from single days."
 }

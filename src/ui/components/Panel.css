@@ -96,3 +96,10 @@
 .pn-dq{margin:0;padding:8px 12px;border:1px solid #D9A441;border-left-width:4px;border-radius:4px;background:#FFF7E6;font-size:12px;line-height:1.45;color:#3A352E}
 .pn-ytd{max-width:280px}
 .pn-caption{caption-side:top;text-align:left;font-size:12px;font-weight:600;color:#3A352E;padding:4px 0}
+
+.pn-linebtn{all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.pn-linebtn:focus-visible{outline:2px solid #1C1A17;outline-offset:2px}
+.pn-math td{background:#FFFDF8}
+.pn-mathbox{display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.45}
+.pn-mathbox p{margin:0}
+.pn-mathdays{margin:0;padding-left:16px;font-size:12px}

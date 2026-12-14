@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { Banners } from './ui/components/Banners';
 import { Calendar } from './ui/components/Calendar';
 import { DataPanel } from './ui/components/DataPanel';
 import { Footer } from './ui/components/Footer';
@@ -20,6 +21,7 @@ function Layout() {
       {ready ? (
         <div className="app-main">
           <div className="app-left">
+            <Banners />
             <Calendar />
             <Legend />
             <ProfileStrip />

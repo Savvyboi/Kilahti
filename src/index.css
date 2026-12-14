@@ -13,3 +13,7 @@
 
 html, body, #root { min-height: 100%; }
 body { margin: 0; background: #F4F0E6; }
+
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border:1px solid #1C1A17;border-radius:4px;background:#FFFDF8;padding:10px 12px;margin-bottom:12px}
+.banner p{margin:0;font-size:13px;line-height:1.45;flex:1 1 240px}
+.banner-actions{display:flex;gap:8px}

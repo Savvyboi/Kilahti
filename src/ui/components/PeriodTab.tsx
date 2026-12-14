@@ -1,7 +1,7 @@
 /**
  * Jakso tab: the whole pay period's payslip (lines, gross, deductions, net).
  */
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../store/useAppStore';
 import { fmtDate, fmtHours, fmtMoney, minutesToHours, parseDecimal } from '../lib/format';
@@ -9,6 +9,7 @@ import { saveIncomeBeforePeriod } from '../model/actions';
 import { usePaneeli } from '../model/PaneeliContext';
 import { makeLabelFn } from './PanelLabels';
 import { deductionBasis, lineBasis } from './PanelModel';
+import { LineMath } from './LineMath';
 import { PeriodNav } from './PeriodNav';
 
 export function PeriodTab() {
@@ -19,6 +20,7 @@ export function PeriodTab() {
   const label = makeLabelFn(t, i18n);
   const payslip = result.payslip;
   const units = { d: t('ui.panel.units.d'), month: t('ui.panel.units.month') };
+  const [openLine, setOpenLine] = useState<string | null>(null);
 
   const heading = (
     <>
@@ -85,15 +87,28 @@ export function PeriodTab() {
         <tbody>
           {payslip.lines.map((l, i) => {
             const basis = lineBasis(l, locale, units);
+            const open = openLine === l.key;
+            const detailsId = `pn-math-${i}`;
             return (
-              <tr key={`${l.key}-${i}`} className={result.flaggedKeys.has(l.key) ? 'fl' : undefined}>
-                <td>
-                  {label(l.labelKey, l.key)}
-                  {basis && <span className="mono pn-basis-inline">{basis}</span>}
-                </td>
-                <td className="mono pn-basis pn-nowrap">{basis}</td>
-                <td className="r mono">{fmtMoney(l.amount, locale)}</td>
-              </tr>
+              <Fragment key={`${l.key}-${i}`}>
+                <tr className={result.flaggedKeys.has(l.key) ? 'fl' : undefined}>
+                  <td>
+                    <button type="button" className="pn-linebtn" aria-expanded={open} aria-controls={open ? detailsId : undefined} onClick={() => setOpenLine(open ? null : l.key)}>
+                      {label(l.labelKey, l.key)}
+                    </button>
+                    {basis && <span className="mono pn-basis-inline">{basis}</span>}
+                  </td>
+                  <td className="mono pn-basis pn-nowrap">{basis}</td>
+                  <td className="r mono">{fmtMoney(l.amount, locale)}</td>
+                </tr>
+                {open && (
+                  <tr id={detailsId} className="pn-math">
+                    <td colSpan={3}>
+                      <LineMath lineKey={l.key} formula={basis ? `${basis} = ${fmtMoney(l.amount, locale)} €` : ''} />
+                    </td>
+                  </tr>
+                )}
+              </Fragment>
             );
           })}
           <tr className="tot">

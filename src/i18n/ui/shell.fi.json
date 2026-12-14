@@ -22,5 +22,12 @@
   "disclaimerShort": "arvioita, ei oikeudellisesti sitova",
   "importNoProfiles": "Varmuuskopiossa ei ollut profiilia, joten uusi oletusprofiili luotiin.",
   "tools": "Työkalut",
-  "person": "Henkilö"
+  "person": "Henkilö",
+  "demoTitle": "Esimerkkivuorot",
+  "demoText": "Ei vielä vuoroja. Kokeile Kilahtea esimerkkikuukaudella: mukana sunnuntaivuoro, ylityötä ja yön yli jatkuva yövuoro. Esimerkki tehdään omalle henkilölleen, ja sen voi poistaa Työkalut → Työnantaja -kohdasta.",
+  "demoButton": "Kokeile esimerkkivuoroilla",
+  "demoName": "Esimerkki",
+  "backupNudgeTitle": "Varmuuskopio",
+  "backupNudge": "Et ole tallentanut varmuuskopiota 30 päivään. Selain voi tyhjentää tiedot, jos sivulla ei käydä, joten tallenna JSON-tiedosto talteen.",
+  "later": "Myöhemmin"
 }

@@ -142,5 +142,8 @@
   "docKind_dossier": "Utredning",
   "dossierHint": "En specificerad utredning av varje skillnad: kollektivavtalets regel och skiften bakom den. Du kan redigera den innan du kopierar eller skriver ut.",
   "print": "Skriv ut",
-  "printBlocked": "Utskriftsfönstret blockerades. Tillåt popup-fönster för sidan och försök igen."
+  "printBlocked": "Utskriftsfönstret blockerades. Tillåt popup-fönster för sidan och försök igen.",
+  "mathFormula": "Uträkning",
+  "mathRule": "Avtalets regel",
+  "mathPeriod": "Räknas utgående från veckans eller arbetsperiodens timmar, inte enskilda dagar."
 }

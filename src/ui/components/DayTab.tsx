@@ -294,6 +294,8 @@ export function DayTab() {
         <input
           className="inp"
           inputMode={inputMode}
+          // Times can be typed with the number pad: 0730, 730 and 7 all work.
+          placeholder={f === 'brk' ? undefined : '0730'}
           autoComplete="off"
           value={draft.fields[f]}
           aria-invalid={draft.errors[f] ? true : undefined}
@@ -404,8 +406,8 @@ export function DayTab() {
             </div>
           )}
           <div className="pn-grid3">
-            {shiftInput('start', t('ui.panel.start'), 'text')}
-            {shiftInput('end', t('ui.panel.end'), 'text')}
+            {shiftInput('start', t('ui.panel.start'), 'numeric')}
+            {shiftInput('end', t('ui.panel.end'), 'numeric')}
             {shiftInput('brk', t('ui.panel.brk'), 'numeric')}
           </div>
           {primary?.type === 'WORK_SHIFT' && (primary.unpaidBreakMinutes ?? 0) > 0 && (

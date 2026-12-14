@@ -22,5 +22,12 @@
   "disclaimerShort": "estimates, not legally binding",
   "importNoProfiles": "The backup had no profile, so a new default profile was created.",
   "tools": "Tools",
-  "person": "Person"
+  "person": "Person",
+  "demoTitle": "Example shifts",
+  "demoText": "No shifts yet. Try Kilahti with an example month: a Sunday shift, overtime and a night shift past midnight. The example goes to a person of its own; remove it under Tools → Employer.",
+  "demoButton": "Try with example shifts",
+  "demoName": "Example",
+  "backupNudgeTitle": "Backup",
+  "backupNudge": "You have not saved a backup in 30 days. Browsers can clear data of sites you do not visit, so keep a JSON copy.",
+  "later": "Later"
 }
