@@ -168,5 +168,8 @@
   "msBankNote": "Note",
   "msBankAdd": "Add entry",
   "msBankRemove": "Remove",
-  "msBankInvalid": "Enter a date and the hours, e.g. 7,5 or -7,5."
+  "msBankInvalid": "Enter a date and the hours, e.g. 7,5 or -7,5.",
+  "msSoon": "Your pay step changes in under 30 days. Check that the raise shows on your next payslip.",
+  "msRequestLabel": "Request to your employer (copy and edit)",
+  "msRequest": "Hello,\n\nI would like to ask for a review of my working-hours term under chapter 1, section 11 a of the Employment Contracts Act. My contract sets a minimum of {{min}} hours a week, but over the last six months I have worked {{avg6}} hours a week on average (12-month average {{avg12}} h).\n\nCould we agree to raise the minimum hours to match the hours I actually work?\n\nBest regards"
 }

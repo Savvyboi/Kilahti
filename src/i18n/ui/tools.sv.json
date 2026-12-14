@@ -168,5 +168,8 @@
   "msBankNote": "Anteckning",
   "msBankAdd": "Lägg till post",
   "msBankRemove": "Ta bort",
-  "msBankInvalid": "Ange datum och timmar, t.ex. 7,5 eller -7,5."
+  "msBankInvalid": "Ange datum och timmar, t.ex. 7,5 eller -7,5.",
+  "msSoon": "Ditt lönesteg ändras om mindre än 30 dagar. Kontrollera att höjningen syns på nästa lönespecifikation.",
+  "msRequestLabel": "Begäran till arbetsgivaren (kopiera och redigera)",
+  "msRequest": "Hej,\n\njag ber om en granskning av mitt arbetstidsvillkor enligt 1 kap. 11 a § i arbetsavtalslagen. Mitt avtal har en minimiarbetstid på {{min}} timmar per vecka, men under de senaste sex månaderna har jag arbetat i medeltal {{avg6}} timmar per vecka (medeltal för 12 månader {{avg12}} h).\n\nKan vi komma överens om att höja minimitimmarna så att de motsvarar den faktiska arbetstiden?\n\nMed vänliga hälsningar"
 }

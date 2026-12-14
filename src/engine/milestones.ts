@@ -34,11 +34,16 @@ function addDays(date: string, n: number): string {
   return t.toISOString().slice(0, 10);
 }
 
+/** How many days ahead an experience step is announced. */
+export const EXPERIENCE_ALERT_DAYS = 30;
+
 export interface ExperienceStep {
   /** The profile's experience years look out of date: the next year was reached on or before asOf. */
   yearReached: boolean;
   /** Next pay-table step: years and the date it is reached, or null when there is no higher tier. */
   nextTier: { minYears: number; date: string; rate: number } | null;
+  /** The next step is reached within EXPERIENCE_ALERT_DAYS of asOf: check the next payslips. */
+  soon: boolean;
 }
 
 /** When the next kokemuslisä step of the profile's pay group is reached. Null without the date setting or a TES rate. */
@@ -49,12 +54,14 @@ export function experienceStep(profile: UserProfile, tes: TesSchema | undefined,
   if (!current) return null;
   const tiers = current.vaativuustaso.tiers;
   const higher = tiers.filter((t) => t.minYears > profile.experienceYears).sort((a, b) => a.minYears - b.minYears)[0];
+  const tierDate = higher ? addYears(next, higher.minYears - profile.experienceYears - 1) : null;
   return {
     yearReached: next <= asOf,
+    soon: tierDate !== null && tierDate <= addDays(asOf, EXPERIENCE_ALERT_DAYS),
     nextTier: higher
       ? {
           minYears: higher.minYears,
-          date: addYears(next, higher.minYears - profile.experienceYears - 1),
+          date: tierDate!,
           rate: resolveRegionValue(higher.ratesByRegion, profile.region, tes.regions) ?? 0,
         }
       : null,

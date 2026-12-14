@@ -168,5 +168,8 @@
   "msBankNote": "Selite",
   "msBankAdd": "Lisää kirjaus",
   "msBankRemove": "Poista",
-  "msBankInvalid": "Anna päivä ja tunnit, esim. 7,5 tai -7,5."
+  "msBankInvalid": "Anna päivä ja tunnit, esim. 7,5 tai -7,5.",
+  "msSoon": "Palkkaporras vaihtuu alle 30 päivän päästä. Tarkista, että korotus näkyy seuraavassa palkkalaskelmassa.",
+  "msRequestLabel": "Pyyntö työnantajalle (voit kopioida ja muokata)",
+  "msRequest": "Hei,\n\npyytäisin työsopimuslain 1 luvun 11 a §:n mukaista tarkastelua työaikaehdostani. Työsopimuksessani vähimmäistyöaika on {{min}} tuntia viikossa, mutta viimeisten kuuden kuukauden aikana olen tehnyt keskimäärin {{avg6}} tuntia viikossa (12 kuukauden keskiarvo {{avg12}} h).\n\nVoisimmeko sopia vähimmäistyöajan nostamisesta toteutunutta työaikaa vastaavaksi?\n\nYstävällisin terveisin"
 }

@@ -134,9 +134,11 @@ describe('milestones', () => {
   it('dates the next kokemuslisä step', () => {
     expect(experienceStep(profile({}), tes, '2026-12-14')).toBeNull();
     const s = experienceStep(profile({ milestones: { experienceNextYearDate: '2027-03-01' } }), tes, '2026-12-14');
-    expect(s).toEqual({ yearReached: false, nextTier: { minYears: 3, date: '2028-03-01', rate: 13 } });
+    expect(s).toEqual({ yearReached: false, soon: false, nextTier: { minYears: 3, date: '2028-03-01', rate: 13 } });
+    const close = experienceStep(profile({ experienceYears: 2, milestones: { experienceNextYearDate: '2027-01-10' } }), tes, '2026-12-14');
+    expect(close).toEqual({ yearReached: false, soon: true, nextTier: { minYears: 3, date: '2027-01-10', rate: 13 } });
     const top = experienceStep(profile({ experienceYears: 7, milestones: { experienceNextYearDate: '2026-12-01' } }), tes, '2026-12-14');
-    expect(top).toEqual({ yearReached: true, nextTier: null });
+    expect(top).toEqual({ yearReached: true, soon: false, nextTier: null });
   });
 
   it('averages weekly hours for the variable-hours review', () => {

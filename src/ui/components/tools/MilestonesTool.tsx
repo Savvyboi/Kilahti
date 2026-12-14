@@ -70,6 +70,7 @@ export function MilestonesTool() {
             {t('ui.tools.msNextTier', { years: step.nextTier.minYears, date: fmtDate(step.nextTier.date, locale), rate: fmtMoney(step.nextTier.rate, locale) })}
           </p>
         )}
+        {step?.soon && <p className="tools-err">{t('ui.tools.msSoon')}</p>}
         {step && !step.nextTier && <p className="tools-note">{t('ui.tools.msTopTier')}</p>}
         {!step && <p className="tools-note">{t('ui.tools.msExperienceHint')}</p>}
       </section>
@@ -97,7 +98,22 @@ export function MilestonesTool() {
         </div>
         {review.reviewDue && <p className="tools-err">{t('ui.tools.msReviewDue')}</p>}
         {review.aboveMinimum && (
-          <p className="tools-ok">{t('ui.tools.msAbove', { avg: fmtHours(review.avgWeekly6m, locale), min: fmtHours(review.contractMinWeeklyHours ?? 0, locale) })}</p>
+          <>
+            <p className="tools-ok">{t('ui.tools.msAbove', { avg: fmtHours(review.avgWeekly6m, locale), min: fmtHours(review.contractMinWeeklyHours ?? 0, locale) })}</p>
+            <label className="pn-hint" htmlFor="ms-request">
+              {t('ui.tools.msRequestLabel')}
+            </label>
+            <textarea
+              id="ms-request"
+              className="msg"
+              readOnly
+              value={t('ui.tools.msRequest', {
+                avg6: fmtHours(review.avgWeekly6m, locale),
+                avg12: fmtHours(review.avgWeekly12m, locale),
+                min: fmtHours(review.contractMinWeeklyHours ?? 0, locale),
+              })}
+            />
+          </>
         )}
       </section>
 
