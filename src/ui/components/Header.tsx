@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackupValidationError, exportBackup, importBackup, parseBackup, serializeBackup, type BackupFile } from '../../db/backup';
-import { getDb } from '../../db/database';
+import { getDb, setSetting } from '../../db/database';
 import { changeLocale } from '../../i18n';
 import { todayInHelsinki, useAppStore, type UiLocale } from '../../store/useAppStore';
 import { fmtDate, fmtRangeShort } from '../lib/format';
@@ -73,6 +73,7 @@ function BackupPopover({ id, onClose }: { id: string; onClose: () => void }) {
       const backup = await exportBackup(getDb());
       const file = `kilahti-${todayInHelsinki()}.json`;
       downloadText(file, serializeBackup(backup));
+      await setSetting('lastBackupAt', todayInHelsinki());
       setStatus({ kind: 'ok', text: t('ui.shell.exportDone', { file }) });
     } catch (err) {
       setStatus({ kind: 'error', text: t('ui.shell.exportError'), detail: errorDetail(err) });

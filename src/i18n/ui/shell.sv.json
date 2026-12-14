@@ -22,5 +22,12 @@
   "disclaimerShort": "uppskattningar, inte juridiskt bindande",
   "importNoProfiles": "Säkerhetskopian saknade profil, så en ny standardprofil skapades.",
   "tools": "Verktyg",
-  "person": "Person"
+  "person": "Person",
+  "demoTitle": "Exempelskift",
+  "demoText": "Inga skift ännu. Prova Kilahti med en exempelmånad: ett söndagsskift, övertid och ett nattskift över midnatt. Exemplet görs för en egen person och kan tas bort under Verktyg → Arbetsgivare.",
+  "demoButton": "Prova med exempelskift",
+  "demoName": "Exempel",
+  "backupNudgeTitle": "Säkerhetskopia",
+  "backupNudge": "Du har inte sparat en säkerhetskopia på 30 dagar. Webbläsare kan rensa data för sidor du inte besöker, så spara en JSON-kopia.",
+  "later": "Senare"
 }

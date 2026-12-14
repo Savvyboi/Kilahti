@@ -606,7 +606,7 @@ function fmtDay(date: string, locale: DisputeLocale): string {
 }
 
 /** The TES rule(s) behind a line key, in words; '' when there is no specific rule. */
-function ruleBasis(key: string, input: DossierInput): string {
+function ruleBasis(key: string, input: Pick<DossierInput, 'locale' | 'tes' | 'payslip'>): string {
   const L = DOSSIER_TEXT[input.locale];
   const tes = input.tes;
   const n = (v: number) => formatNumber(v, input.locale);
@@ -673,21 +673,11 @@ export function generateDossier(input: DossierInput): string {
       out.push(`${i + 1}. ${label}${quantityNote(row, payslip, locale)}: ${amounts}`);
       const basis = ruleBasis(row.key, input);
       if (basis) out.push(`   ${L.basis}: ${basis}`);
-      const days = input.days
-        .map((d) => ({ d, lines: d.lines.filter((l) => l.key === row.key) }))
-        .filter((x) => x.lines.length > 0)
-        .sort((a, b) => a.d.date.localeCompare(b.d.date));
+      const days = lineDays(row.key, input.days, locale);
       if (days.length > 0) {
         out.push(`   ${L.days}:`);
-        for (const { d, lines } of days) {
-          const shifts = d.entries
-            .filter((e) => e.type === 'WORK_SHIFT' && e.startIso && e.endIso)
-            .map((e) => `${hhmmOf(e.startIso!)}–${hhmmOf(e.endIso!)}`)
-            .join(', ');
-          const qty = lines.reduce((a, l) => a + (l.quantity ?? 0), 0);
-          const amount = lines.reduce((a, l) => dec(a).plus(l.amount).toNumber(), 0);
-          const unit = lines[0].unit === 'd' ? (locale === 'fi' ? 'pv' : locale === 'sv' ? 'dgr' : 'd') : lines[0].unit ?? '';
-          out.push(`   - ${fmtDay(d.date, locale)}${shifts ? ` ${shifts}` : ''}: ${qty ? `${formatNumber(qty, locale)} ${unit}, ` : ''}${eur(amount)}`);
+        for (const d of days) {
+          out.push(`   - ${d.label}${d.shifts ? ` ${d.shifts}` : ''}: ${d.quantity ? `${formatNumber(d.quantity, locale)} ${d.unit}, ` : ''}${eur(d.amount)}`);
         }
       } else if (row.key.startsWith('overtime.')) {
         out.push(`   ${L.noDays}`);
@@ -697,4 +687,49 @@ export function generateDossier(input: DossierInput): string {
   }
   out.push(L.footer);
   return out.join('\n');
+}
+
+export interface LineDay {
+  date: string;
+  /** Localised weekday and date, e.g. "ma 2.11.2026". */
+  label: string;
+  /** The day's shifts as "14:00–22:00, …". */
+  shifts: string;
+  quantity: number;
+  unit: string;
+  amount: number;
+}
+
+/** The days whose own lines include `key`, oldest first. */
+function lineDays(key: string, days: DossierDay[], locale: DisputeLocale): LineDay[] {
+  return days
+    .map((d) => ({ d, lines: d.lines.filter((l) => l.key === key) }))
+    .filter((x) => x.lines.length > 0)
+    .sort((a, b) => a.d.date.localeCompare(b.d.date))
+    .map(({ d, lines }) => ({
+      date: d.date,
+      label: fmtDay(d.date, locale),
+      shifts: d.entries
+        .filter((e) => e.type === 'WORK_SHIFT' && e.startIso && e.endIso)
+        .map((e) => `${hhmmOf(e.startIso!)}–${hhmmOf(e.endIso!)}`)
+        .join(', '),
+      quantity: lines.reduce((a, l) => dec(a).plus(l.quantity ?? 0).toNumber(), 0),
+      unit: lines[0].unit === 'd' ? (locale === 'fi' ? 'pv' : locale === 'sv' ? 'dgr' : 'd') : (lines[0].unit ?? ''),
+      amount: lines.reduce((a, l) => dec(a).plus(l.amount).toNumber(), 0),
+    }));
+}
+
+export interface LineExplanation {
+  /** The TES rule behind the line in words ('' when none). */
+  basis: string;
+  /** Days that earned the line. */
+  days: LineDay[];
+  /** The line comes from the week or work period as a whole (overtime), not single days. */
+  periodLevel: boolean;
+}
+
+/** "Show the math" for one payslip line: its rule and the days behind it. */
+export function explainLine(key: string, input: { payslip: Payslip; tes?: TesSchema; locale: DisputeLocale; days: DossierDay[] }): LineExplanation {
+  const days = lineDays(key, input.days, input.locale);
+  return { basis: ruleBasis(key, input), days, periodLevel: days.length === 0 && key.startsWith('overtime.') };
 }
