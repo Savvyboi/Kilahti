@@ -162,7 +162,7 @@ export function TextField({
   onChange: (v: string) => void;
   error?: FieldError | 'noRate';
   type?: 'text' | 'date';
-  inputMode?: 'decimal' | 'search';
+  inputMode?: 'decimal' | 'numeric' | 'search';
   disabled?: boolean;
   placeholder?: string;
   sans?: boolean;

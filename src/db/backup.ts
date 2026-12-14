@@ -68,6 +68,8 @@ export const userProfileSchema = z.object({
   responsibilityBonusEur: nonNegative.optional(),
   workingTimeModel: z.enum(['GENERAL', 'PERIOD_2W', 'PERIOD_3W']),
   ageGroup: z.enum(['UNDER_17', 'UNDER_18', '18_TO_64', '65_PLUS', 'OVER_TYEL_AGE']),
+  birthDate: isoDate.optional(),
+  ktaHourlyRate: z.number().positive().optional(),
   employmentStartDate: isoDate.optional(),
   jaksoStartDate: isoDate.optional(),
   taxCard: taxCardSchema.optional(),
@@ -82,6 +84,9 @@ export const calendarEntrySchema = z.object({
   startIso: z.string().optional(),
   endIso: z.string().optional(),
   unpaidBreakMinutes: nonNegative.optional(),
+  breakPlacement: z.enum(['AUTO', 'START', 'MIDDLE', 'END', 'AT']).optional(),
+  breakStartTime: hhmm.optional(),
+  absencePlanning: z.enum(['PLANNED', 'UNPLANNED']).optional(),
   paidHoursOverride: nonNegative.optional(),
   notes: z.string().optional(),
 }) satisfies z.ZodType<CalendarEntry>;

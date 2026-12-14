@@ -150,7 +150,10 @@
     "unionFeeConflict": "Jäsenmaksulle on annettu sekä prosentti että kiinteä summa. Käytetään prosenttia.",
     "invalidShiftTimes": "Vuoron ajat ovat virheelliset: lopun pitää olla alun jälkeen.",
     "monthlySalaryProrated": "Palkkajakso ei ole kokonainen kalenterikuukausi, joten kuukausipalkka on jaettu kalenteripäivien mukaan.",
-    "taxRatesFallback": "Tämän vuoden maksuprosentteja ei vielä ole Kilahdissa; lähimmän tunnetun vuoden prosentteja käytetään."
+    "taxRatesFallback": "Tämän vuoden maksuprosentteja ei vielä ole Kilahdissa; lähimmän tunnetun vuoden prosentteja käytetään.",
+    "breakOutsideShift": "Palkaton tauko ei mahdu vuoron sisään. Tarkista tauon aika.",
+    "invalidBirthDate": "Syntymäaika ei ole kelvollinen päivämäärä, joten ikäryhmää käytetään sen sijaan.",
+    "payTableChanged": "Työehtosopimuksen palkkataulukko vaihtuu tämän jakson aikana; jokainen vuoro hinnoitellaan sen päivän taulukolla."
   },
   "profile": {
     "title": "Profiili",

@@ -63,6 +63,7 @@ export const BonusRuleZ = z.strictObject({
   valueByRegion: RateRecordZ,
   appliesOnPublicHoliday: z.boolean(),
   excludeOnPublicHoliday: z.boolean().optional(),
+  includeInOvertimeBase: z.boolean().optional(),
 });
 
 export const OvertimeRulesZ = z.strictObject({
@@ -79,6 +80,7 @@ export const OvertimeRulesZ = z.strictObject({
   period3wFirstTierHours: NonNegNum.optional(),
   periodFirstTierMultiplier: NonNegNum.optional(),
   periodSecondTierMultiplier: NonNegNum.optional(),
+  periodPlannedAbsenceHoursPerWeekday: NonNegNum.optional(),
 });
 
 export const SickLeaveRulesZ = z.strictObject({
@@ -86,6 +88,12 @@ export const SickLeaveRulesZ = z.strictObject({
     .array(z.strictObject({ minMonths: NonNegNum, days: NonNegNum }))
     .min(1),
   waitingDayIfEmploymentUnderMonths: NonNegNum,
+});
+
+export const PayTableSliceZ = z.strictObject({
+  validFrom: IsoDateZ,
+  validTo: IsoDateZ,
+  vaativuustasot: z.array(VaativuustasoConfigZ).min(1),
 });
 
 const TesObjectZ = z.strictObject({
@@ -109,6 +117,7 @@ const TesObjectZ = z.strictObject({
   lomarahaRate: NonNegNum.optional(),
   dataQuality: z.enum(['partial', 'estimated']).optional(),
   defaultWorkingTimeModel: z.enum(['GENERAL', 'PERIOD_2W', 'PERIOD_3W']).optional(),
+  payTables: z.array(PayTableSliceZ).optional(),
 });
 
 type TesObject = z.infer<typeof TesObjectZ>;
@@ -166,8 +175,7 @@ function refineTes(tes: TesObject, ctx: Ctx): void {
     'job title',
   );
 
-  tes.vaativuustasot.forEach((v, vi) => {
-    const base: Path = ['vaativuustasot', vi, 'tiers'];
+  const checkTiers = (v: TesObject['vaativuustasot'][number], base: Path) => {
     if (v.tiers.length > 0 && v.tiers[0].minYears !== 0) {
       issue(ctx, [...base, 0, 'minYears'], `First tier of '${v.id}' must have minYears 0`);
     }
@@ -176,6 +184,30 @@ function refineTes(tes: TesObject, ctx: Ctx): void {
         issue(ctx, [...base, ti, 'minYears'], `Tiers of '${v.id}' must be sorted strictly ascending by minYears`);
       }
       checkRegionCoverage(ctx, tes.regions, t.ratesByRegion, [...base, ti, 'ratesByRegion']);
+    });
+  };
+  tes.vaativuustasot.forEach((v, vi) => checkTiers(v, ['vaativuustasot', vi, 'tiers']));
+
+  const mainIds = new Set(tes.vaativuustasot.map((v) => v.id));
+  const slices = tes.payTables ?? [];
+  slices.forEach((slice, si) => {
+    const base: Path = ['payTables', si];
+    if (slice.validFrom > slice.validTo) {
+      issue(ctx, [...base, 'validTo'], `validFrom (${slice.validFrom}) must be on or before validTo (${slice.validTo})`);
+    }
+    slices.forEach((other, oi) => {
+      if (oi > si && slice.validFrom <= other.validTo && other.validFrom <= slice.validTo) {
+        issue(ctx, ['payTables', oi, 'validFrom'], `Pay table ${oi} overlaps pay table ${si}`);
+      }
+    });
+    checkUnique(
+      ctx,
+      slice.vaativuustasot.map((v, i) => ({ id: v.id, path: [...base, 'vaativuustasot', i, 'id'] })),
+      'vaativuustaso',
+    );
+    slice.vaativuustasot.forEach((v, vi) => {
+      if (!mainIds.has(v.id)) issue(ctx, [...base, 'vaativuustasot', vi, 'id'], `Vaativuustaso '${v.id}' is not in the main pay table`);
+      checkTiers(v, [...base, 'vaativuustasot', vi, 'tiers']);
     });
   });
 

@@ -209,12 +209,22 @@ function SheetDialog({ profile, periodConfig }: { profile: UserProfile; periodCo
                   hint={t('ui.profile.jaksoStartHint')}
                 />
               )}
-              <SelectField
-                label={t('profile.ageGroup.label')}
-                value={draft.ageGroup}
-                onChange={(v) => set('ageGroup', v as AgeGroup)}
-                options={AGE_GROUPS.map((v) => ({ value: v, label: t(`profile.ageGroup.${v}`) }))}
+              <TextField
+                label={t('ui.profile.birthDate')}
+                type="date"
+                value={draft.birthDate}
+                onChange={(v) => set('birthDate', v)}
+                error={shownError('birthDate')}
+                hint={t('ui.profile.birthDateHint')}
               />
+              {draft.birthDate.trim() === '' && (
+                <SelectField
+                  label={t('profile.ageGroup.label')}
+                  value={draft.ageGroup}
+                  onChange={(v) => set('ageGroup', v as AgeGroup)}
+                  options={AGE_GROUPS.map((v) => ({ value: v, label: t(`profile.ageGroup.${v}`) }))}
+                />
+              )}
             </div>
 
             <div className="profile-ratebox" aria-live="polite">
@@ -285,6 +295,15 @@ function SheetDialog({ profile, periodConfig }: { profile: UserProfile; periodCo
                 value={draft.employmentStartDate}
                 onChange={(v) => set('employmentStartDate', v)}
                 error={shownError('employmentStartDate')}
+              />
+              <TextField
+                label={t('ui.profile.kta')}
+                value={draft.kta}
+                onChange={(v) => set('kta', v)}
+                inputMode="decimal"
+                placeholder={t('ui.profile.none')}
+                error={shownError('kta')}
+                hint={t('ui.profile.ktaHint')}
               />
             </div>
           </section>
@@ -376,6 +395,15 @@ function SheetDialog({ profile, periodConfig }: { profile: UserProfile; periodCo
                 error={shownError('periodAnchor')}
               />
             )}
+            <TextField
+              label={t('ui.profile.paydayOffset')}
+              value={draft.paydayOffset}
+              onChange={(v) => set('paydayOffset', v)}
+              inputMode="numeric"
+              placeholder="0"
+              error={shownError('paydayOffset')}
+              hint={t('ui.profile.paydayOffsetHint')}
+            />
             <p className="profile-small">{t('ui.profile.periodHint')}</p>
           </section>
         </div>

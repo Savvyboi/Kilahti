@@ -3,11 +3,25 @@
  */
 import { addDays, daysInMonth, diffDays } from './time';
 
-export type PayPeriodConfig =
+export type PayPeriodConfig = (
   | { kind: 'MONTH' }
   | { kind: 'HALF_MONTH' }
   /** Two-week periods; `anchor` is the first day of any one period (YYYY-MM-DD). */
-  | { kind: 'TWO_WEEKS'; anchor: string };
+  | { kind: 'TWO_WEEKS'; anchor: string }
+) & {
+  /**
+   * Payday (maksupäivä) as days after the period's last day; 0 or omitted: the
+   * last day itself. Statutory rates and the tax year follow the payday.
+   */
+  paydayOffsetDays?: number;
+};
+
+export const MAX_PAYDAY_OFFSET_DAYS = 60;
+
+/** The payday of a pay period. */
+export function paymentDateFor(range: DateRange, config: PayPeriodConfig): string {
+  return addDays(range.end, config.paydayOffsetDays ?? 0);
+}
 
 export const DEFAULT_PAY_PERIOD: PayPeriodConfig = { kind: 'TWO_WEEKS', anchor: '2026-01-05' };
 
@@ -51,7 +65,12 @@ export function inRange(date: string, range: DateRange): boolean {
 
 export function isPayPeriodConfig(v: unknown): v is PayPeriodConfig {
   if (!v || typeof v !== 'object') return false;
-  const o = v as { kind?: unknown; anchor?: unknown };
+  const o = v as { kind?: unknown; anchor?: unknown; paydayOffsetDays?: unknown };
+  if (
+    o.paydayOffsetDays !== undefined &&
+    !(Number.isInteger(o.paydayOffsetDays) && (o.paydayOffsetDays as number) >= 0 && (o.paydayOffsetDays as number) <= MAX_PAYDAY_OFFSET_DAYS)
+  )
+    return false;
   if (o.kind === 'MONTH' || o.kind === 'HALF_MONTH') return true;
   return o.kind === 'TWO_WEEKS' && typeof o.anchor === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.anchor);
 }

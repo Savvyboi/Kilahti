@@ -39,6 +39,17 @@ export interface UserProfile {
   responsibilityBonusEur?: number; // EUR/h (HOURLY) or EUR/month (MONTHLY)
   workingTimeModel: WorkingTimeModel;
   ageGroup: AgeGroup;
+  /**
+   * Date of birth (YYYY-MM-DD). When set, the TyEL and unemployment insurance age
+   * limits are worked out from it on each payment date and `ageGroup` is ignored.
+   */
+  birthDate?: string;
+  /**
+   * Keskituntiansio (KTA, average hourly earnings) from the payslip or the
+   * employer, EUR/h. Used for sick pay and holiday pay of hourly workers instead
+   * of the base hourly rate.
+   */
+  ktaHourlyRate?: number;
   /** Employment start date (YYYY-MM-DD); used for sick-leave waiting day rules. */
   employmentStartDate?: string;
   /** First day of any one jakso (YYYY-MM-DD) for PERIOD_2W / PERIOD_3W working time. */
@@ -56,6 +67,9 @@ export type CalendarEntryType =
   | 'PAID_ABSENCE'
   | 'UNPAID_LEAVE';
 
+export type BreakPlacement = 'AUTO' | 'START' | 'MIDDLE' | 'END' | 'AT';
+export type AbsencePlanning = 'PLANNED' | 'UNPLANNED';
+
 /**
  * Calendar entries are not tied to a profile: Kilahti is single-profile (the UI has
  * one active profile and no profile switcher), so every entry belongs to it.
@@ -68,6 +82,22 @@ export interface CalendarEntry {
   startIso?: string;
   endIso?: string;
   unpaidBreakMinutes?: number;
+  /**
+   * Where the unpaid break lies in the shift. Omitted or 'AUTO': outside bonus
+   * windows where the shift allows it (the most common payroll practice).
+   * 'START' / 'MIDDLE' / 'END': `unpaidBreakMinutes` at that point of the shift.
+   * 'AT': from `breakStartTime`.
+   */
+  breakPlacement?: BreakPlacement;
+  /** 'HH:mm' local start of the break, for breakPlacement 'AT'. */
+  breakStartTime?: string;
+  /**
+   * For absences in jaksotyö: whether the absence was known when the roster was
+   * made (PLANNED, e.g. annual leave) or came after it (UNPLANNED, e.g. sick
+   * leave). Decides how the jakso's overtime threshold is reduced. Default:
+   * UNPLANNED for SICK_LEAVE, PLANNED for other absences.
+   */
+  absencePlanning?: AbsencePlanning;
   /** For SICK_LEAVE / ANNUAL_LEAVE / PAID_ABSENCE (e.g. 7.5h). */
   paidHoursOverride?: number;
   notes?: string;
@@ -112,6 +142,13 @@ export interface BonusRule {
   appliesOnPublicHoliday: boolean;
   /** Rule never applies on public holidays even if the weekday matches. */
   excludeOnPublicHoliday?: boolean;
+  /**
+   * The bonus is part of the hourly pay that overtime premiums are computed on
+   * (korotusosan laskentaperuste). Default false: overtime premiums are computed
+   * on the base hourly rate only (Työaikalaki 872/2019 § 17), unless the TES says
+   * otherwise. Sunday pay never enters the overtime base.
+   */
+  includeInOvertimeBase?: boolean;
 }
 
 export interface OvertimeRules {
@@ -132,6 +169,13 @@ export interface OvertimeRules {
   period3wFirstTierHours?: number;
   periodFirstTierMultiplier?: number; // 0.5
   periodSecondTierMultiplier?: number; // 1.0
+  /**
+   * Keskeytynyt jakso: hours a PLANNED absence (known when the roster was made)
+   * takes off the jakso's overtime threshold per absent weekday (Mon–Fri, public
+   * holidays excluded). Default: standardWeeklyHours / 5. An UNPLANNED absence
+   * takes off the hours that were rostered for that day.
+   */
+  periodPlannedAbsenceHoursPerWeekday?: number;
 }
 
 export interface SickLeaveRules {
@@ -168,6 +212,19 @@ export interface TesSchema {
   dataQuality?: TesDataQuality;
   /** Working time model most employees under this TES have (jaksotyö agreements). */
   defaultWorkingTimeModel?: WorkingTimeModel;
+  /**
+   * Other pay tables of the same TES with their own validity, e.g. the table
+   * before or after a pay rise. `vaativuustasot` above is the table for any date
+   * not covered here. Slices must not overlap.
+   */
+  payTables?: PayTableSlice[];
+}
+
+export interface PayTableSlice {
+  validFrom: string; // YYYY-MM-DD
+  validTo: string; // YYYY-MM-DD inclusive
+  /** Same ids as the main table; a vaativuustaso missing here uses the main one. */
+  vaativuustasot: VaativuustasoConfig[];
 }
 
 export type TesDataQuality = 'partial' | 'estimated';
@@ -200,8 +257,11 @@ export interface ShiftSegment {
   /** 1 (Mon) .. 7 (Sun) */
   isoWeekday: number;
   isPublicHoliday: boolean;
-  /** Real elapsed minutes (DST-aware), after break deduction is applied proportionally. */
+  /** Real elapsed minutes (DST-aware), after the break deduction. */
   minutes: number;
+  /** The part of an explicitly placed break inside this segment, if any. */
+  breakStartIso?: string;
+  breakEndIso?: string;
 }
 
 export interface BonusAllocation {

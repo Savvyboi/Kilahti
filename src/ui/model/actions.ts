@@ -81,12 +81,27 @@ export async function saveDay(
     if (existing) await deleteEntry(existing.id, db);
     return null;
   }
-  const base = { id: existing?.id, date, type: draft.type, ...(draft.notes ? { notes: draft.notes } : {}) };
+  // Options set on the entry (break placement, jakso planning) stay while its type does.
+  const kept: Partial<CalendarEntry> = {};
+  if (existing?.type === draft.type) {
+    for (const k of ENTRY_OPTION_KEYS) if (existing[k] !== undefined) (kept as Record<string, unknown>)[k] = existing[k];
+  }
+  const base = { id: existing?.id, date, type: draft.type, ...kept, ...(draft.notes ? { notes: draft.notes } : {}) };
   if (draft.type === 'WORK_SHIFT') {
     const { startIso, endIso } = shiftIsoRange(date, draft.start, draft.end);
     return upsertEntry({ ...base, startIso, endIso, unpaidBreakMinutes: Math.max(0, Math.round(draft.breakMinutes)) }, db);
   }
   return upsertEntry({ ...base, ...(draft.hours !== null ? { paidHoursOverride: draft.hours } : {}) }, db);
+}
+
+const ENTRY_OPTION_KEYS = ['breakPlacement', 'breakStartTime', 'absencePlanning'] as const;
+export type EntryOptions = Partial<Pick<CalendarEntry, (typeof ENTRY_OPTION_KEYS)[number]>>;
+
+/** Set (or, with undefined, clear) an entry's break placement / jakso planning options. */
+export async function saveEntryOptions(entry: CalendarEntry, patch: EntryOptions, db: KilahtiDB = getDb()): Promise<void> {
+  const next: CalendarEntry = { ...entry, ...patch };
+  for (const k of ENTRY_OPTION_KEYS) if (next[k] === undefined) delete next[k];
+  await upsertEntry(next, db);
 }
 
 /** Set or clear the notes on one entry. */

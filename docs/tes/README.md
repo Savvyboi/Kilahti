@@ -22,3 +22,11 @@ Adds KVTES (`kvtes-2026`) and the Posti agreement (`viestinvalitys-logistiikka-t
 ## Batch 5: Ammattiliitto Pro
 
 Adds 32 agreements negotiated by Ammattiliitto Pro (89 TES files in total): 13 industry white-collar agreements, 11 service and finance agreements and 8 company agreements. Notes, duplicates and the agreements left out are in `b5-pro.md`.
+
+## Schema additions (roadmap phase 1)
+
+Optional fields a TES file can now use. None of the bundled files set them yet: each needs a check against the TES text before it is turned on.
+
+- `bonusRules[].includeInOvertimeBase` (default false): the bonus is part of the hourly pay the overtime premium (korotusosa) is computed on. The engine adds the bonus's average per worked hour in the pay period to the premium base. Sunday pay never enters it.
+- `overtime.periodPlannedAbsenceHoursPerWeekday` (default `standardWeeklyHours / 5`): hours a planned absence takes off a jakso's overtime threshold per absent weekday (keskeytynyt jakso). Unplanned absences take off the hours rostered for that day.
+- `payTables[]`: other pay tables of the same TES with `validFrom` / `validTo`, e.g. the table before or after a pay rise. Each slice lists vaativuustasot by the same ids as the main table; shifts are priced with the table in force on their date, and a pay period that straddles a change is split.

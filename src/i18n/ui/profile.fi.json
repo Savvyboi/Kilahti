@@ -81,5 +81,11 @@
   "dataQualityNote": {
     "partial": "Osa tämän TES:n palkanosista puuttuu mallista tai on toissijaisesta lähteestä, joten tulos voi olla liian pieni. Katso lähdetiedot.",
     "estimated": "Tämän TES:n luvut ovat arvioita ja voivat olla vanhentuneita. Vertaa niitä palkkalaskelmaasi."
-  }
+  },
+  "birthDate": "Syntymäaika",
+  "birthDateHint": "Valinnainen. Kun annettu, TyEL- ja työttömyysvakuutusmaksun ikärajat lasketaan siitä maksupäivän mukaan.",
+  "kta": "Keskituntiansio (KTA) €/h",
+  "ktaHint": "Valinnainen. Käytetään tuntipalkkaisen sairausajan ja lomapalkan laskentaan peruspalkan sijaan.",
+  "paydayOffset": "Palkanmaksu, päivää jakson jälkeen",
+  "paydayOffsetHint": "Esim. 15, jos kuukauden palkka maksetaan seuraavan kuun 15. päivä. Maksut ja verovuosi määräytyvät maksupäivän mukaan."
 }

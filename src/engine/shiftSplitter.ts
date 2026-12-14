@@ -19,7 +19,7 @@ const MINUTE_MS = 60_000;
 const MAX_SHIFT_MINUTES = 24 * 60;
 
 /** Why a shift could not be split. */
-export type ShiftErrorCode = 'missingShiftTimes' | 'invalidShiftTimes' | 'shiftTooLong';
+export type ShiftErrorCode = 'missingShiftTimes' | 'invalidShiftTimes' | 'shiftTooLong' | 'breakOutsideShift';
 
 /** Error thrown by `splitShift`; `code` maps to a payslip warning. */
 export class ShiftError extends Error {
@@ -110,10 +110,41 @@ function apportion(total: number, weights: number[]): number[] {
 }
 
 /**
+ * The unpaid break as an absolute interval [start, end) in ms, for an explicit
+ * `breakPlacement` (START / MIDDLE / END / AT). Null for AUTO or no break.
+ * AT: the break starts at `breakStartTime` on the shift's start date, or on the
+ * next day when that is before the shift start (night shifts).
+ */
+export function breakInterval(entry: CalendarEntry, start: number, end: number): [number, number] | null {
+  const placement = entry.breakPlacement ?? 'AUTO';
+  const minutes = Math.max(0, Math.round(entry.unpaidBreakMinutes ?? 0));
+  if (placement === 'AUTO' || minutes === 0) return null;
+  const len = minutes * MINUTE_MS;
+  if (len > end - start) throw new ShiftError('breakOutsideShift', `Shift ${entry.id}: the break is longer than the shift`);
+  if (placement === 'START') return [start, start + len];
+  if (placement === 'END') return [end - len, end];
+  if (placement === 'MIDDLE') {
+    // Centre the break, rounded to whole minutes from the start.
+    const offset = Math.floor((end - start - len) / 2 / MINUTE_MS) * MINUTE_MS;
+    return [start + offset, start + offset + len];
+  }
+  if (!entry.breakStartTime) throw new ShiftError('breakOutsideShift', `Shift ${entry.id}: breakStartTime is required`);
+  const [h, m] = parseHHmm(entry.breakStartTime);
+  const startDate = localDateOfMs(start);
+  let bs = localInstant(startDate, h, m);
+  if (bs < start) bs = localInstant(startDate, h + 24, m);
+  if (bs + len > end) throw new ShiftError('breakOutsideShift', `Shift ${entry.id}: the break is not inside the shift`);
+  return [bs, bs + len];
+}
+
+/**
  * Splits a WORK_SHIFT at every local midnight (Europe/Helsinki).
- * `unpaidBreakMinutes` is deducted proportionally to each segment's gross
- * length (largest remainder, so integer minutes sum exactly). A break longer
- * than the shift is clamped to the shift length.
+ * Breaks: with `breakPlacement` AUTO (default), `unpaidBreakMinutes` is deducted
+ * proportionally to each segment's gross length (largest remainder, so integer
+ * minutes sum exactly) and a break longer than the shift is clamped to the shift
+ * length. With an explicit placement the break is a real interval: each segment
+ * loses the minutes of the break that fall inside it, and the segment carries the
+ * break (`breakStartIso` / `breakEndIso`) so bonus windows skip it.
  */
 export function splitShift(
   entry: CalendarEntry,
@@ -143,6 +174,25 @@ export function splitShift(
     const segEnd = Math.min(end, nextLocalMidnight(localDate));
     raw.push({ start: cursor, end: segEnd, localDate, gross: Math.round((segEnd - cursor) / MINUTE_MS) });
     cursor = segEnd;
+  }
+
+  const brk = breakInterval(entry, start, end);
+  if (brk) {
+    return raw.map((s) => {
+      const bs = Math.max(s.start, brk[0]);
+      const be = Math.min(s.end, brk[1]);
+      const inSeg = be > bs ? Math.round((be - bs) / MINUTE_MS) : 0;
+      return {
+        entryId: entry.id,
+        startIso: toHelsinkiIso(s.start),
+        endIso: toHelsinkiIso(s.end),
+        localDate: s.localDate,
+        isoWeekday: isoWeekdayOf(s.localDate),
+        isPublicHoliday: isPublicHoliday(s.localDate),
+        minutes: s.gross - inSeg,
+        ...(inSeg > 0 ? { breakStartIso: toHelsinkiIso(bs), breakEndIso: toHelsinkiIso(be) } : {}),
+      };
+    });
   }
 
   const grossTotal = raw.reduce((a, s) => a + s.gross, 0);
@@ -203,7 +253,8 @@ function isEligible(rule: BonusRule, seg: ShiftSegment): boolean {
  * For each segment and rule, computes the minutes of the segment inside the
  * rule's local window and the resulting bonus amount.
  *
- * Break handling: the unpaid break is assumed to be taken outside the rule's
+ * Break handling: a break placed explicitly on the segment (`breakStartIso`) is
+ * taken out of every window it overlaps. Otherwise the unpaid break is assumed to be taken outside the rule's
  * window where the shift allows it, as payroll normally does. So for each shift
  * and rule the bonus minutes are the window overlap, capped at the shift's net
  * (paid) minutes, shared by the rules with the same nameKey; the cap is used up
@@ -252,9 +303,16 @@ export function allocateBonuses(
         if (remaining <= 0) break;
         if (!isEligible(rule, seg)) continue;
         let overlapMs = 0;
+        const bs = seg.breakStartIso ? parseInstant(seg.breakStartIso, 'break start') : 0;
+        const be = seg.breakEndIso ? parseInstant(seg.breakEndIso, 'break end') : 0;
         for (const [ws, we] of ruleWindows(rule, seg.localDate)) {
-          const o = Math.min(end, we) - Math.max(start, ws);
-          if (o > 0) overlapMs += o;
+          const a = Math.max(start, ws);
+          const b = Math.min(end, we);
+          if (b <= a) continue;
+          overlapMs += b - a;
+          // An explicitly placed break inside the window earns no bonus.
+          const ob = Math.min(b, be) - Math.max(a, bs);
+          if (ob > 0) overlapMs -= ob;
         }
         const minutes = Math.min(Math.round(overlapMs / MINUTE_MS), remaining);
         if (minutes <= 0) continue;

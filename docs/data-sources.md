@@ -66,9 +66,12 @@ No open, machine-readable dataset of Finnish TES pay tables was found.
 | Item | 2026 | 2027 | Ages | Source |
 |---|---|---|---|---|
 | TyEL employee | 7.30 % | 7.30 % | from month after 17 to 68/69/70 by birth year | Vero decision, TELA |
-| Unemployment insurance (employee) | 0.89 % | 0.74 % | 18–64 | HE 187/2026, Vero |
+| Unemployment insurance (employee) | 0.89 % | 0.74 % (osaomistaja 0.35 %) | from the month after the 18th birthday to the month of the 65th | HE 187/2026, Vero, Työllisyysrahasto |
+| TyEL lower limit | 71.72 €/month | 74.27 €/month | | Varma, Ilmarinen (checked 2026-12-14) |
 | Päivärahamaksu | 0.88 % (0 under €17,255/yr) | 0.82 % (0 under €17,870/yr) | 16–67 | **Already inside the tax card %**; do not deduct separately |
 | Sairaanhoitomaksu | 1.10 % | 1.11 % | all | Inside the tax card % |
+
+Contributions and the tax year follow the payday (maksupäivä), not the work date.
 
 Yearly source: Vero's decision on withholding percentage calculation ("ennakonpidätysprosenttien laskentaperusteista palkkatuloa varten"), published around 20 November (2027: VH/4933/00.01.00/2026). Older payslips (2025 and earlier) need the 53–62 TyEL rate of 8.65 %.
 

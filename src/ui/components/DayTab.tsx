@@ -4,12 +4,12 @@
  */
 import { useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { CalendarEntry, CalendarEntryType } from '../../engine/types';
+import type { AbsencePlanning, BreakPlacement, CalendarEntry, CalendarEntryType } from '../../engine/types';
 import type { ShiftTemplate } from '../../db/database';
 import { useAppStore } from '../../store/useAppStore';
 import { fmtDate, fmtDayMonth, fmtHours, fmtMoney, parseDecimal } from '../lib/format';
 import { addDays, isoToHhmm, isoWeekday, minutesFromDayStart, normalizeHhmm, shiftIsoRange } from '../lib/time';
-import { removeEntry, saveDay, saveEntryNotes, type DayDraft } from '../model/actions';
+import { removeEntry, saveDay, saveEntryNotes, saveEntryOptions, type DayDraft, type EntryOptions } from '../model/actions';
 import { usePaneeli } from '../model/PaneeliContext';
 import { holidayMap } from './CalendarModel';
 import { DayTimeline } from './DayTimeline';
@@ -53,6 +53,71 @@ const tplLetter = (tpl: ShiftTemplate) => (tpl.name.trim()[0] ?? '?').toUpperCas
 const DEFAULT_TEMPLATE_IDS = new Set(['default-morning', 'default-evening', 'default-night']);
 const DEFAULT_TEMPLATE_NAMES = new Set(['Aamuvuoro 07–15', 'Iltavuoro 14–22', 'Yövuoro 22–06']);
 const hhmmShort = (hhmm: string) => (hhmm.endsWith(':00') ? hhmm.slice(0, 2) : hhmm);
+
+const BREAK_PLACEMENTS: BreakPlacement[] = ['AUTO', 'START', 'MIDDLE', 'END', 'AT'];
+const ABSENCE_PLANNING: AbsencePlanning[] = ['PLANNED', 'UNPLANNED'];
+
+/** Break timing for a shift with an unpaid break; saved on change / blur. */
+function BreakOptions({ entry, onSave }: { entry: CalendarEntry; onSave: (p: EntryOptions) => void }) {
+  const { t } = useTranslation();
+  const placement = entry.breakPlacement ?? 'AUTO';
+  const [time, setTime] = useState(entry.breakStartTime ?? '');
+  const [bad, setBad] = useState(false);
+  const commitTime = () => {
+    const v = normalizeHhmm(time);
+    setBad(v === null);
+    if (v === null) return;
+    setTime(v);
+    if (v !== entry.breakStartTime) onSave({ breakPlacement: 'AT', breakStartTime: v });
+  };
+  return (
+    <div className="pn-grid3">
+      <label className="fld">
+        {t('ui.panel.breakPlacement.label')}
+        <select
+          className="inp"
+          value={placement}
+          onChange={(e) => {
+            const p = e.target.value as BreakPlacement;
+            if (p === 'AT') {
+              const v = normalizeHhmm(time);
+              if (v) onSave({ breakPlacement: 'AT', breakStartTime: v });
+              else onSave({ breakPlacement: 'AT' });
+            } else onSave({ breakPlacement: p === 'AUTO' ? undefined : p, breakStartTime: undefined });
+          }}
+        >
+          {BREAK_PLACEMENTS.map((p) => (
+            <option key={p} value={p}>
+              {t(`ui.panel.breakPlacement.${p}`)}
+            </option>
+          ))}
+        </select>
+      </label>
+      {placement === 'AT' && (
+        <label className="fld">
+          {t('ui.panel.breakStart')}
+          <input
+            className="inp"
+            inputMode="text"
+            autoComplete="off"
+            value={time}
+            aria-invalid={bad ? true : undefined}
+            onChange={(e) => setTime(e.target.value)}
+            onBlur={commitTime}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                commitTime();
+              }
+            }}
+          />
+          {bad && <span className="pn-err">{t('validation.invalidTime')}</span>}
+        </label>
+      )}
+      <p className="pn-hint">{t('ui.panel.breakHint')}</p>
+    </div>
+  );
+}
 
 /** Notes on the day's primary entry; saved when the field loses focus. */
 function NotesField({ entry }: { entry: CalendarEntry }) {
@@ -146,6 +211,15 @@ export function DayTab() {
       });
     }
     persist({ type, hours: primary?.paidHoursOverride ?? defaultHours });
+  };
+
+  const saveOptions = (patch: EntryOptions) => {
+    if (!primary) return;
+    setSaveError(false);
+    saveEntryOptions(primary, patch).catch((err: unknown) => {
+      console.error('[kilahti] saving entry options failed', err);
+      setSaveError(true);
+    });
   };
 
   const pickTemplate = (tpl: ShiftTemplate) =>
@@ -333,6 +407,9 @@ export function DayTab() {
             {shiftInput('end', t('ui.panel.end'), 'text')}
             {shiftInput('brk', t('ui.panel.brk'), 'numeric')}
           </div>
+          {primary?.type === 'WORK_SHIFT' && (primary.unpaidBreakMinutes ?? 0) > 0 && (
+            <BreakOptions key={primary.id} entry={primary} onSave={saveOptions} />
+          )}
         </>
       )}
 
@@ -355,6 +432,24 @@ export function DayTab() {
               {draft.errors.hours}
             </span>
           )}
+        </label>
+      )}
+
+      {primary && primary.type !== 'WORK_SHIFT' && profile && profile.workingTimeModel !== 'GENERAL' && (
+        <label className="fld">
+          {t('ui.panel.absencePlanning.label')}
+          <select
+            className="inp"
+            value={primary.absencePlanning ?? (primary.type === 'SICK_LEAVE' ? 'UNPLANNED' : 'PLANNED')}
+            onChange={(e) => saveOptions({ absencePlanning: e.target.value as AbsencePlanning })}
+          >
+            {ABSENCE_PLANNING.map((p) => (
+              <option key={p} value={p}>
+                {t(`ui.panel.absencePlanning.${p}`)}
+              </option>
+            ))}
+          </select>
+          <span className="pn-hint">{t('ui.panel.absencePlanningHint')}</span>
         </label>
       )}
 

@@ -35,7 +35,8 @@ import { hasTaxRates } from './taxRates';
 import { isFinnishPublicHoliday } from './holidays';
 import { D, dec, rateTimesMinutes, sumEur, toEur, type Dec } from './money';
 import { calculateOvertime } from './overtime';
-import { resolveBaseRate } from './payTableResolver';
+import { payTableChangeDates, resolveBaseRate } from './payTableResolver';
+import { ageGroupOn } from './statutoryAge';
 import { resolveRegionValue } from './regions';
 import { ShiftError, allocateBonuses, splitShift } from './shiftSplitter';
 import type {
@@ -63,8 +64,16 @@ export interface CalculatePayslipInput {
     incomeEarnedBeforePeriod?: number;
     /** Estimate lomaraha (holiday bonus) on holiday pay. Default false. */
     estimateLomaraha?: boolean;
-    /** Keskituntiansio (KTA) for holiday/sick pay; defaults to the base hourly rate. */
+    /**
+     * Keskituntiansio (KTA) for holiday/sick pay; defaults to `profile.ktaHourlyRate`,
+     * then the base hourly rate.
+     */
     averageHourlyEarnings?: number;
+    /**
+     * Payday (maksupäivä, YYYY-MM-DD). Statutory rates, the tax year and the age
+     * limits follow the payment date, not the work date. Default: periodEnd.
+     */
+    paymentDate?: string;
     /** First day of any one jaksotyö period (jakso); defaults to periodStart. */
     periodAnchorDate?: string;
     /**
@@ -242,16 +251,134 @@ function overtimeForPeriod(ot: OvertimeResult, periodStart: string, periodEnd: s
   };
 }
 
+/** Planned-absence hours per weekday that lower a jakso threshold (keskeytynyt jakso). */
+function plannedAbsenceHours(tes: TesSchema | undefined): number {
+  return tes?.overtime.periodPlannedAbsenceHoursPerWeekday ?? (tes ? tes.standardWeeklyHours / 5 : 8);
+}
+
+/**
+ * Keskeytynyt jakso: minutes each absence takes off its jakso's overtime threshold.
+ * An UNPLANNED absence (default for sick leave) counts its rostered hours as if
+ * worked; a PLANNED absence (default for other absences, e.g. annual leave known
+ * when the roster was made) lowers the threshold by the TES's hours per absent
+ * weekday (Mon–Fri, not a public holiday), and by nothing on other days.
+ */
+export function jaksoThresholdReductions(entries: CalendarEntry[], tes: TesSchema | undefined): Record<string, number> {
+  const out: Record<string, number> = {};
+  const perWeekday = Math.round(plannedAbsenceHours(tes) * 60);
+  for (const e of entries) {
+    if (e.type === 'WORK_SHIFT') continue;
+    const planning = e.absencePlanning ?? (e.type === 'SICK_LEAVE' ? 'UNPLANNED' : 'PLANNED');
+    let minutes: number;
+    if (planning === 'UNPLANNED') minutes = absenceMinutes(e) ?? 0;
+    else {
+      const dow = new Date(`${e.date}T00:00:00Z`).getUTCDay();
+      minutes = dow >= 1 && dow <= 5 && !isFinnishPublicHoliday(e.date) ? perWeekday : 0;
+    }
+    if (minutes > 0) out[e.date] = (out[e.date] ?? 0) + minutes;
+  }
+  return out;
+}
+
+/** Merge lines with the same key (pay table slices of one period). */
+function mergeLines(parts: PayslipLine[][]): PayslipLine[] {
+  const out: PayslipLine[] = [];
+  for (const lines of parts) {
+    for (const l of lines) {
+      const cur = out.find((x) => x.key === l.key);
+      if (!cur) {
+        out.push({ ...l });
+        continue;
+      }
+      cur.amount = sumEur([cur.amount, l.amount]);
+      if (cur.quantity !== undefined && l.quantity !== undefined) cur.quantity = dec(cur.quantity).plus(l.quantity).toDecimalPlaces(4).toNumber();
+      if (cur.rate !== l.rate) delete cur.rate;
+    }
+  }
+  return out;
+}
+
 export function calculatePayslip(input: CalculatePayslipInput): Payslip {
-  const { profile, tes, periodStart, periodEnd, options = {} } = input;
+  const { tes, periodStart, periodEnd, options = {} } = input;
   if (periodEnd < periodStart) throw new Error(`periodEnd ${periodEnd} is before periodStart ${periodStart}`);
 
+  // A pay rise inside the period: each part is priced with its own pay table.
+  const changes = payTableChangeDates(tes, periodStart, periodEnd);
+  if (changes.length === 0) return withDeductions(input, calculateGross(input));
+  const bounds = [periodStart, ...changes];
+  const parts = bounds.map((start, i) =>
+    calculateGross({
+      ...input,
+      periodStart: start,
+      periodEnd: i + 1 < bounds.length ? addDays(bounds[i + 1], -1) : periodEnd,
+      options: { ...options, periodAnchorDate: options.periodAnchorDate ?? periodStart },
+    }),
+  );
+  const lines = mergeLines(parts.map((p) => p.lines));
   const warnings: Warning[] = [];
-  if (tes && (periodStart < tes.validFrom || periodEnd > tes.validTo)) warnings.push(warn('tesNotValid'));
-  const baseRate = resolveBaseRate(profile, tes);
+  for (const w of parts.flatMap((p) => p.warnings)) {
+    if (!warnings.some((x) => x.code === w.code && x.entryId === w.entryId && x.date === w.date)) warnings.push(w);
+  }
+  // The parts of a whole month are prorated, the month itself is not.
+  if (isFullCalendarMonth(periodStart, periodEnd)) {
+    const i = warnings.findIndex((w) => w.code === 'monthlySalaryProrated');
+    if (i >= 0) warnings.splice(i, 1);
+  }
+  const merged: Payslip = {
+    periodStart,
+    periodEnd,
+    baseRate: parts[parts.length - 1].baseRate,
+    lines,
+    grossPay: sumEur(lines.map((l) => l.amount)),
+    workedMinutes: parts.reduce((a, p) => a + p.workedMinutes, 0),
+    warnings: [...warnings, warn('payTableChanged')],
+  };
+  return withDeductions(input, merged);
+}
+
+function withDeductions(input: CalculatePayslipInput, payslip: Payslip): Payslip {
+  const { profile, periodStart, periodEnd, options = {} } = input;
+  if (options.includeDeductions === false) return payslip;
+  const { warnings } = payslip;
+  // Withholding and contributions follow the payment date (maksupäivä).
+  const paymentDate = options.paymentDate ?? periodEnd;
+  const year = Number(paymentDate.slice(0, 4));
+  if (!hasTaxRates(year)) warnings.push(warn('taxRatesFallback'));
+  let ageGroup = profile.ageGroup;
+  if (profile.birthDate) {
+    try {
+      ageGroup = ageGroupOn(profile.birthDate, paymentDate);
+    } catch {
+      warnings.push(warn('invalidBirthDate'));
+    }
+  }
+  const d = calculateDeductions({
+    grossPay: payslip.grossPay,
+    profile: { ...profile, ageGroup },
+    year,
+    incomeEarnedBeforePeriod: options.incomeEarnedBeforePeriod,
+    fullMonthPeriod: isFullCalendarMonth(periodStart, periodEnd),
+  });
+  payslip.deductions = d.lines;
+  payslip.totalDeductions = d.total;
+  if (d.netPay !== null) payslip.netPay = d.netPay;
+  else warnings.push(warn('noTaxCard'));
+  return payslip;
+}
+
+/** The payslip without deductions, priced with the pay table of periodStart. */
+function calculateGross(input: CalculatePayslipInput): Payslip {
+  const { profile, tes, periodStart, periodEnd, options = {} } = input;
+  const warnings: Warning[] = [];
+  if (tes && (periodStart < tes.validFrom || periodEnd > tes.validTo)) {
+    const covered = (d: string) => (d >= tes.validFrom && d <= tes.validTo) || tes.payTables?.some((s) => d >= s.validFrom && d <= s.validTo);
+    if (!covered(periodStart) || !covered(periodEnd)) warnings.push(warn('tesNotValid'));
+  }
+  const baseRate = resolveBaseRate(profile, tes, periodStart);
   const isMonthly = baseRate.unit === 'MONTHLY';
   const hourly = dec(baseRate.hourlyRate);
-  const avgHourly = dec(options.averageHourlyEarnings ?? baseRate.hourlyRate);
+  const kta = options.averageHourlyEarnings ?? profile.ktaHourlyRate;
+  const avgHourly = dec(kta ?? baseRate.hourlyRate);
   const personal = dec(profile.personalBonusEur ?? 0);
   const responsibility = dec(profile.responsibilityBonusEur ?? 0);
   const baseOnly = dec(baseRate.effectiveRate).minus(personal).minus(responsibility);
@@ -330,8 +457,12 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
   }
 
   // ---- Time-based bonuses (aggregated by nameKey) -------------------------
+  let overtimeBaseBonus = new D(0); // EUR of bonuses that enter the overtime base
   if (tes && segments.length > 0) {
     const allocations = allocateBonuses(segments, tes.bonusRules, region, baseRate.hourlyRate, tes.regions);
+    for (const a of allocations) {
+      if (tes.bonusRules.find((r) => r.id === a.ruleId)?.includeInOvertimeBase) overtimeBaseBonus = overtimeBaseBonus.plus(a.amount);
+    }
     const byKey = new Map<string, { minutes: number; amounts: number[]; rate?: number }>();
     for (const a of allocations) {
       const rule = tes.bonusRules.find((r) => r.id === a.ruleId)!;
@@ -366,6 +497,9 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
         rules,
         model: profile.workingTimeModel,
         periodAnchorDate: options.periodAnchorDate ?? periodStart,
+        thresholdReductionMinutesByDate: isPeriod
+          ? jaksoThresholdReductions(options.overtimeContext === false ? entries : input.entries, tes)
+          : undefined,
       }),
       periodStart,
       periodEnd,
@@ -374,7 +508,11 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
     const m50 = isPeriod ? (rules.periodFirstTierMultiplier ?? 0.5) : rules.dailyFirstTierMultiplier;
     const m100 = isPeriod ? (rules.periodSecondTierMultiplier ?? 1) : rules.dailySecondTierMultiplier;
     const extra = isMonthly ? 1 : 0; // monthly salary does not cover overtime hours
-    const rateFor = (mult: number) => hourly.times(new D(mult).plus(extra));
+    // Bonuses marked includeInOvertimeBase raise the hourly pay the premium is
+    // computed on, by their average per worked hour in the period (the overtime
+    // hour itself already earned its own bonuses on the bonus lines).
+    const otBaseExtra = workedMinutes > 0 ? overtimeBaseBonus.times(60).div(workedMinutes) : new D(0);
+    const rateFor = (mult: number) => hourly.times(new D(mult).plus(extra)).plus(otBaseExtra.times(mult));
     // GENERAL: weekly OT minutes are reported inside tier50 but priced at weeklyMultiplier.
     const weeklyMinutes = isPeriod ? 0 : ot.details.filter((d) => d.kind === 'WEEKLY').reduce((a, d) => a + d.tier50Minutes, 0);
     const daily50Minutes = ot.tier50Minutes - weeklyMinutes;
@@ -493,7 +631,7 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
     const holidayPay = rateTimesMinutes(avgHourly, holidayMinutes);
     if (!isMonthly) {
       lines.push(line({ key: 'holiday', labelKey: 'payslip.holiday', category: 'HOLIDAY', minutes: holidayMinutes, rate: avgHourly, amount: holidayPay }));
-      if (options.averageHourlyEarnings === undefined) warnings.push(warn('holidayPayEstimated'));
+      if (kta === undefined) warnings.push(warn('holidayPayEstimated'));
     }
     if (options.estimateLomaraha) {
       const rate = tes?.lomarahaRate ?? 0.5;
@@ -510,26 +648,7 @@ export function calculatePayslip(input: CalculatePayslipInput): Payslip {
       lines.push(line({ key: 'unpaidLeave', labelKey: 'payslip.unpaidLeave', category: 'BASE', minutes: unpaidMinutes, rate: hourly, amount: -rateTimesMinutes(hourly, unpaidMinutes) }));
   }
 
-  // ---- Totals & deductions --------------------------------------------------
+  // ---- Totals ---------------------------------------------------------------
   const grossPay = sumEur(lines.map((l) => l.amount));
-  const payslip: Payslip = { periodStart, periodEnd, baseRate, lines, grossPay, workedMinutes, warnings };
-
-  if (options.includeDeductions !== false) {
-    // Withholding and contributions follow the payment date; pay is normally paid
-    // after the period ends, so the year of periodEnd is used.
-    const year = Number(periodEnd.slice(0, 4));
-    if (!hasTaxRates(year)) warnings.push(warn('taxRatesFallback'));
-    const d = calculateDeductions({
-      grossPay,
-      profile,
-      year,
-      incomeEarnedBeforePeriod: options.incomeEarnedBeforePeriod,
-      fullMonthPeriod: isFullCalendarMonth(periodStart, periodEnd),
-    });
-    payslip.deductions = d.lines;
-    payslip.totalDeductions = d.total;
-    if (d.netPay !== null) payslip.netPay = d.netPay;
-    else warnings.push(warn('noTaxCard'));
-  }
-  return payslip;
+  return { periodStart, periodEnd, baseRate, lines, grossPay, workedMinutes, warnings };
 }
