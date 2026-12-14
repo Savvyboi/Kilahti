@@ -66,6 +66,12 @@ export function payTableChangeDates(tes: TesSchema | undefined, start: string, e
   return [...out].sort();
 }
 
+/** The profile's pay group and tier on `onDate`, or null when the TES has no rate for it. */
+export function resolveTier(profile: UserProfile, tes: TesSchema | undefined, onDate?: string) {
+  const a = resolveFromTes(profile, tes, onDate);
+  return a.ok ? a.value : null;
+}
+
 function resolveFromTes(profile: UserProfile, tes: TesSchema | undefined, onDate?: string): Attempt {
   if (!tes) return { ok: false, error: `No TES definition available for '${profile.tesId}'` };
 

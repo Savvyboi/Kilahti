@@ -1,19 +1,28 @@
 /**
  * Tools sheet: shift templates and rotation, calendar files, the holiday
- * credit year tracker and the custom TES builder.
+ * credit year tracker, the year-round trackers (työssäoloehto, commuting
+ * deduction, shift-work load, milestones) and the custom TES builder.
  */
 import { useTranslation } from 'react-i18next';
 import { TOOL_IDS, useAppStore, type ToolId } from '../../store/useAppStore';
 import { Sheet } from './Sheet';
 import { AnnualLeaveTool } from './tools/AnnualLeaveTool';
 import { CalendarFileTool } from './tools/CalendarFileTool';
+import { CommuteTool } from './tools/CommuteTool';
 import { CustomTesTool } from './tools/CustomTesTool';
+import { EmploymentConditionTool } from './tools/EmploymentConditionTool';
+import { MilestonesTool } from './tools/MilestonesTool';
 import { TemplatesTool } from './tools/TemplatesTool';
+import { WellbeingTool } from './tools/WellbeingTool';
 
 const TOOLS: Record<ToolId, () => React.JSX.Element | null> = {
   templates: TemplatesTool,
   calendarFile: CalendarFileTool,
   annualLeave: AnnualLeaveTool,
+  employmentCondition: EmploymentConditionTool,
+  commute: CommuteTool,
+  wellbeing: WellbeingTool,
+  milestones: MilestonesTool,
   customTes: CustomTesTool,
 };
 

@@ -21,6 +21,8 @@ export interface PaneeliData {
   tes: TesSchema | undefined;
   templates: ShiftTemplate[];
   periodConfig: PayPeriodConfig;
+  /** First day of any one jakso (jaksotyö). */
+  jaksoAnchor: string;
   /** The date the panel is about: selectedDate, else today if in the shown month, else the 1st. */
   focusDate: string;
   /** Pay period containing focusDate. */
@@ -183,6 +185,7 @@ export function PaneeliProvider({ children }: { children: ReactNode }) {
     tes,
     templates,
     periodConfig,
+    jaksoAnchor,
     focusDate,
     period,
     weeks,
